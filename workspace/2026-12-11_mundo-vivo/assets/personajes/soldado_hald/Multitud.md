@@ -49,3 +49,7 @@ No generation spend.
 Each plate shows front, profile, rear and low rear at frames 0, 10, 20 and 30. Battle strips use the same timings and a fixed three-quarter camera. Screen sizes are provisional. The full viewer test loaded 28 entries and returned to FlowHMR playback.
 
 For isolated QA, use a built-in pipeline project with animation and image conversion. Copy the original soldier model, its metadata, the two LODs, the atlas and their metadata plus local HaldFlowCycle.fbx to Assets/Models. Copy CrowdQA.cs.txt to Assets/Editor/CrowdQA.cs and run CrowdQA.Run in batch mode. This test configures imports in the sandbox. Repeat without the model configuration block to test supplied metadata directly.
+
+## [Codex] 2026-12-13 · Run 02 revision
+
+[Before and after](T005/2026-12-13_run02/Hald_Arms_AB.mp4) · [revised playback](T005/2026-12-13_run02/Hald_Run02_v2.mp4). Both LODs now blend through a wider elbow region. Each shoulder plate follows its clavicle and upper arm with uniform 78/22 weights. The local retarget changed too. Original rig untouched. Previous walk stills predate the change.

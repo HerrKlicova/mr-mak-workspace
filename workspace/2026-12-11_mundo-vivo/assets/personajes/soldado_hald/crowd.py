@@ -103,10 +103,33 @@ for level,weights in enumerate(budgets,1):
      if other not in seen:
       seen.add(other)
       island.append(other)
+   if source.name=='Torso' and len(island)>120:
+    # Treat a separate shoulder cap as one plate, including its inner rim.
+    points=[o.matrix_world@v.co for v in island]
+    if min(v.z for v in points)>1.34 and min(abs(v.x) for v in points)>.1:
+     side='_L' if points[0].x>0 else '_R'
+     print('plate',side,len(points))
+     layer=bm.verts.layers.deform.active
+     for p in island:
+      p[layer].clear()
+      for bone,w in [('Shoulder',.78),('UpperArm',.22)]:
+       p[layer][o.vertex_groups[bone+side].index]=w
    if len(island)<(24 if level==1 else {"Cinturon":120,"Farol":31,"Tabardo":300}.get(source.name,58)):drop.extend(island)
   bmesh.ops.delete(bm,geom=drop,context='VERTS')
   bm.to_mesh(o.data)
   bm.free()
+  if source.name in ('Brazos','Cuerpo'):
+   # Spread the bend over the outside of the elbow and keep the cuff together.
+   for v in o.data.vertices:
+    x,y,z=o.matrix_world@v.co
+    if not (.45<abs(x)<.69 and z>1.24):continue
+    radius=.082+.030*max(-1,min(1,y/.065))
+    amount=min(1,max(0,.5+(abs(x)-.568)/(2*radius)))
+    amount=amount*amount*(3-2*amount)
+    side='_L' if x>0 else '_R'
+    for group in o.vertex_groups:group.remove([v.index])
+    for name,value in [('UpperArm',1-amount),('LowerArm',amount)]:
+     if value>0:o.vertex_groups[name+side].add([v.index],value,'REPLACE')
   if source.name=='Tabardo':
    for v in o.data.vertices:
     x,y,z=o.matrix_world@v.co
