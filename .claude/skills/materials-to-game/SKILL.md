@@ -34,3 +34,15 @@ requires the same readable silhouette and a clean material at the gameplay
 distance; a smaller file alone is not sufficient. Preserve the source mesh.
 Dependencies: Blender or the chosen bake tool, supplied geometry/materials,
 and a provider account only for a requested remote generation.
+
+## Verification in production
+
+For open garments inspect the inside from below in the target renderer.
+Check lining weights and UV correspondence and distinguish designed openings
+from missing backfaces. Before reducing joined parts, check independent shells,
+weld only intended duplicates within each part, preserve per-corner UVs and
+remove degenerate or duplicate faces. Compare triangles after fresh imports
+and record split render vertices separately.
+
+For stylized materials expose brushwork, shadow breakup and line weight
+independently from palette tint. Review each against a matching baseline.

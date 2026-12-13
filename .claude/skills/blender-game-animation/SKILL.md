@@ -75,3 +75,13 @@ Example: one supplied robot with Idle and Walk. Verify all foot contacts, loop
 seam, normal action playback and a clean reimport. Dependencies: Blender, the
 supplied mesh/references, and target-engine access for an integration check.
 This module is a production workflow, not a universal one-click rigging script.
+
+## Verification in production
+
+Inspect lit profiles, rear views and close-ups of modular joints in open,
+intermediate and closed poses. Verify visible contact separately from pivot
+alignment. Keep the elbow plane defined by shoulder, elbow and wrist, preserve
+clavicle travel relative to the chest and check armor weights at matched phases.
+Compare pelvis travel, roll, yaw and lumbar motion with knee separation, heel
+recovery and the opposite wrist. Check signed support velocity and sole height
+separately. Preserve the flight phase of running clips.

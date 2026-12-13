@@ -51,3 +51,23 @@ Example: compare a shield impact OFF/ON on dark and pale ground with identical
 gameplay. Deliver the visible comparison plus cancellation and cleanup results;
 leave final aesthetic acceptance explicit. Dependencies: native engine access
 and a local capture method; a report viewer is optional.
+
+## Verification in production
+
+Compare image hashes at distinct phases when a skinned preview looks frozen.
+If transforms change but the renderer stays stale, render a freshly baked mesh
+per sample in an isolated test and label the result as a sampled preview.
+For performance claims verify visible subjects, output resolution, frame caps
+and an actual render in each timed iteration. Treat zero GPU samples as missing.
+Report synchronized readback as total frame cost and repeat off/on passes.
+
+Measure deformed soles relative to the physical floor with controller clearance.
+Test walking, resting, diagonals and transitions. Keep running flight separate.
+During each continuous stance compare both ankles and toes against the signed
+controller velocity for each avatar. Report vertical gap and horizontal drift
+independently. Compare belt, spine, knee and opposite wrist motion at matched
+phases. Distinguish sampled playback from live blended movement.
+
+Compare drawing strengths under matching lighting and poses against an
+untreated frame. Check grayscale luminance and the surrounding scene at play
+distance before attributing a palette change to brushwork.

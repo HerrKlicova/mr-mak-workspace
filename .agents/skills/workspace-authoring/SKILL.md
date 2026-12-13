@@ -42,3 +42,10 @@ Use relative assets inside the report folder or `workspace/_shared/`.
 Reports opened through Mobile Access run in an isolated, read-only preview:
 do not depend on the desktop control API, parent-window DOM, local storage or
 absolute localhost URLs. Keep a short result summary before lengthy details.
+
+## Verification in production
+
+When a model selector is present, exercise every entry including compressed
+GLBs. Check the requested source, positive dimensions, visibility and error
+state after each switch. Verify that required local decoders and licenses ship
+with the viewer.

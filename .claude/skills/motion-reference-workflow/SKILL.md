@@ -41,3 +41,10 @@ performance merely because its appearance is cleaner.
 Example: a two-second robot walk loop with fixed camera and readable foot
 contacts. A successful clip must loop cleanly and retain the approved robot;
 remote completion alone does not establish those properties.
+
+## Verification in production
+
+For a running reference, show flight and opposite arm and knee drive in the
+opening pose. Describe both arms relative to the torso and preserve the intended
+prop constraints. Inspect successive contacts and flight in one take before
+requesting variants.
