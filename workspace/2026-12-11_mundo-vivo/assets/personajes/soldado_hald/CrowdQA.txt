@@ -1,0 +1,7 @@
+QA SK_Hald_Multitud_LOD1.fbx 8211 vertices 7966 triangles, human 21, texture T_Hald_Multitud_Albedo (UnityEngine.Texture2D), clip 1,333333
+QA travel 0,6671 seam 0,00000 soles -0,0540..-0,0380 root (0.00, 0.00, 0.00)
+QA SK_Hald_Multitud_LOD2.fbx 2735 vertices 1982 triangles, human 21, texture T_Hald_Multitud_Albedo (UnityEngine.Texture2D), clip 1,333333
+QA travel 0,6671 seam 0,00000 soles -0,0552..-0,0406 root (0.00, 0.00, 0.00)
+QA SK_Hald_TPose.fbx 2312 vertices 3555 triangles, human 21, texture , clip 1,333333
+QA travel 0,6671 seam 0,00000 soles -0,0554..-0,0396 root (0.00, 0.00, 0.00)
+QA PASS
