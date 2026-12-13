@@ -22,7 +22,7 @@ P=rig.pose.bones
 rot={}
 bpy.context.preferences.filepaths.save_version=0
 # source, action, period bounds, controller speed, contact fraction
-clips=[(1,'Correr',21,25,3.05,.218),(2,'GuardiaAdelante',59,70,.70,.59),(3,'GuardiaAtras',70,86,.52,.60),(4,'GuardiaIzquierda',36,43,.40,.60),(5,'GuardiaDerecha',36,43,.40,.60),(6,'Esprint',19,24,4.35,.172)]
+clips=[(1,'Correr',21,25,3.05,.218),(2,'GuardiaAdelante',59,70,.70,.59),(3,'GuardiaAtras',70,86,.52,.59),(4,'GuardiaIzquierda',36,43,.40,.60),(5,'GuardiaDerecha',36,43,.40,.60),(6,'Esprint',19,24,4.35,.172)]
 def smooth(x):
  x=min(1.,max(0.,x))
  return x*x*(3-2*x)
@@ -58,7 +58,7 @@ def generate(idx,key,lo,hi,speed,stance):
   return f.z+(abs(f.x-.16) if lateral else abs(f.y))*.43
  period=N
  zero=min(range(N),key=cost)
- N={2:44,3:52,6:19}.get(idx,period)
+ N={2:44,3:44,6:19}.get(idx,period)
  print('BUILD',key,start,period,N,zero,speed,stance,round(score**.5,4))
  cor=root/(key+'.json')
  adj=json.loads(cor.read_text()) if cor.exists() else {}

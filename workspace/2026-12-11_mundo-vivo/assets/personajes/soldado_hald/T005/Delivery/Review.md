@@ -1,10 +1,18 @@
 # Hald · M4 locomotion
 
+## [Codex] 2026-12-13 · Ready for implementation
+
+[Guard comparison](Guardias.mp4) · [Prefab replay](PrefabQA.txt) · [Implementation handoff](https://github.com/HerrKlicova/mundo-vivo/blob/main/Assets/unity-ready/soldado_hald/LEEME.md#hald-m4) · [PR 24](https://github.com/HerrKlicova/mundo-vivo/pull/24) merged at 5a5c118.
+
+Codex owns animation QA and fixes. Claude connects the clips to gameplay. Both longitudinal guards now take 44 intervals at 30 Hz and share foot contacts. One step every 22 intervals, 81.8 steps/minute. Backward travel stays at 0.52 m/s with a shorter step. Both GLBs played at 1.467 s per loop. The comparison uses the same camera and playback rate for both directions.
+
+HaldReadyQA.cs.txt exercised the original Hald_Physics prefab in isolation with a manual Playables mixer, flat translation, 0.20 s crossfades at 60 Hz and 15 responsive dynamic links. Use the documented offsets on the visual child. Ten transitions passed without sampled sole penetration. P1 gameplay is not wired to this set yet. The shipped P1 controller speeds differ. Use the handoff above for integration. Commercial rights remain open.
+
 ## [Codex] 2026-12-13 · Weight transfer revision
 
 [Compare the six combat clips](Comparativa.mp4) · [Pelvis measurements](Pelvis.txt) · [Signed controller checks](Speeds.txt) · [Standard walk master](Walk/WalkWeight.blend) · [PR 23](https://github.com/HerrKlicova/mundo-vivo/pull/23) merged at 477c85b.
 
-Use 0.40 m/s for both sidesteps. All seven clips share movement between the hips and lower spine. Run and sprint use earlier arm drive, heel recovery before knee extension and shorter planted intervals. Standard walk ankles and toes stayed within 0.02 mm of the earlier shoulder revision. Review the change in P1 before acceptance. The shoulder comparison below is historical. Walk/walk_weight.py generates the new standard walk separately. RevisionQA.cs.txt records pelvis and contact data.
+Use 0.40 m/s for both sidesteps. All seven clips share movement between the hips and lower spine. Run and sprint use earlier arm drive, heel recovery before knee extension and shorter planted intervals. Standard walk ankles and toes stayed within 0.02 mm of the earlier shoulder revision. Codex handles any follow-up animation issues. The shoulder comparison below is historical. Walk/walk_weight.py generates the new standard walk separately. RevisionQA.cs.txt records pelvis and contact data.
 
 [Unity front and profile comparison](Hald_M4.mp4) · [Pose sheet](sheet.jpg) · [Editable actions](Hald_M4_Loops.blend) · [Contact measurements](Drift.txt) · [Game PR](https://github.com/HerrKlicova/mundo-vivo/pull/18)
 
@@ -35,7 +43,7 @@ original prefab. No DYN_ animation bindings in the imported Unity clips.
 | --- | ---: | ---: | ---: | ---: |
 | Correr | 23 | 0.767 | 0 | 3.05 |
 | GuardiaAdelante | 44 | 1.467 | 0 | 0.70 |
-| GuardiaAtras | 52 | 1.733 | 0 | -0.52 |
+| GuardiaAtras | 44 | 1.467 | 0 | -0.52 |
 | GuardiaIzquierda | 39 | 1.300 | -0.40 | 0 |
 | GuardiaDerecha | 39 | 1.300 | 0.40 | 0 |
 | Esprint | 19 | 0.633 | 0 | 4.35 |
@@ -51,7 +59,7 @@ Unity 6000.7.0f1 isolated Playables test, original and both LODs, three
 cycles each. Fixed root, seam repeat and ankle/toe positions checked at
 30 Hz. Under 0.1 mm sampled drift in defined planted windows with ideal
 translation. This excludes blends, physical contacts, slopes and P1.
-Claude to check Animator transitions, attachment alignment, foot contact,
+Gameplay integration includes Animator transitions, attachment alignment, foot contact,
 tabard/knee overlap, secondary motion and crowd rendering in game.
 No paid job submitted by Codex. Actual charges for manual takes are unknown.
 
@@ -60,4 +68,4 @@ No paid job submitted by Codex. Actual charges for manual takes are unknown.
 
 [Before left, after right](Walk/Shoulders.mp4) · [Measured change](Walk/Shoulders.txt) · [Editable walk](Walk/WalkShoulders.blend). This companion clip is separate from the six combat actions. The original source is preserved. The workspace HaldFlowCycle.fbx and Hald_FlowHMR.glb now use the revised shoulder motion. The existing player still requires a rebuild. A_Humano_Andar uses 40 intervals at 30 Hz, 0.83 m/s and the old height adjustment. Minimum sole height on the original is -55.4 mm relative to the rig origin.
 
-[PR 18](https://github.com/HerrKlicova/mundo-vivo/pull/18) merged into main at 6b8a243, including shoulder revision e02ca1b. Claude owns integration and acceptance. Use the existing original avatar for all seven assets. Test the six new combat actions independently of the earlier standard walk offset. Check blended movement, grounded contact, hands, tabard, secondary motion and crowd transitions with the current renderer. Commercial clearance remains open.
+[PR 18](https://github.com/HerrKlicova/mundo-vivo/pull/18) merged into main at 6b8a243, including shoulder revision e02ca1b. Claude owns integration. Codex owns animation QA. Use the existing original avatar for all seven assets. Test the six new combat actions independently of the earlier standard walk offset. Check blended movement, grounded contact, hands, tabard, secondary motion and crowd transitions with the current renderer. Commercial clearance remains open.
