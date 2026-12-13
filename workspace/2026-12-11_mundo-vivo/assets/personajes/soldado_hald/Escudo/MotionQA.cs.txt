@@ -17,7 +17,17 @@ public static class MotionQA {
  anim.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animacion/Hald_Locomocion.controller");
  anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;anim.applyRootMotion=false; anim.Rebind();anim.Update(0);
  var dyn=go.GetComponent<HaldSecondaryMotion>();
- new GameObject("QA").transform.SetParent(System.Array.Find(go.GetComponentsInChildren<Transform>(true),x=>x.name=="Socket_Arma_R"),false);
+ var socket=System.Array.Find(go.GetComponentsInChildren<Transform>(true),x=>x.name=="Socket_Arma_R");
+ var item=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Ascua/PF_Ascua_Hald.prefab"),socket,false);
+ item.transform.localRotation=new Quaternion(0,-.7071068f,-.7071068f,0);
+ var mat=new Material(Shader.Find("Standard")){mainTexture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Ascua/T_Ascua_Albedo.png")};
+ foreach(var r in item.GetComponentsInChildren<Renderer>()) r.sharedMaterial=mat;
+ var mf=item.GetComponentInChildren<MeshFilter>();
+ var impItem=(ModelImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(mf.sharedMesh));
+ if(!impItem.isReadable){impItem.isReadable=true;impItem.SaveAndReimport();}
+ var itemVerts=mf.sharedMesh.vertices;
+ var right=anim.GetBoneTransform(HumanBodyBones.RightHand);
+ Debug.Log("ITEM socket "+socket.parent.name+" right "+right.name+" "+right.InverseTransformPoint(socket.position).ToString("F4")+" local pose "+right.InverseTransformDirection(socket.forward)+" mesh "+item.GetComponentInChildren<MeshFilter>().sharedMesh.bounds);
  dyn.Bind();dyn.SendMessage("Start");var prop=go.GetComponentInChildren<HaldShield>();prop.Bind();dyn.Bind();
  var ah=go.AddComponent<AnimacionHald>();ah.movimiento=mov;ah.ajustes=ScriptableObject.CreateInstance<AjustesP1>();
  ah.ajustes.suavizadoAnimacion=0;
@@ -54,12 +64,12 @@ public static class MotionQA {
  move=Mathf.Max(move,(start-head.position).magnitude);dist=Mathf.Max(dist,(first-ankle.position).magnitude);
  if(File.Exists("fast.qa"))continue;
  void Shot(string view,Vector3 pos){
- cam.transform.position=pos;cam.transform.LookAt(new Vector3(0,.92f,0));cam.orthographicSize=1.03f;
+ cam.transform.position=pos;cam.transform.LookAt(new Vector3(0,.92f,0));cam.orthographicSize=1.14f;
  var rt=RenderTexture.GetTemporary(416,416,24);cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
  var img=new Texture2D(416,416,TextureFormat.RGB24,false);img.ReadPixels(new Rect(0,0,416,416),0,0);img.Apply();
  File.WriteAllBytes("D:/MundoVivo/Mocap/M4Loops/shield/motion/"+names[i]+"_"+view+f+".png",img.EncodeToPNG());
  RenderTexture.active=null;cam.targetTexture=null;RenderTexture.ReleaseTemporary(rt);Object.DestroyImmediate(img);}
- Shot("front",new Vector3(2,1.3f,5));Shot("rear",new Vector3(-3,1.3f,-5));
+ Shot("front",new Vector3(2,1.3f,5));Shot("rear",new Vector3(5,1.3f,-1.7f));
  }
  Debug.Log($"CHECK {names[i]} {count} speed {mov.VelocidadPlano.magnitude} sole {lo}..{hi} roll {lean}..{max} head {move} step {dist} clip {anim.GetCurrentAnimatorClipInfo(0).OrderByDescending(x=>x.weight).First().clip.name}");
  if(i<11&&(lo<-.003f||hi>.004f)||i>1&&dist<.055f||i<2&&move<.003f) throw new System.Exception("CHECK FAIL "+names[i]);

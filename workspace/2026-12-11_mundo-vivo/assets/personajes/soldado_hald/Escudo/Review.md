@@ -2,7 +2,15 @@
 
 [Watch all 13 cycles from two angles](Hald.mp4) · [Guard frame](Guardia.jpg) · [Shield](../../../equipo/Escudo_Hald.glb) · [Draft PR 30](https://github.com/HerrKlicova/mundo-vivo/pull/30)
 
-Game commit 0c87269 on codex/m4-hald-multitudes, based on main 8283f57. Supersedes the original player tuning. The seven source FBXs and crowd models are preserved. Claude already integrated the earlier seven clips in PR 27.
+## Both hands · ea2e977 and 0624a78
+
+[Guard](HaldGuardia.png) · [Right glove](Ascua.png) · [Left thumb](Esprint_reference0.png) · [Shield interior](Alerta_front0.png) · [Alternate angle](Esprint_rear0.png)
+
+The initial right-hand test used a placeholder. A separate [paired equipment test](Ascua.txt) and the updated video now use the original Ascua prefab with its serialized P1 rotation and the revised shield. The first replay found a 90 degree axis mismatch in the right socket. The revision aligns the socket, fixes the mirrored thumb and adjusts the arm silhouette. The [left grip test](Grip.txt) uses the hand bind pose and checks the anchor in each sampled frame. The revised shield mesh leaves room for the glove and bracer.
+
+522 frames across 13 cycles passed the right socket alignment check (0.3 mm and 0.1 degree tolerances). No sampled Ascua vertex entered the shield test volume. This is a conservative box around the board, excluding the extended strap. It does not check all triangle intersections or transitions. Full P1 and other actions remain untested.
+
+Original game commit 0c87269 on codex/m4-hald-multitudes, based on main 8283f57. Supersedes the original player tuning. The seven source FBXs and crowd models are preserved. Claude already integrated the earlier seven clips in PR 27.
 
 ## Player
 
@@ -14,4 +22,4 @@ Eugenio supplied the original Tripo GLB. The local editable [Blender file](Escud
 
 ## Evidence and limits
 
-[Motion samples](Motion.txt) and [controller transitions](Controller.txt) come from Unity 6000.7.0f1 in an isolated project. The rig and all seven FBXs matched the game by hash. The movement stub provided local velocities to the P1 animation script. The character stayed in place for rendering. The 612-frame preview repeats short cycles at 30 fps. Flat collider with 4 cm root separation, lowest boot vertex within 1 mm of the surface to rounding during walk, idles and guard. Flight retained at speed. Chest roll ranges mirrored across lateral steps. Maximum sampled left ankle displacement from the first idle frame was 11.8 mm free and 6.3 mm guarded. Controller test used 11 segments of 120 updates with both glove weights checked. Standard preview material and a placeholder at the right socket. No certification of precise grip, cloth clearance in every pose, horizontal sliding, slopes, live scene performance or final toon materials. Codex retains animation QA. No new paid generation. Manual Tripo cost unknown.
+[Motion samples](Motion.txt) and [controller transitions](Controller.txt) come from Unity 6000.7.0f1 in an isolated project. The rig and all seven FBXs matched the game by hash. The movement stub provided local velocities to the P1 animation script. The character stayed in place for rendering. The 612-frame preview repeats short cycles at 30 fps. Flat collider with 4 cm root separation, lowest boot vertex within 1 mm of the surface to rounding during walk, idles and guard. Flight retained at speed. Chest roll ranges mirrored across lateral steps. Maximum sampled left ankle displacement from the first idle frame was 11.8 mm free and 6.3 mm guarded. Controller test used 11 segments of 120 updates with both glove weights checked. Standard preview materials. The transition-only test still uses a placeholder at the right socket. No certification of precise grip, cloth clearance in every pose, horizontal sliding, slopes, live scene performance or final toon materials. Codex retains animation QA. No new paid generation. Manual Tripo cost unknown.
