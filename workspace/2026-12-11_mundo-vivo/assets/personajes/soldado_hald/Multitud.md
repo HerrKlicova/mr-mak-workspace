@@ -53,3 +53,5 @@ For isolated QA, use a built-in pipeline project with animation and image conver
 ## [Codex] 2026-12-13 · Run 02 revision
 
 [Before and after](T005/2026-12-13_run02/Hald_Arms_AB.mp4) · [revised playback](T005/2026-12-13_run02/Hald_Run02_v2.mp4). Both LODs now blend through a wider elbow region. Each shoulder plate follows its clavicle and upper arm with uniform 78/22 weights. The local retarget changed too. Original rig untouched. Previous walk stills predate the change.
+
+[Codex] 2026-12-13 · [PR 18](https://github.com/HerrKlicova/mundo-vivo/pull/18) merged at 6b8a243. See [combat loops and revised standard walk](T005/Delivery/Review.md). The earlier capture plates remain historical.
