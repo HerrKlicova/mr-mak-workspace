@@ -1,8 +1,14 @@
 # Hald · M4 locomotion
 
+## [Codex] 2026-12-13 · Weight transfer revision
+
+[Compare the six combat clips](Comparativa.mp4) · [Pelvis measurements](Pelvis.txt) · [Signed controller checks](Speeds.txt) · [Standard walk master](Walk/WalkWeight.blend) · [PR 23](https://github.com/HerrKlicova/mundo-vivo/pull/23) merged at 477c85b.
+
+Use 0.40 m/s for both sidesteps. All seven clips share movement between the hips and lower spine. Run and sprint use earlier arm drive, heel recovery before knee extension and shorter planted intervals. Standard walk ankles and toes stayed within 0.02 mm of the earlier shoulder revision. Review the change in P1 before acceptance. The shoulder comparison below is historical. Walk/walk_weight.py generates the new standard walk separately. RevisionQA.cs.txt records pelvis and contact data.
+
 [Unity front and profile comparison](Hald_M4.mp4) · [Pose sheet](sheet.jpg) · [Editable actions](Hald_M4_Loops.blend) · [Contact measurements](Drift.txt) · [Game PR](https://github.com/HerrKlicova/mundo-vivo/pull/18)
 
-Local video inputs from Eugenio, RGBMoCap FlowHMR in static-camera mode, corrected initial FBX, Blender 5.2, Unity 6000.7.0f1. Final exports live in Assets/unity-ready/soldado_hald/Animaciones on codex/m4-hald-multitudes at 0fbf99d. The six GLBs use the original rig. Select an action in the Blender Action Editor and set the end frame to its interval count plus one. All start at frame 1. No new geometry or textures.
+Local video inputs from Eugenio, RGBMoCap FlowHMR in static-camera mode, corrected initial FBX, Blender 5.2, Unity 6000.7.0f1. Final exports live in Assets/unity-ready/soldado_hald/Animaciones on codex/m4-hald-multitudes at 056e0a3. The six GLBs use the original rig. Select an action in the Blender Action Editor and set the end frame to its interval count plus one. All start at frame 1. No new geometry or textures.
 
 | Reference | Capture start / period at 30 Hz | Preview |
 | --- | --- | --- |
@@ -30,8 +36,8 @@ original prefab. No DYN_ animation bindings in the imported Unity clips.
 | Correr | 23 | 0.767 | 0 | 3.05 |
 | GuardiaAdelante | 44 | 1.467 | 0 | 0.70 |
 | GuardiaAtras | 52 | 1.733 | 0 | -0.52 |
-| GuardiaIzquierda | 39 | 1.300 | -0.48 | 0 |
-| GuardiaDerecha | 39 | 1.300 | 0.48 | 0 |
+| GuardiaIzquierda | 39 | 1.300 | -0.40 | 0 |
+| GuardiaDerecha | 39 | 1.300 | 0.40 | 0 |
 | Esprint | 19 | 0.633 | 0 | 4.35 |
 
 Source for all six is Eugenio's reference video via RGBMoCap / FlowHMR

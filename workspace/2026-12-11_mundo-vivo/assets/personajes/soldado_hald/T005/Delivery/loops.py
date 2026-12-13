@@ -22,7 +22,7 @@ P=rig.pose.bones
 rot={}
 bpy.context.preferences.filepaths.save_version=0
 # source, action, period bounds, controller speed, contact fraction
-clips=[(1,'Correr',21,25,3.05,.29),(2,'GuardiaAdelante',59,70,.70,.59),(3,'GuardiaAtras',70,86,.52,.60),(4,'GuardiaIzquierda',36,43,.48,.60),(5,'GuardiaDerecha',36,43,.48,.60),(6,'Esprint',19,24,4.35,.235)]
+clips=[(1,'Correr',21,25,3.05,.218),(2,'GuardiaAdelante',59,70,.70,.59),(3,'GuardiaAtras',70,86,.52,.60),(4,'GuardiaIzquierda',36,43,.40,.60),(5,'GuardiaDerecha',36,43,.40,.60),(6,'Esprint',19,24,4.35,.172)]
 def smooth(x):
  x=min(1.,max(0.,x))
  return x*x*(3-2*x)
@@ -69,29 +69,69 @@ def generate(idx,key,lo,hi,speed,stance):
   src=t*period/N+zero
   j=int(src)
   p={k:sample(j,k).lerp(sample(j+1,k),src-j) for k in data[0]}
+  if running:
+   # The wrist maximum trailed the opposite knee. Advance the captured shoulder chain together.
+   ahead=src+1.55
+   k0=int(ahead)
+   for bone in list(p):
+    if bone.endswith(('Arm','Hand','Neck')):
+     p[bone]=sample(k0,bone).lerp(sample(k0+1,bone),ahead-k0)
   phase=math.tau*t/N
   yaw=math.atan2(*(p['LeftUpLeg']-p['RightUpLeg']).yx)
   yaw=max(-.24,min(.24,yaw))
-  # Maintain room for two-bone IK at contact.
-  height=(-.089 if running else -.067)+(-.043 if running else .014)*math.cos(2*phase)
-  sway=(.027 if not running else .014)*math.cos(phase)
-  if idx==5:sway=-sway
-  shift=Vector((sway,0,height+adj.get('hip',[0]*N)[t]))
+  # Load over the stance leg, turn the belt with the leading thigh.
+  sn,cs=math.sin(phase),math.cos(phase)
+  sprint=idx==6
+  if running:
+   yaw=.22*math.sin(phase+.17)+.18*(yaw-.13)
+   roll=-.075*math.cos(phase-.5)
+   height=-.063-.039*math.cos(2*phase-.35)
+   sway=.033*math.cos(phase-.08)
+   surge=.012*math.sin(2*phase-.1)
+  elif lateral:
+   yaw=direction*(.115*math.sin(phase-.26)+.02)
+   roll=-direction*.082*math.cos(phase-.24)
+   sway=direction*.067*math.cos(phase+.08)
+   height=-.085+.024*sn+.009*math.cos(2*phase)
+   surge=.012*math.sin(phase+.55)
+  else:
+   yaw=.16*sn*direction+.17*(yaw-.14)
+   roll=-.072*math.cos(phase-.14)
+   sway=.05*math.cos(phase+.15)
+   height=-.069+.018*math.cos(2*phase-.2)
+   surge=.009*math.sin(2*phase)
+  shift=Vector((sway,surge,height))
   P['Hips'].location=P['Hips'].bone.matrix_local.to_3x3().inverted()@shift
   P['Hips'].keyframe_insert(data_path='location',frame=frame)
-  setbone('Hips',Quaternion((0,0,1),yaw))
+  pelvis=Quaternion((0,0,1),yaw)@Quaternion((0,1,0),roll)@Quaternion((1,0,0),.035+.026*math.cos(2*phase))
+  setbone('Hips',pelvis)
   chest=p['LeftArm']-p['RightArm']
   tilt=Vector((0,0,1)).rotation_difference(p['Neck'])
-  setbone('Spine',Quaternion().slerp(tilt,.45))
-  setbone('Chest',tilt@Quaternion((0,0,1),math.atan2(chest.y,chest.x)))
-  setbone('Neck',tilt)
-  setbone('Head',Quaternion((0,0,1),.3*math.atan2(chest.y,chest.x)))
+  twist=math.atan2(chest.y,chest.x)
+  # Carry part of the hip rotation through the lumbar joint before counter-rotation.
+  twist=.63*twist-.10*math.sin(phase-.29) if running else .7*twist-.50*yaw
+  tilt=tilt@Quaternion((0,1,0),-.4*roll)
+  thorax=tilt@Quaternion((0,0,1),twist)
+  setbone('Spine',pelvis.slerp(thorax,.40))
+  setbone('Chest',thorax)
+  setbone('Neck',tilt@Quaternion((0,0,1),.34*twist))
+  setbone('Head',Quaternion((0,0,1),.15*twist))
   row=[]
   for side,d,n in [('L',1,'Left'),('R',-1,'Right')]:
    def limb(a,b):return (p[n+b]-p[n+a]).normalized()
    # Follow torso yaw and add clavicle travel correlated with arm swing.
    upper=(limb('Arm','ForeArm')+Vector((.12*d,0,0))).normalized()
    lower=limb('ForeArm','Hand')
+   if running:
+    drive=d*math.sin(phase+.17)
+    angle=.40-.81*drive
+    guide=Vector((.21*d,math.sin(angle),-math.cos(angle))).normalized()
+    upper=upper.lerp(guide,.44).normalized()
+    fore=angle-1.54-.12*drive
+    lower=lower.lerp(Vector((-.08*d,math.sin(fore),-math.cos(fore))),.54).normalized()
+   else:
+    upper=(upper+Vector((.035*d,-.44*d*yaw,.03*cs))).normalized()
+    lower=(lower+Vector((0,-.17*d*yaw,.04*sn))).normalized()
    # Centre the running swing between forward reach and rear extension.
    shift_y=upper.y-(.48 if d<0 else .32)
    clavicle=(rot['Chest']@Vector((d,0,-.115))+Vector((0,.34*shift_y,-.11*shift_y))).normalized()
@@ -122,25 +162,35 @@ def generate(idx,key,lo,hi,speed,stance):
    lift=wave*(.075 if not running else .25+.105*math.cos(math.pi*u))
    pitch=-.20*math.sin(2*math.pi*u)*math.sin(math.pi*u)
    if running:
-    # High heel recovery and heel passing under the thigh before extension.
-    pitch+=.86*wave*(1+.58*math.cos(math.pi*u))
-    progress+=wave*(.13*math.cos(math.pi*u)-.055)
-    lift+=wave*.34*(p[n+'Foot'].z+.54)
+    # Contact, toe off, heel recovery, knee drive, unfold, catch under the hips.
+    # Tangents are slopes in normalised swing time. Match stance velocity at both ends.
+    edge=stride*stance/2
+    tangent=stride*(1-stance)
+    def curve(points):
+     for (a,x,dx),(b,y,dy) in zip(points,points[1:]):
+      if u<=b:
+       v=(u-a)/(b-a)
+       return x+(y-x)*smooth(v)+(b-a)*v*(1-v)*((1-v)*dx-v*dy)
+    if u>0:
+     progress=curve([(0,edge,tangent),(.19,.525 if sprint else .465,0),(.48,.31,-1.30),(.69,.025,-2.14),(.89,-.361 if sprint else -.326,0),(1,-edge,tangent)])
+     lift=curve([(0,0,0),(.14,.090,.84),(.38,.364 if sprint else .306,0),(.59,.269 if sprint else .216,-.82),(.76,.108,-.59),(.91,.037,-.50),(1,0,0)])
+     pitch=curve([(0,0,0),(.17,.72,3.8),(.35,1.08,0),(.66,.36,-2.5),(.89,-.14,0),(1,0,0)])
    if lateral:pitch*=.28
-   x=d*(.205 if lateral else .142)
+   x=d*(.231 if lateral else .114 if running else .142)
    y=.003
    if lateral:x-=progress
    else:y+=progress
    z=.1054+max(0,lift)+abs(math.sin(pitch))*.13
    foot=Vector((x,y,z))
    row.append([*foot,int(u==0)])
-   if side in adj:foot+=Vector(adj[side][t])
+   if running:foot.x+=d*.023*wave
    A='UpperLeg_'+side;B='LowerLeg_'+side
    origin=P['Hips'].bone.head_local
    hip=origin+shift+rot['Hips']@(P[A].bone.head_local-origin)
    v=foot-hip
    L=P[A].bone.length;M=P[B].bone.length
    length=min(v.length,L+M-.0001)
+   if v.length>length+.001:print('CLAMP',key,t,side,round(v.length-length,4),round(u,2))
    e=v.normalized();k=(length*length+L*L-M*M)/(2*length)
    pole=Vector((d*.14,-1,0));pole=(pole-e*pole.dot(e)).normalized()
    knee=hip+e*k+pole*math.sqrt(max(0,L*L-k*k))
