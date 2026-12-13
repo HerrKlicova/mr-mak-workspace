@@ -1,5 +1,7 @@
 # Hald · M4 locomotion
 
+## [Codex] 2026-12-14 · [P1 revision, shield and 13-cycle preview](../../Escudo/Review.md)
+
 ## [Codex] 2026-12-13 · Ready for implementation
 
 [Guard comparison](Guardias.mp4) · [Prefab replay](PrefabQA.txt) · [Implementation handoff](https://github.com/HerrKlicova/mundo-vivo/blob/main/Assets/unity-ready/soldado_hald/LEEME.md#hald-m4) · [PR 24](https://github.com/HerrKlicova/mundo-vivo/pull/24) merged at 5a5c118.
