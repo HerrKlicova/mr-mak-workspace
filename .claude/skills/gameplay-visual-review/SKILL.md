@@ -71,3 +71,25 @@ phases. Distinguish sampled playback from live blended movement.
 Compare drawing strengths under matching lighting and poses against an
 untreated frame. Check grayscale luminance and the surrounding scene at play
 distance before attributing a palette change to brushwork.
+
+For an equipment report, repeat the original camera and load both actual
+props with their scene transforms. Compare both wrist axes and centers,
+inspect the palms and thumb pads from inside, and check both silhouettes
+during transitions. Report visible contact separately from socket alignment.
+For shield clipping, compare the posed forearm with the visible triangles
+in shield space during entry, hold and exit. Report the worst signed depth
+and verify the frame from the front and side.
+
+For kneeling, match the reference supports in profile throughout the hold.
+Inspect a floor-level view and measure the gap at both ends of each bearing
+edge on the skinned mesh. Check fastenings from an oblique angle.
+
+Restore the gameplay camera orientation before input and movement updates
+when movement is camera-relative. Log physical travel per segment, including
+during material comparisons. If a walk cycles in place unexpectedly, repeat
+at a known frame rate and report any unexplained difference.
+
+Replay short repeated inputs and interrupted blends at multiple frame rates
+with equipment fitted. Record input release, physical stop, blend onset and
+settling separately. Compare the largest per-frame joint displacement at
+each rate and inspect pelvis, neck and ankle alignment in profile.

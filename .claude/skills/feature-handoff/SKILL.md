@@ -24,6 +24,15 @@ actual event markers. Name the receiving scene or system, and describe how to
 check it at normal gameplay speed. Leave missing values unresolved rather than
 turning an example's timing, project names or design taste into requirements.
 
+Before basing a worktree or handoff on a remote branch, compare the tracking
+commit with the advertised remote tip. For example, compare
+`git rev-parse refs/remotes/origin/main` with the hash from
+`git ls-remote --exit-code origin refs/heads/main`. A successful fetch can
+skip the branch under a restricted refspec. If they differ, fetch that ref
+explicitly with `git fetch origin refs/heads/main:refs/remotes/origin/main`
+and verify again. Leave shared Git configuration unchanged. If verification
+fails, report the local revision and the unresolved remote base.
+
 State who owns shared files and the expected base revision. Re-read shared
 state before applying the handoff; reconcile changed inputs instead of
 overwriting another agent's work. Keep the current specification current and

@@ -85,3 +85,20 @@ clavicle travel relative to the chest and check armor weights at matched phases.
 Compare pelvis travel, roll, yaw and lumbar motion with knee separation, heel
 recovery and the opposite wrist. Check signed support velocity and sole height
 separately. Preserve the flight phase of running clips.
+
+For equipped characters, replay both props at their scene transforms. Compare
+wrist axes and centers, then inspect each palm and thumb pad from inside the
+grip. Check the paired silhouette through transitions. For a shield, project
+the deformed forearm onto the visible face through entry, hold and exit.
+Measure signed depth against the triangles under each sample and confirm
+the worst frame in close front and side views.
+
+Before posing a kneel, identify which knee, boot or other surface bears
+weight in the reference. Check the raised knee and planted foot in profile
+throughout the hold. Inspect the deformed contact edge at floor level,
+measure separated points along it and check the fastenings obliquely.
+A single low vertex can hide a gap under the rest of the plate.
+
+For abrupt stops and reversals, check pelvis, neck and ankle alignment in
+profile. Sample the outgoing and incoming poses at early and late interruptions.
+Compare peak displacement per frame at several playback rates with gear fitted.
