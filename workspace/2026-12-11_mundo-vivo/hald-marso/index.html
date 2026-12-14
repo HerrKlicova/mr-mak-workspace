@@ -24,8 +24,43 @@ input{flex:1;min-width:110px;accent-color:var(--mak-accent)}
 <body><main>
 <div class="meta">MUNDO VIVO &nbsp; / &nbsp; M4 &nbsp; / &nbsp; MATERIAL STUDY &nbsp; · &nbsp; 14 DEC 2026 &nbsp; · &nbsp; [Codex]</div>
 <h1>Hald under the same light</h1>
+<section id="torso" style="padding:clamp(10px,2vw,24px)">
+<h2 style="margin-top:0">Torso only · New Texture vs Edit Texture</h2>
+<p>New produces lighter plates and cleaner brass edges but replaces the Hald insignia and leaves a short strap ending abruptly on the back. The prompt described a gold sun without an image reference. Marso flagged insufficient coverage despite returning five populated 4K maps. Keep the manual Edit finish for Hald pending art review.</p>
+<nav aria-label="Torso view"></nav>
+<div class="row"><label>Left <select id="tl"><option>Edit</option><option>Tripo</option><option>Manual</option><option>New</option></select></label>
+<input aria-label="Torso split" type="range" min="0" max="100" value="50" style="min-width:60px">
+<label>Right <select id="tr"><option>New</option><option>Edit</option><option>Tripo</option><option>Manual</option></select></label></div>
+<figure style="position:relative;--cut:50%">
+<img src="Torso/DetalleEdit.png" alt="Edit">
+<img src="Torso/DetalleNew.png" alt="New" style="position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))">
+<i style="position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fffd;pointer-events:none"></i>
+</figure>
+<p>Only the torso and attached shoulders change. Edit uses the original color as input. New starts with empty material slots and a text prompt. Both use multiview and PBR, with the same UV repairs and 2K conversion. Manual is the retouched Edit version. Tripo uses the original game material.</p>
+<details><summary>Prompt and Blender views</summary><p>Medieval breastplate and pauldrons in warm brushed steel with aged brass rims and rivets, crossed chestnut leather straps and a worn taupe linen lining. One small gold sun with eight straight rays on the front of the right pauldron. Plain steel back, fine scratches, restrained wear.</p>
+<div class="grid pair"><figure><img loading="lazy" src="Torso/Front.png" alt="New Texture front in Blender"></figure><figure><img loading="lazy" src="Torso/Back.png" alt="New Texture back in Blender"></figure></div>
+<a href="Torso/Hald_Torso_New.blend" download>Download the packed 4K torso</a></details>
+<p class="meta">60 additional Marso credits · Local Windows player at D:/MundoVivo/MarsoHald/TorsoNew/Prueba/Torso.exe · F6 cycles New → Manual → Tripo → Edit. F7 switches cameras. F8 hides the label.</p>
+</section>
+<script>
+(()=>{
+const host=document.querySelector('#torso'),fig=host.querySelector('figure'),names={Detalle:'Close-up',Frente:'Full figure',Espalda:'Back',Juego:'Gameplay',GuardiaDetalle:'Guard',Paso:'Walk',Carrera:'Run',Bajo:'Low angle'}
+let angle='Detalle'
+function sync(){
+ fig.querySelectorAll('img').forEach((el,i)=>{const label=host.querySelector(i?'#tr':'#tl').value;el.alt=names[angle]+' · '+label;el.src='Torso/'+angle+label+'.png'})
+ host.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===angle)))
+}
+for(const [id,title] of Object.entries(names)){
+ const b=document.createElement('button');b.value=id;b.textContent=title
+ b.onclick=()=>{angle=id;sync()};host.querySelector('nav').append(b)
+}
+host.querySelectorAll('select').forEach(el=>el.onchange=sync)
+host.querySelector('input').oninput=e=>fig.style.setProperty('--cut',e.target.value+'%')
+sync()
+})()
+</script>
 <section id="live" style="padding:clamp(10px,2vw,24px)">
-<h2 style="margin-top:0">P1 � Playable material trial</h2>
+<h2 style="margin-top:0">P1 · Playable material trial</h2>
 <p>Same frame, two materials. Drag the divider to compare the original on the left with the finished 2K set on the right. Gameplay uses the normal orbit camera. Other views move that camera for inspection.</p>
 <nav aria-label="P1 view"></nav>
 <div class="row"><small>Original</small><input type="range" min="0" max="100" value="50" aria-label="P1 split"><small>Manual 2K</small></div>
@@ -46,7 +81,7 @@ for(const [id,title] of Object.entries(options)){
  b.textContent=title;b.setAttribute('aria-pressed',String(id==='Frente'))
  b.onclick=()=>{
   panel.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
-  fig.querySelectorAll('img').forEach((im,i)=>{im.src='P1/'+id+(i?'B':'A')+'.png';im.alt=title+(i?' � Manual 2K':' � Original')})
+  fig.querySelectorAll('img').forEach((im,i)=>{im.src='P1/'+id+(i?'B':'A')+'.png';im.alt=title+(i?' · Manual 2K':' · Original')})
  }
  panel.querySelector('nav').append(b)
 }
