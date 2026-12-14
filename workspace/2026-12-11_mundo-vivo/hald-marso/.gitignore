@@ -1,0 +1,7 @@
+# Local study media and Blender master
+*.blend*
+*.png
+*.jpg
+*.npy
+*.json
+runtime/
