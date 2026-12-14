@@ -4,6 +4,20 @@ This repository is a desktop workspace and a starter context for its owner.
 Read `context/preferences.md`, `context/goals.md`, and the relevant project before
 working. Ask for missing personal preferences; do not invent a biography.
 
+## Context budget for every thread
+
+Keep each request at or below 272,000 input tokens including cached input.
+Run `py scripts/context_budget.py` from the workspace at startup, before
+large reads or attachments and periodically during long work. Use the latest
+request size, never the cumulative total. Count planned additions with margin.
+At 240,000 actual or projected, stop bulk reads, save a short handoff with
+paths, decisions, checks and next action, then compact or resume in a fresh
+thread before continuing. Recheck after compaction. When telemetry is missing
+or stale, read small excerpts and hand off early. Never treat missing data as
+zero or a retrospective counter as a guaranteed cap. The project config
+requests a 272,000-token window and compaction at 240,000 total tokens
+where trusted. Use `--add N` to include anticipated input in the check.
+
 ## Working rules
 
 - Keep Workspace content in English unless another language is explicitly
