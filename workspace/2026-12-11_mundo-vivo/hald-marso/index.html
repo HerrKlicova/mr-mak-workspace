@@ -24,6 +24,36 @@ input{flex:1;min-width:110px;accent-color:var(--mak-accent)}
 <body><main>
 <div class="meta">MUNDO VIVO &nbsp; / &nbsp; M4 &nbsp; / &nbsp; MATERIAL STUDY &nbsp; · &nbsp; 14 DEC 2026 &nbsp; · &nbsp; [Codex]</div>
 <h1>Hald under the same light</h1>
+<section id="live" style="padding:clamp(10px,2vw,24px)">
+<h2 style="margin-top:0">P1 � Playable material trial</h2>
+<p>Same frame, two materials. Drag the divider to compare the original on the left with the finished 2K set on the right. Gameplay uses the normal orbit camera. Other views move that camera for inspection.</p>
+<nav aria-label="P1 view"></nav>
+<div class="row"><small>Original</small><input type="range" min="0" max="100" value="50" aria-label="P1 split"><small>Manual 2K</small></div>
+<figure style="position:relative;--cut:50%">
+<img loading="lazy" src="P1/FrenteA.png" alt="P1 original">
+<img loading="lazy" src="P1/FrenteB.png" alt="P1 manual" style="position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))">
+<i style="position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fffd;pointer-events:none"></i>
+</figure>
+<p><strong>In the local player</strong> use F6 to switch materials, F7 to cycle the camera and F8 to hide the label. The trial starts in manual 2K. The separate Windows build is stored in <code>D:/MundoVivo/MarsoHald/Ingame/Prueba/Hald2K.exe</code>.</p>
+<p>The lining is darker and less glossy. Trouser shadows now show more stitching. The scarf and tabard reflect less light, and the armor keeps its original Marso metal map. The experiment reuses the equipped P1 rig, lighting and MV/Toon shader. No additional generation charges.</p>
+<p><a href="P1/Hald_P1_2K.blend" download>Download the separate 2K Blender master</a></p></section>
+<script>
+(()=>{
+const panel=document.querySelector('#live'),fig=panel.querySelector('figure')
+const options={Frente:'Front',Juego:'Gameplay',Detalle:'Detail',Espalda:'Back',Paso:'Walk',Carrera:'Run',Guardia:'Guard',GuardiaDetalle:'Guard detail',Bajo:'Low angle'}
+for(const [id,title] of Object.entries(options)){
+ const b=document.createElement('button')
+ b.textContent=title;b.setAttribute('aria-pressed',String(id==='Frente'))
+ b.onclick=()=>{
+  panel.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+  fig.querySelectorAll('img').forEach((im,i)=>{im.src='P1/'+id+(i?'B':'A')+'.png';im.alt=title+(i?' � Manual 2K':' � Original')})
+ }
+ panel.querySelector('nav').append(b)
+}
+panel.querySelector('input').oninput=e=>fig.style.setProperty('--cut',e.target.value+'%')
+})()
+</script>
+<h2>Earlier studio comparison</h2>
 <p>Keep the warm 2K version for close characters and retain the existing crowd atlas for now. Most of the visible change comes from the new color. PBR helps the helmet and plate edges. At battle scale, 2K and 4K gave identical pixels.</p>
 <nav aria-label="View"><button data-v="detail" aria-pressed="true">Armor</button><button data-v="close" aria-pressed="false">Close-up</button><button data-v="macro" aria-pressed="false">Helmet detail</button><button data-v="front" aria-pressed="false">Full figure</button><button data-v="rear" aria-pressed="false">Back</button></nav>
 <div class="row"><label>Left <select id="left"><option value="0">Original</option><option value="1">Marso color</option><option value="3">Marso PBR 2K</option></select></label>
@@ -37,7 +67,7 @@ input{flex:1;min-width:110px;accent-color:var(--mak-accent)}
 <p>At about 180 pixels tall, the figure uses the same pose and light as the close view. This is a scale test of the near model. It does not measure crowd performance or simulate the GPU crowd shader.</p>
 <p>For the resolution test Unity copied the 4K mip chain from its 2K level down. Mean absolute change per foreground RGB channel on a 0–255 scale was 0.023 for the full figure, 1.003 for the extreme helmet crop and zero in the battle shot. These measurements describe this camera and light only.</p><h2>Blender · Cycles</h2>
 <div class="grid pair"><figure><img loading="lazy" src="Original.png" alt="Original textures on the rig in Blender"><figcaption>Original color</figcaption></figure><figure><img loading="lazy" src="Marso.png" alt="Full Marso materials on the rig in Blender"><figcaption>Marso with all material maps</figcaption></figure></div>
-<figure><img loading="lazy" src="Warm.png" alt="Warm Blender materials"><figcaption>Warm color adjustment · Blender master at 4K</figcaption></figure><h2>What changed</h2><p>The new helmet has clearer rivets and a sharper sun. The rear shoulder plates look cleaner. Marso shifted the boots toward purple, the tabard toward pink and the shoulder steel toward blue. The warm version adjusts the color locally, retaining the Marso material maps. The white chest patches and nearly black trousers still stand out. Review those before adopting the look.</p>
+<figure><img loading="lazy" src="Warm.png" alt="Warm Blender materials"><figcaption>Warm color adjustment · Blender master at 4K</figcaption></figure><h2>What changed</h2><p>The new helmet has clearer rivets and a sharper sun. The rear shoulder plates look cleaner. Marso shifted the boots toward purple, the tabard toward pink and the shoulder steel toward blue. The warm version adjusts the color locally, retaining the Marso material maps. The pale chest patches and dark trousers in this earlier pass prompted the corrections in the P1 trial above.</p>
 <p>Marso Multiview edited the existing color of nine parts at 4096 × 4096, up from 2048 × 2048. The lantern already had a Marso finish. The separate equipment and crowd atlas were excluded. The editable copy preserves the rig. The material slots on each part hold Warm, Original and Marso in that order. The original source files are untouched.</p>
 <p>Unity 6.7 uses MV/Toon in a separate URP studio with the project material settings, a fixed directional light and no scene postprocessing. In the three-image rows, the middle version uses Marso color alone. The last enables tangent normals and packs metallic in red and inverted roughness in alpha. Blender also reads the IOR map.</p>
 <p>For the upload, 27 overlapping triangles were moved to unused texture space. The body upload omits 53 zero-area faces. Blender keeps the repaired UV layer and the source UVs. The Unity preview transfers the small patches back to the original UVs, where overlapping pixels remain shared.</p>
@@ -52,7 +82,7 @@ im.alt=label+' · '+v;im.loading='lazy';im.src=v+i+'.png';c.textContent=label;f.
 function update(){document.querySelectorAll('#stage img').forEach((im,i)=>{const j=$(i?'#right':'#left').value;im.src=view+j+'.png';im.alt=(labels[j]||(j=='4'?'Warm PBR 2K':'Marso PBR 2K'))+' · '+view})
 $('#stage').style.maxWidth=['detail','close','macro'].includes(view)?'760px':'470px'}
 document.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('button[data-v]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));update();grid('#three',view)})
-$('input').oninput=e=>$('#stage').style.setProperty('--at',e.target.value+'%')
+$('input[aria-label="Comparison split"]').oninput=e=>$('#stage').style.setProperty('--at',e.target.value+'%')
 $('#left').onchange=$('#right').onchange=update
 grid('#three',view);grid('#far','battle');update()
 </script></body></html>
