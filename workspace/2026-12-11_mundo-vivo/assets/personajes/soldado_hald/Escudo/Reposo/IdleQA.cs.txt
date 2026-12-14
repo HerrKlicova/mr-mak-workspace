@@ -1,0 +1,80 @@
+using UnityEngine;
+using UnityEditor;
+using MV.Juego;
+using System.Linq;
+using System.IO;
+using Object=UnityEngine.Object;
+public static class IdleQA {
+ public static void Run(){
+ var clip=MV.EditorTools.ConstruirLocomocionHald.CrearReposoLibre();AssetDatabase.SaveAssets();
+ var floor=GameObject.CreatePrimitive(PrimitiveType.Cube);
+ floor.transform.position=Vector3.down*.5f;floor.transform.localScale=new Vector3(30,1,30);
+ floor.GetComponent<Renderer>().sharedMaterial=new Material(Shader.Find("Standard")){color=new Color(.18f,.17f,.155f)};
+ var parent=new GameObject("player");parent.transform.position=Vector3.up*.04f;
+ Physics.SyncTransforms();
+ var mov=parent.AddComponent<MovimientoJugador>();
+ var go=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Hald_Physics.prefab"),parent.transform,false);
+ var anim=go.GetComponent<Animator>();
+ anim.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animacion/Hald_Locomocion.controller");
+ anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;anim.applyRootMotion=false; anim.Rebind();anim.Update(0);
+ var dyn=go.GetComponent<HaldSecondaryMotion>();
+ var socket=System.Array.Find(go.GetComponentsInChildren<Transform>(true),x=>x.name=="Socket_Arma_R");
+ var item=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Ascua/PF_Ascua_Hald.prefab"),socket,false);
+ item.transform.localRotation=new Quaternion(0,-.7071068f,-.7071068f,0);
+ var mat=new Material(Shader.Find("Standard")){mainTexture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Ascua/T_Ascua_Albedo.png")};
+ foreach(var r in item.GetComponentsInChildren<Renderer>()) r.sharedMaterial=mat;
+ var mf=item.GetComponentInChildren<MeshFilter>();
+ var impItem=(ModelImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(mf.sharedMesh));
+ if(!impItem.isReadable){impItem.isReadable=true;impItem.SaveAndReimport();}
+ var itemVerts=mf.sharedMesh.vertices;
+ var right=anim.GetBoneTransform(HumanBodyBones.RightHand);
+ Debug.Log("ITEM socket "+socket.parent.name+" right "+right.name+" "+right.InverseTransformPoint(socket.position).ToString("F4")+" local pose "+right.InverseTransformDirection(socket.forward)+" mesh "+item.GetComponentInChildren<MeshFilter>().sharedMesh.bounds);
+ dyn.Bind();dyn.SendMessage("Start");var prop=go.GetComponentInChildren<HaldShield>();prop.Bind();dyn.Bind();
+ var ah=go.AddComponent<AnimacionHald>();ah.movimiento=mov;ah.ajustes=ScriptableObject.CreateInstance<AjustesP1>();
+ ah.ajustes.suavizadoAnimacion=.08f;
+ ah.clips=anim.runtimeAnimatorController.animationClips;
+ ah.alturas=ah.clips.Select(c=>c.name=="A_Humano_Andar"?.0555f:c.name=="A_Hald_Reposo"?-.004f:(c.name=="A_Humano_Correr"||c.name=="A_Humano_Esprint"?.002f:0f)).ToArray();
+ ah.SendMessage("Awake");
+ var cam=new GameObject("QA").AddComponent<Camera>();cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.36f,.42f,.44f);cam.orthographic=true;
+ var sun=new GameObject("Key").AddComponent<Light>();sun.type=LightType.Directional;sun.transform.rotation=Quaternion.Euler(38,150,0);
+ RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;RenderSettings.ambientLight=Color.gray;
+ var skins=go.GetComponentsInChildren<SkinnedMeshRenderer>();
+ var draws=skins.Select(r=>{var ob=new GameObject("sample");ob.transform.SetParent(r.transform,false);ob.AddComponent<MeshRenderer>().sharedMaterials=r.sharedMaterials;r.enabled=false;return ob.AddComponent<MeshFilter>().sharedMesh=new Mesh();}).ToArray();
+ int boot=System.Array.FindIndex(skins,r=>r.name.Contains("Botas"));
+ Transform H(HumanBodyBones n)=>anim.GetBoneTransform(n);
+ var hip=H(HumanBodyBones.Hips);var neck=H(HumanBodyBones.Neck);var head=H(HumanBodyBones.Head);
+ var left=H(HumanBodyBones.LeftFoot);var rightFoot=H(HumanBodyBones.RightFoot);
+ var wrist=H(HumanBodyBones.LeftHand);
+ var log=new System.Collections.Generic.List<string>();
+ const string path="D:/MundoVivo/Mocap/M4Loops/shield/idle/";
+ bool full=File.Exists(path+"full");
+ for(int f=-45;f<=(full?720:144);f++){
+ float speed=f>=180 && f<285?.83f:f>=420 && f<528?3.05f:0;
+ mov.VelocidadPlano=Vector3.MoveTowards(mov.VelocidadPlano,Vector3.forward*speed,(speed>0?30:40)/60f);
+ ah.SendMessage("Update");anim.Update(1f/60);ah.SendMessage("LateUpdate");dyn.Step(1f/60);prop.SendMessage("LateUpdate");
+ if(f<0)continue;
+ skins[boot].BakeMesh(draws[boot]);
+ float l=10,r=10;
+ foreach(var v in draws[boot].vertices){
+ var pt=skins[boot].transform.TransformPoint(v);
+ if(pt.x<hip.position.x) l=Mathf.Min(l,pt.y);else r=Mathf.Min(r,pt.y);
+ }
+ float tilt=Mathf.Atan2(neck.position.z-hip.position.z,neck.position.y-hip.position.y)*Mathf.Rad2Deg;
+ Vector3 mid=(left.position+rightFoot.position)*.5f;
+ if(f==72||f==185||f==435)Debug.Log("IDLE axes "+f+" "+socket.right+" "+socket.up+" "+socket.forward+" model "+item.transform.right);
+ if(f==0||f==72)Debug.Log("IDLE "+f+" "+clip.length+" tilt "+tilt+" sole "+l+" "+r+" hip "+hip.position+" neck "+neck.position+" head "+head.position+" ankles "+left.position+" "+rightFoot.position+" wrist "+right.position+" speeds "+speed);
+ log.Add(System.FormattableString.Invariant($"{f} {tilt} {l} {r} {hip.position.y} {hip.position.z-mid.z} {head.position.z-mid.z} {head.position.y} {left.position.z} {rightFoot.position.z} {right.position.z} {wrist.position.z} {mov.VelocidadPlano.z} {ah.Nominal} {ah.Ritmo} {(anim.IsInTransition(0)?1:0)}"));
+ if(File.Exists(path+"fast") ? f!=72 : (full ? f%2!=0 : f!=0 && f!=72))continue;
+ for(int k=0;k<skins.Length;k++)skins[k].BakeMesh(draws[k]);
+ void Shot(string view,Vector3 pos){
+ cam.transform.position=pos;cam.transform.LookAt(new Vector3(0,.96f,0));cam.orthographicSize=1.13f;
+ var rt=RenderTexture.GetTemporary(480,480,24);cam.targetTexture=rt;cam.Render();if(f==0)cam.Render();RenderTexture.active=rt;
+ var img=new Texture2D(480,480,TextureFormat.RGB24,false);img.ReadPixels(new Rect(0,0,480,480),0,0);img.Apply();
+ File.WriteAllBytes(path+view+f+".png",img.EncodeToPNG());
+ RenderTexture.active=null;cam.targetTexture=null;RenderTexture.ReleaseTemporary(rt);Object.DestroyImmediate(img);}
+ Shot("front",new Vector3(0,.96f,5));Shot("side",new Vector3(5,.96f,0));
+ }
+ File.WriteAllLines(path+"frames.txt",log);
+ Debug.Log("IDLE END");
+ }
+}

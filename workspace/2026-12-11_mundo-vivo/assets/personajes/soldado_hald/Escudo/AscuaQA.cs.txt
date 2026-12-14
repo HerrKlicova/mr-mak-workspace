@@ -32,7 +32,7 @@ public static class AscuaQA {
  var ah=go.AddComponent<AnimacionHald>();ah.movimiento=mov;ah.ajustes=ScriptableObject.CreateInstance<AjustesP1>();
  ah.ajustes.suavizadoAnimacion=0;
  ah.clips=anim.runtimeAnimatorController.animationClips;
- ah.alturas=ah.clips.Select(c=>c.name=="A_Humano_Andar"?.0555f:c.name=="A_Hald_Reposo"?-.021f:0f).ToArray();
+ ah.alturas=ah.clips.Select(c=>c.name=="A_Humano_Andar"?.0555f:c.name=="A_Hald_Reposo"?-.004f:(c.name=="A_Humano_Correr"||c.name=="A_Humano_Esprint"?.002f:0f)).ToArray();
  ah.SendMessage("Awake");
  var cam=new GameObject("QA").AddComponent<Camera>();cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.36f,.42f,.44f);cam.orthographic=true;
  var sun=new GameObject("Key").AddComponent<Light>();sun.type=LightType.Directional;sun.transform.rotation=Quaternion.Euler(38,150,0);

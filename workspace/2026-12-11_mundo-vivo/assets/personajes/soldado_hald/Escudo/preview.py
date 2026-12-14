@@ -4,7 +4,7 @@ from pathlib import Path
 src=Path('D:/MundoVivo/Mocap/M4Loops/shield/motion')
 font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',19)
 title=ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf',23)
-pairs=[('Reposo','Alerta','Reposo libre','Reposo en guardia',132),('Avance','Atras','Avance    1,05 m/s','Retroceso    0,85 m/s',90),('Izquierda','Derecha','Izquierda    0,65 m/s','Derecha    0,65 m/s',72),('AI','AD','Avance izquierda','Avance derecha',84),('TI','TD','Retroceso izquierda','Retroceso derecha',78),('Andar','Correr','Marcha','Carrera',80),('Correr','Esprint','Carrera','Esprint',76)]
+pairs=[('Reposo','Alerta','Reposo libre','Reposo en guardia',144),('Avance','Atras','Avance    1,05 m/s','Retroceso    0,85 m/s',90),('Izquierda','Derecha','Izquierda    0,65 m/s','Derecha    0,65 m/s',72),('AI','AD','Avance izquierda','Avance derecha',84),('TI','TD','Retroceso izquierda','Retroceso derecha',78),('Andar','Correr','Marcha','Carrera',80),('Correr','Esprint','Carrera','Esprint',76)]
 proc=sp.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1664x496','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart','Hald.mp4'],stdin=sp.PIPE)
 for a,b,la,lb,n in pairs:
  frames=[]
