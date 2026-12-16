@@ -1,5 +1,11 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] D-176 · Recetas de Marea y Luto jugables ([PR 127](https://github.com/HerrKlicova/mundo-vivo/pull/127), en main 3ca0c55)
+
+- **Hecho:** abanico, pulso y sello de Marea (base d020) y de Luto (base d190) se aprenden en el taller, se equipan y se lanzan con el catálogo real, con los efectos de Codex de las PR 124 y 125 por `Perfil.Vfx`. m21 y m72 no cambian.
+- **Provisional:** Luto usa d190 (Maldiciones), única raíz compatible con huella de memoria; sus recetas frenan, no bajan la moral (D-176).
+- **Pruebas:** núcleo 569/569 (alcance, blancos, coste, sello ocupado/armado/cruce/expiración, Retardo); P1 `-mvPruebaMagia` 19 OK de D-176 y solo el fallo previo de m03 en lote; `-mvPrueba` y `-mvPruebaMagiaBatalla` sin fallos. Archivos: DECISIONES.md.
+
 ## 2026-12-16 · [Claude] M8: T-031..T-033 de Codex integradas (D-174, [PR 121](https://github.com/HerrKlicova/mundo-vivo/pull/121))
 
 Los PR 118, 119 y 120 están en main sin cambios, junto con la integración de Claude:
