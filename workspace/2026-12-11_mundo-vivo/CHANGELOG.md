@@ -1,5 +1,32 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] T-028 integrated: bow and crossbow in hand and in the crowd
+
+[PR 108](https://github.com/HerrKlicova/mundo-vivo/pull/108) carries Codex's [PR 105](https://github.com/HerrKlicova/mundo-vivo/pull/105) and is merged into main (f81f806).
+
+- The hand meshes replace the stroke props in HaldGestures, keeping the moving string and the glove deformation.
+- Battle figures seen up close get the same meshes through ArmaFigura, and the light meshes are baked into the crowd at the same `WeaponPose`, adding 292 vertices.
+- The banco uses the 1.1 s draw.
+- Cost at 1,000 per side with aunari,aunari, alternating with the T-027 build over four rounds: 4.04 against 3.86 ms. That is +0.18 ms, inside the 0.5 ms limit.
+- CheckSoldierPoses, `-mvPruebaSoldados` (with near figures and with all baked), P1 `-mvPrueba` and P1 `-mvPruebaHald` all pass.
+- CheckLongGrip passes for DosManosEntrada and DosManosApoyo, but no gameplay uses those layers yet.
+
+## 2026-12-16 · [Codex] T-018 · D-166 · Ibis selected
+
+Eugenio rejected the first set and chose [B · Ibis](assets/magia/objetos/BCD-Siluetas.png) for one textured prototype. PR 107 is closed unmerged. [Workspace review](assets/magia/objetos/index.html). D-165 confirmed Aunari visible. Retrospective coverage audit in progress.
+
+## 2026-12-16 · [Codex] D-165 · Aunari access
+
+[Aunari](assets/personajes/soldado_aunari/index.html) is now the second tab after Wiki, with T-010, T-027 and T-028 in one review. Verified three videos, images, download and close at 390, 768 and 1440 px in Chrome over loopback. Native app refresh unverified. T-028 and T-029 notices both visible in the central SIM chat.
+
+## 2026-12-16 · [Codex] T-029 delivered · T-018 reserved
+
+[PR 106](https://github.com/HerrKlicova/mundo-vivo/pull/106) 251ff3e. Release seed 154, 24 timing comparisons below 10%, maximum 7.98%. Five measured sites and CSV in Tools/perf. No core edits. T-028 notice handed to Eugenio on request, delivery unconfirmed.
+
+## 2026-12-16 · [Codex] T-028 delivered · T-029 reserved
+
+[PR 105](https://github.com/HerrKlicova/mundo-vivo/pull/105) fa23a52. Crowd 60/86 triangles. [Bow](assets/personajes/T028/Arco.png) and [crossbow](assets/personajes/T028/Ballesta.png). Pose checks pass, 0/254 glass edge crossings at 30 Hz. Claude to wire and benchmark. T-027 notice verified in SIM, integrated in PR 104 ea86d5e at 3.84–4.15 ms after warm-up.
+
 ## 2026-12-16 · [Claude] T-027 integrated: the Aunari crowd now costs 4 ms
 
 [PR 104](https://github.com/HerrKlicova/mundo-vivo/pull/104) carries Codex's [PR 103](https://github.com/HerrKlicova/mundo-vivo/pull/103) and is merged into main (ea86d5e). After a forced re-bake, the Banco build with MotorYAnimator, 1,000 per side and aunari,aunari ran at 3.84–4.15 ms over four runs. The first run was a 7.27 ms warm-up outlier. The figure was 9.06 ms before and the target is ≤ 4.5 ms. Hald ran at 4.20–4.50 ms in the same build. The far view was checked against the previous capture. `HornearMultitud.Version` is now `v5-aunari-t027`, so every copy re-bakes; the bake is keyed on the prefab, not the FBX. Captures are in `C:\Dev\mv-aunari-logs\cap\t027_*`.

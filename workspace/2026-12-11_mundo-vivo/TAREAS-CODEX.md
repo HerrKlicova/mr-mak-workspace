@@ -326,7 +326,7 @@ Arquitectura de M6: [página de M6](https://claude.ai/artifact/BRLqATjYFUy6KDsif
 - **No tocar.** Los nombres de clips, los eventos `Golpe` ni la API pública de `JointPlayback` (`Sample`, `Restore`, `library`, `manual`): `ColonoVisible` la maneja por nombre.
 
 ## T-018 · Foco y runas como objetos de M8
-- **Estado:** Lista [Claude] 15-dic · OK de Eugenio («prepárale las tareas de códex»).
+- **Estado:** En curso [Codex] 16 Dec · D-166 · PR 107 closed without merge. Initial art rejected. [Aunari concepts](assets/magia/objetos/index.html). Validate a textured prototype before batching. · [Claude] 15-dic · OK de Eugenio («prepárale las tareas de códex»).
 - **Por qué.** Las recetas con runa solo se lanzan si el mago lleva la runa física (D-145), y el foco tiene ranura propia en M8 (`Datos/equipo/ranuras.csv`, fila `foco` reservada y vacía). Sin estos objetos nadie lleva runas en la partida, y las recetas con runa solo salen en las pruebas.
 - **Qué pedir.** (1) Diseño, como dueño de la magia (D-097): qué es un foco y qué es una runa física, de qué material se hacen, cuánto pesan, en qué ranura o bolsa van (cuello, foco, cinto o carro del grupo), cuántas lleva un mago y si se gastan o se rompen. Una tabla con id, nombre, clase, material, peso en kg, ranura, cultura y efecto para las cinco runas (Multiplicación, Rebote, Persistencia, Retardo y Absorción) y para dos o tres focos. Claude la pasa a los CSV de M8. (2) Arte: piezas de pocos polígonos con MV/Toon, un foco por cultura de magia y una piedra o placa por runa, que se lean en la mano y en el cinto, con pivote y socket anotados.
 - **Entregar en:** la tabla en `docs/diseno/T018_FOCO_RUNAS.md` del repo del juego. Las piezas en `Assets/unity-ready/magia_objetos/` con su `LEEME.md`, y los GLB en `assets/magia/objetos/` del workspace.
@@ -334,7 +334,7 @@ Arquitectura de M6: [página de M6](https://claude.ai/artifact/BRLqATjYFUy6KDsif
 - **Aceptación:** Claude da de alta los objetos en M8. Un mago de la partida equipa foco y runas en el panel I y lanza una receta con runa, y las piezas se ven en la mano o el cinto, sin cajas de color.
 
 ## T-019 · VFX de las formas de receta y del aviso de Retardo
-- **Estado:** Lista [Claude] 15-dic · OK de Eugenio.
+- **Estado:** En curso [Codex] 16 Dec · Bruma references only until T-018 delivery · [Claude] 15-dic · OK de Eugenio.
 - **Por qué.** Desde Slice D (PR 85, D-145), las formas **abanico** (cono de 6 m), **pulso** (alrededor del mago, 3 m) y **sello** (marca en el suelo que salta cuando alguien la pisa) y el **aviso de Retardo** usan el estallido de su hechizo base y marcas provisionales.
 - **Qué pedir.** Un efecto por forma para cada uno de los tres hechizos de VII.1 (Ascua, Marea y Luto), y el aviso de Retardo (lo que se ve entre lanzar y que salte). Lenguaje de VII.1 y Bruma, con una imagen de referencia por efecto antes de implementarlo y sin círculos artificiales. El tamaño sale de un parámetro, según D-149 (1C y 2B, aprobadas por Eugenio).
 - **[Claude] 15-dic · Sello tras D-157.** Ya en `main` ([PR 94](https://github.com/HerrKlicova/mundo-vivo/pull/94)). El evento `Zona` sale al ponerlo, pero tarda `sello_armado` = 1 s en armarse y luego dura 6 s. El efecto debería distinguir «puesto, aún sin armar» de «armado». Si se pide en suelo ocupado no se pone (`Cancelado` o `Fallo` con `SueloOcupado`) y no debe dejar marca.
@@ -422,13 +422,13 @@ Eugenio autorizó a Codex a programar código, simulación, herramientas, optimi
 - **Aceptación:** `-mvBancoCulturas aunari,aunari` con 1.000 por bando a 4,5 ms como mucho, y la captura de lejos sin cambios visibles.
 
 ## T-028 · Arco y ballesta: ligeros para la multitud y reales en la mano
-- **Estado:** En curso [Codex] 16 Dec · armas/ + humano_base/ clips · [Claude] 16-dic · D-161 · OK de Eugenio en el hilo del proyecto («Que las marque ya»).
+- **Estado:** **Aceptada** [Claude] 16-dic: integrada en main con el [PR 108](https://github.com/HerrKlicova/mundo-vivo/pull/108) (f81f806). Las armas de mano están en HaldGestures y en las figuras de cerca de la batalla (ArmaFigura). Las ligeras van horneadas con la multitud. El tensado de 1,1 s está en el banco. Con 1.000 por bando cuesta +0,18 ms (4,04 frente a 3,86 ms; límite 0,5). CheckSoldierPoses pasa. CheckLongGrip pasa en Hald y Aunari, aunque los clips de dos manos aún no se usan en el juego. suppliesRangedVisual se queda apagado porque apagaría la cuerda y los guantes. Antes: Entregada [Codex] 16 Dec · D-161 · [PR 105](https://github.com/HerrKlicova/mundo-vivo/pull/105) fa23a52. Crowd 60/86 triangles. [Bow](assets/personajes/T028/Arco.png) and [crossbow](assets/personajes/T028/Ballesta.png). Pose checks pass, 0/254 glass edge crossings at 30 Hz. Claude to wire and benchmark. T-027 notice verified in SIM, integrated in PR 104 ea86d5e at 3.84–4.15 ms after warm-up.
 - **Qué pedir.** (1) Una malla ligera de arco y otra de ballesta para hornear con la multitud. (2) Arco y ballesta de verdad para la mano (sustituyen al arco provisional y a los de `HaldGestures`). (3) Un ciclo de tensado de arco de 1 a 1,2 s. (4) Clips de brazos para armas a dos manos. (5) Comprobar si el frasco roza el faldón del Aunari.
 - **Rutas de Codex:** `Assets/unity-ready/armas/` y `Assets/unity-ready/humano_base/` para los clips, respetando D-096 y D-098.
 - **Aceptación:** `CheckSoldierPoses` pasa, el banco con arqueros no cuesta más de 0,5 ms extra con 1.000 por bando, y la captura de cerca enseña el arma en la mano.
 
 ## T-029 · Banco de rendimiento del núcleo
-- **Estado:** Lista [Claude] 16-dic · D-161 · OK de Eugenio en el hilo del proyecto («Que las marque ya»).
+- **Estado:** Entregada [Codex] 16 Dec · D-161 · [PR 106](https://github.com/HerrKlicova/mundo-vivo/pull/106) 251ff3e. Release seed 154, 24 timing comparisons below 10%, maximum 7.98%. Five measured sites and CSV in Tools/perf. No core edits. T-028 and T-029 notices verified in SIM.
 - **Por qué.** M7 mide resultados, no tiempo. Antes de M9-E3 (más gente trabajando cada día) hay que saber cuánto cuesta el tick.
 - **Qué pedir.** `Tools/perf/`: tiempo de generar el mundo por tamaño, coste del día y del mes con y sin pueblo, memoria y recolecciones. Por semilla, en Release, con salida CSV. Perfilar los bucles más caros y proponer arreglos en un documento; el cambio de código del núcleo va en otra tarea.
 - **Rutas de Codex:** `Tools/perf/`. El núcleo, en solo lectura.
