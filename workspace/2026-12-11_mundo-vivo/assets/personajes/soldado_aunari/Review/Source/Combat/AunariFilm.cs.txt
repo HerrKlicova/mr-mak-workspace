@@ -1,0 +1,193 @@
+#if UNITY_EDITOR
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.IO;
+using MV.Visual;
+using MV.Juego;
+
+[DefaultExecutionOrder(9000)]
+public class AunariFilm : MonoBehaviour {
+ const string dir="C:/Dev/MV-T010/Film11/";
+ [InitializeOnLoadMethod] static void Hook(){
+  EditorApplication.playModeStateChanged += state=>{
+   if(!SessionState.GetBool("FilmAunari",false))return;
+   if(state==PlayModeStateChange.EnteredPlayMode)new GameObject("Review").AddComponent<AunariFilm>();
+   if(state==PlayModeStateChange.EnteredEditMode){SessionState.SetBool("FilmAunari",false);EditorApplication.Exit(0);}
+  };
+ }
+ public static void Run(){
+  var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+  var p1=EditorSceneManager.OpenScene("Assets/_MV/Escenas/P1_Blockout.unity",OpenSceneMode.Additive);
+  var go=GameObject.Find("Jugador");go.SetActive(false);
+  UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,scene);
+  EditorSceneManager.CloseScene(p1,true);
+  var old=go.GetComponentInChildren<AnimacionHald>(true);
+  var model=Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/unity-ready/soldado_aunari/PF_Aunari_TPose.prefab"),old.transform.parent,false);
+  model.transform.localPosition=Vector3.zero;model.transform.localRotation=Quaternion.identity;
+  var animator=model.GetComponent<Animator>();
+  animator.runtimeAnimatorController=old.GetComponent<Animator>().runtimeAnimatorController;
+  Debug.Log("P1 SHIELD "+model.GetComponent<HaldSecondaryMotion>().shieldPrefab);
+  EditorUtility.CopySerialized(old,model.AddComponent<AnimacionHald>());
+  var hand=animator.GetBoneTransform(HumanBodyBones.RightHand);
+  foreach(var t in model.GetComponentsInChildren<Transform>(true))if(t.name=="Socket_Arma_R")hand=t;
+  var gear=go.GetComponent<CombateJugador>().arma;
+  if(gear)gear.SetParent(hand,false);
+  DestroyImmediate(old.gameObject);
+  go.transform.SetPositionAndRotation(Vector3.zero,Quaternion.identity);
+  SessionState.SetBool("FilmAunari",true);EditorApplication.EnterPlaymode();
+ }
+ Camera cam; Animator anim; AunariAmber vial; Quaternion rest;
+ RenderTexture left,right; Texture2D output;
+ Vector3[] baseline; SkinnedMeshRenderer belt;Mesh sample;
+ int n=-45; float z; Transform hips;
+ void Start(){
+  Directory.CreateDirectory(dir);Time.captureFramerate=30;
+  cam=new GameObject("Studio").AddComponent<Camera>();cam.enabled=false;
+  cam.orthographic=true;cam.clearFlags=CameraClearFlags.SolidColor;
+  cam.backgroundColor=new Color(.32f,.39f,.46f);
+  var sun=new GameObject("Key").AddComponent<Light>();sun.type=LightType.Directional;
+  var director=gameObject.AddComponent<DirectorVisual>();director.sol=sun;
+  director.ajustes=Instantiate(AssetDatabase.LoadAssetAtPath<AjustesVisuales>("Assets/_MV/Visual/AjustesVisuales.asset"));
+  director.ajustes.paleta.Clear();director.Aplicar();RenderSettings.fog=false;
+  sun.transform.rotation=Quaternion.Euler(38,155,0);sun.shadows=LightShadows.Soft;
+  var fill=new GameObject("Fill").AddComponent<Light>();fill.type=LightType.Directional;fill.intensity=.55f;fill.transform.rotation=Quaternion.Euler(30,-30,0);
+  var go=FindFirstObjectByType<MovimientoJugador>(FindObjectsInactive.Include).gameObject;
+  player=go.transform;move=go.GetComponent<MovimientoJugador>();combo=go.GetComponent<CombateJugador>();
+  input=go.GetComponent<EntradaJugador>().simulada=new EntradaSimulada();
+  move.camara=new GameObject("Heading").transform;go.GetComponent<FijarObjetivo>().camara=move.camara;
+  var o=go.GetComponentInChildren<AnimacionHald>(true).gameObject;
+  go.SetActive(true);
+  foreach(var skin in o.GetComponentsInChildren<SkinnedMeshRenderer>()){
+   skin.updateWhenOffscreen=true;
+   var bounds=skin.localBounds;bounds.Expand(3f);skin.localBounds=bounds;
+  }
+  anim=o.GetComponent<Animator>();anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+  foreach(var s in o.GetComponentsInChildren<SkinnedMeshRenderer>())if(s.name.Contains("Cinturon"))belt=s;
+  sample=new Mesh();
+  vial=o.GetComponentInChildren<AunariAmber>();rest=vial.transform.localRotation;hips=anim.GetBoneTransform(HumanBodyBones.Hips);
+  left=new RenderTexture(960,960,24);right=new RenderTexture(960,960,24);output=new Texture2D(1920,960,TextureFormat.RGB24,false);
+  for(int j=-60;j<55;j++){
+   var tile=GameObject.CreatePrimitive(PrimitiveType.Cube);tile.transform.position=new Vector3(0,-.055f,j);
+   tile.transform.localScale=new Vector3(110,.1f,1);
+   var m=new Material(Shader.Find("Universal Render Pipeline/Lit"));m.color=(j%2==0?new Color(.47f,.51f,.54f):new Color(.442f,.48f,.51f));
+   tile.GetComponent<Renderer>().sharedMaterial=m;
+  }
+  File.WriteAllText(dir+"motion.csv","frame,swing,level,rebounds,clearanceMm,maxDrift,lift,dx,dy,dz,hits,block,dodge,yaw,clip\n");
+ }
+ Transform player;MovimientoJugador move;CombateJugador combo;EntradaSimulada input;
+ RenderTexture game;Animator[] levels;float distance;int lod;
+ void Update(){
+  if(n==419){
+   levels=new Animator[3];
+   for(int i=0;i<3;i++){
+    var id=i==0?"TPose":"Multitud_LOD"+i;
+    var a=levels[i]=Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/unity-ready/soldado_aunari/PF_Aunari_"+id+".prefab")).GetComponent<Animator>();
+    a.transform.position=new Vector3(0,0,7);
+    var secondary=a.GetComponent<HaldSecondaryMotion>();if(secondary)secondary.shieldPrefab=null;
+    a.runtimeAnimatorController=anim.runtimeAnimatorController;a.applyRootMotion=false;a.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+    a.SetFloat("Ritmo",1);a.SetFloat("Velocidad",.83f);a.Play("Normal",0,0);
+   }
+  }
+  if(n>=420){
+   if(n==420)player.gameObject.SetActive(false);
+   distance=4.5f+16*Mathf.Pow(Mathf.Sin(Mathf.PI*(n-420)/179),2);
+   lod=distance<9?0:distance<16?1:2;
+   for(int i=0;i<3;i++)foreach(var r in levels[i].GetComponentsInChildren<Renderer>())r.enabled=i==lod;
+   return;
+  }
+  input.golpear=n==25||n==38||n==54||n==209||n==222||n==238||n==362;
+  input.bloquear=n>=94&&n<140||n>=270&&n<306;
+  input.mover=n>=145&&n<159?Vector2.left:n>=171&&n<185?Vector2.right:n>=310&&n<326?Vector2.down:n>=326&&n<340?Vector2.up:Vector2.zero;
+  input.esquivar=n==146||n==172;
+ }
+ void Shot(RenderTexture rt,int x,Vector3 center,float size,float yaw){
+  cam.targetTexture=rt;cam.orthographicSize=size;
+  cam.transform.position=center+Quaternion.Euler(-6,yaw,0)*Vector3.forward*4;cam.transform.LookAt(center);
+  cam.Render();RenderTexture.active=rt;output.ReadPixels(new Rect(0,0,rt.width,rt.height),x,0,false);RenderTexture.active=null;
+ }
+ void OnEnable(){
+  var loop=UnityEngine.LowLevel.PlayerLoop.GetCurrentPlayerLoop();
+  for(int i=0;i<loop.subSystemList.Length;i++){
+   if(loop.subSystemList[i].type!=typeof(UnityEngine.PlayerLoop.PostLateUpdate))continue;
+   var list=new System.Collections.Generic.List<UnityEngine.LowLevel.PlayerLoopSystem>(loop.subSystemList[i].subSystemList);
+   int pos=list.FindIndex(x=>x.type==typeof(UnityEngine.PlayerLoop.PostLateUpdate.UpdateAllSkinnedMeshes));
+   if(pos<0)throw new System.Exception("Missing skin phase");
+   list.Insert(pos+1,new UnityEngine.LowLevel.PlayerLoopSystem{type=typeof(AunariFilm),updateDelegate=Capture});
+   loop.subSystemList[i].subSystemList=list.ToArray();
+  }
+  UnityEngine.LowLevel.PlayerLoop.SetPlayerLoop(loop);
+ }
+ Transform eye; Vector3[] bore;
+ float Check(Transform pin, Vector3 rail){
+  if(!eye){
+   foreach(var mf in vial.GetComponentsInChildren<MeshFilter>())if(mf.name=="Anilla"){
+    eye=mf.transform;
+    using(var data=UnityEditor.MeshUtility.AcquireReadOnlyMeshData(mf.sharedMesh)){
+     var v=new Unity.Collections.NativeArray<Vector3>(data[0].vertexCount,Unity.Collections.Allocator.Temp);data[0].GetVertices(v);
+     bore=new Vector3[24];
+     foreach(var pt in v){
+      Vector3 p=vial.transform.InverseTransformVector(eye.TransformVector(pt));
+      if(p.magnitude>.012f)continue;
+      int k=(12+Mathf.RoundToInt(Mathf.Atan2(p.y,p.x)*6/Mathf.PI))%12;
+      bore[k+(p.z>0?12:0)]=pt;
+     }
+     v.Dispose();
+    }
+   }
+  }
+  float gap=1;
+  for(int i=0;i<24;i++){
+   Vector2 a=pin.InverseTransformPoint(eye.TransformPoint(bore[i]))-rail;
+   Vector2 b=pin.InverseTransformPoint(eye.TransformPoint(bore[i%12==11?i-11:i+1]))-rail;
+   gap=Mathf.Min(gap,(a.x*b.y-a.y*b.x)/(a-b).magnitude-.00435f);
+  }
+  return gap*1000;
+ }
+ void Capture(){
+  if(!this||!enabled)return;
+  if(n<0){n++;return;}
+  if(n>=600){enabled=false;EditorApplication.ExitPlaymode();return;}
+  float yaw=player.eulerAngles.y;
+  if(n>=192){
+   if(!game)game=new RenderTexture(1920,960,24);
+   cam.targetTexture=game;cam.orthographic=false;cam.fieldOfView=60;
+   var focus=n>=420?levels[0].transform.position:player.position;
+   var offset=Quaternion.Euler(0,n>=420?20:Mathf.Lerp(-30,32,(n-192)/227f),0);
+   cam.transform.position=focus+offset*new Vector3(.45f,1.55f,n>=420?distance:4.5f);
+   cam.transform.LookAt(focus+Vector3.up);
+   cam.Render();RenderTexture.active=game;output.ReadPixels(new Rect(0,0,1920,960),0,0,false);RenderTexture.active=null;
+   if(n>=420)File.AppendAllText(dir+"lod.csv",System.FormattableString.Invariant($"{n},{distance},{lod},{levels[lod].GetCurrentAnimatorStateInfo(0).normalizedTime}\n"));
+  }else{
+  Shot(left,0,player.position+Vector3.up,1.37f,22+26*Mathf.Sin(n*.027f));
+  Shot(right,960,vial.transform.parent.position-Vector3.up*.067f,.265f,yaw+8+26*Mathf.Sin(n*.027f));
+  }
+  output.Apply(false);
+  File.WriteAllBytes(dir+n.ToString("D4")+".jpg",output.EncodeToJPG(96));
+  if(n>=420){n++;return;}
+  var info=anim.GetCurrentAnimatorClipInfo(0);
+  float level=0;for(int j=0;j<6;j++)level+=vial.liquid.GetBlendShapeWeight(j);
+  belt.BakeMesh(sample);
+  var pin=vial.transform.parent;
+  float closest=0;
+  var at=pin.TransformPoint(new Vector3(0,0,-.045f));
+  var vertices=sample.vertices;
+  for(int j=0;j<vertices.Length;j++){
+   vertices[j]=pin.InverseTransformPoint(belt.transform.TransformPoint(vertices[j]));
+   if(baseline!=null)closest=Mathf.Max(closest,Vector3.Distance(vertices[j],baseline[j]));
+  }
+  if(baseline==null)baseline=vertices;
+  Vector3 rail=Vector3.zero;int count=0;
+  foreach(int id in sample.GetIndices(1)){
+   Vector3 p=vertices[id];
+   if(Mathf.Abs(p.z+.012f)<.0001f && p.y<.006f){rail+=p;count++;}
+  }
+  if(count==0)throw new System.Exception("Missing lower rail");
+  rail/=count;
+  var leg=anim.GetBoneTransform(HumanBodyBones.LeftLowerLeg).position-anim.GetBoneTransform(HumanBodyBones.LeftUpperLeg).position;
+  var dirLocal=pin.InverseTransformDirection(-vial.transform.up);
+  File.AppendAllText(dir+"motion.csv",System.FormattableString.Invariant($"{n},{Quaternion.Angle(rest,vial.transform.localRotation)},{level},{vial.Rebounds},{Check(pin,rail)},{closest},{Vector3.Dot(leg.normalized,pin.forward)},{dirLocal.x},{dirLocal.y},{dirLocal.z},{combo.GolpesEmpezados},{combo.Bloqueando},{move.Esquivando},{yaw},{(info.Length>0?info[0].clip.name:"none")}\n"));
+  if(n%60==0)Debug.Log("FILM "+n);n++;
+ }
+}
+#endif

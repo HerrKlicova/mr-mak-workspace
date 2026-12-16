@@ -1,0 +1,39 @@
+MODEL Assets/unity-ready/humano_base/Articulaciones/Generated/PF_Humano_D084.prefab clips=7 skins=Humano_Arm_L=599,Humano_Arm_R=598,Humano_Foot_L=337,Humano_Foot_R=337,Humano_Forearm_L=472,Humano_Forearm_R=472,Humano_Hand_L=732,Humano_Hand_R=737,Humano_Head=21731,Humano_Shin_L=223,Humano_Shin_R=221,Humano_Thigh_L=201,Humano_Thigh_R=204,Humano_Torso=1333
+AX M9 A_Hald_Reposo
+SEAM Humano_Arm_L 21
+SEAM Humano_Arm_R 21
+AX M9 A_Hald_Reposo
+SEAM Humano_Arm_L 21
+SEAM Humano_Arm_R 21
+AX M13 A_Hald_Reposo
+SEAM Humano_Arm_L 21
+SEAM Humano_Arm_R 21
+AX M14 A_Hald_Reposo
+SEAM Humano_Arm_L 21
+SEAM Humano_Arm_R 21
+AX M15 A_Hald_Reposo
+SEAM Humano_Arm_L 21
+SEAM Humano_Arm_R 21
+AX M12 A_Hald_Reposo
+SEAM Humano_Arm_L 21
+SEAM Humano_Arm_R 21
+MODEL Assets/unity-ready/humano_base/PF_Humana.prefab clips=0 skins=Humana_Arm_L=987,Humana_Arm_R=989,Humana_Foot_L=861,Humana_Foot_R=875,Humana_Forearm_L=740,Humana_Forearm_R=748,Humana_Hand_L=1254,Humana_Hand_R=1243,Humana_Head=20740,Humana_Shin_L=342,Humana_Shin_R=337,Humana_Thigh_L=331,Humana_Thigh_R=329,Humana_Torso=4308
+AX F9 A_Hald_Reposo
+SEAM Humana_Arm_L 21
+SEAM Humana_Arm_R 21
+AX F9 A_Hald_Reposo
+SEAM Humana_Arm_L 21
+SEAM Humana_Arm_R 21
+AX F13 A_Hald_Reposo
+SEAM Humana_Arm_L 21
+SEAM Humana_Arm_R 21
+AX F14 A_Hald_Reposo
+SEAM Humana_Arm_L 21
+SEAM Humana_Arm_R 21
+AX F15 A_Hald_Reposo
+SEAM Humana_Arm_L 21
+SEAM Humana_Arm_R 21
+AX F12 A_Hald_Reposo
+SEAM Humana_Arm_L 21
+SEAM Humana_Arm_R 21
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

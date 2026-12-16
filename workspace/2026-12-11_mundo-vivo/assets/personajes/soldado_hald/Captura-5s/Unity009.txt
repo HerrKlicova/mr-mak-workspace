@@ -1,0 +1,46 @@
+TAKE A_Humano_FilaA 2,433333 30 True events 
+TAKE A_Humano_FilaB 2,766667 30 True events 
+TAKE A_Humano_FilaC 5,133334 30 True events 
+TAKE A_Humano_MuroEntrar 1,1 30 False events 
+TAKE A_Humano_MuroMantener 2,566667 30 True events 
+TAKE A_Humano_Vitorear 3,2 30 False events 
+TAKE A_Humano_Huir 0,8333334 30 True events 
+RESULT A_Humano_FilaA count 73 low 0,0014 peak 0,1558 seam 0,00000 bend 23,34
+RESULT A_Humano_FilaB count 83 low 0,0014 peak 0,1532 seam 0,00000 bend 23,75
+RESULT A_Humano_FilaC count 154 low 0,0014 peak 0,1611 seam 0,00000 bend 23,34
+RESULT A_Humano_MuroEntrar count 33 low 0,0014 peak 0,5007 seam 0,50069 bend 24,23
+RESULT A_Humano_MuroMantener count 77 low 0,0014 peak 0,0292 seam 0,00143 bend 24,77
+RESULT A_Humano_Vitorear count 96 low 0,0014 peak 1,1780 seam 0,05706 bend 23,00
+RESULT A_Humano_Huir count 25 low 0,0015 peak 1,1475 seam 0,00003 bend 48,38
+ROW 0 actors 20 phases 20 distinct head yaw 14
+ROW 15 actors 20 phases 20 distinct head yaw 13
+ROW 30 actors 20 phases 20 distinct head yaw 13
+ROW 45 actors 20 phases 20 distinct head yaw 13
+ROW 60 actors 20 phases 20 distinct head yaw 15
+ROW 75 actors 20 phases 20 distinct head yaw 14
+STEP 0 0,0448
+STEP 1 0,0133
+STEP 2 0,0015
+STEP 3 0,0015
+STEP 4 0,0015
+STEP 5 0,0015
+STEP 6 0,0015
+STEP 7 0,0015
+STEP 8 0,0162
+STEP 9 0,0357
+STEP 10 0,0755
+STEP 11 0,1342
+STEP 12 0,0708
+STEP 13 0,0292
+STEP 14 0,0015
+STEP 15 0,0015
+STEP 16 0,0015
+STEP 17 0,0015
+STEP 18 0,0015
+STEP 19 0,0015
+STEP 20 0,0015
+STEP 21 0,0119
+STEP 22 0,0496
+STEP 23 0,0841
+STEP 24 0,0912
+STEP 25 0,0448

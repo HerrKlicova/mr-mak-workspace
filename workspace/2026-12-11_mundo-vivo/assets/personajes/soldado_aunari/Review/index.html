@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aunari · Material study</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;padding:32px 4%;max-width:1450px;background:#131e29;color:#f5e5c4;font:16px/1.5 system-ui}h1,h2{font:normal clamp(28px,4vw,54px) Georgia;margin:.4em 0}small,a{color:#ebb369}p{color:#c6ced5;max-width:74ch}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}img{width:100%;display:block}figure{margin:0}figcaption{padding:10px 0}h2{font-size:28px;margin-top:1.6em}.far img{width:min(280px,100%);margin:auto}.far figure{background:#cfd9ec;color:#162636;text-align:center}.far a{display:block}footer{margin:2em 0} @media(max-width:640px){section{gap:.4em}body{padding:16px 3%}figcaption{font-size:13px}}</style>
+<small>MUNDO VIVO　 /　 T-010　 /　 15 DEC 2026　 /　 [Codex]</small>
+<h1>Aunari guard</h1>
+<p>Compare the original albedos with the Blender finish on the same fitted meshes. Each pair uses the same camera and light. Select an image for full resolution.</p>
+<video controls playsinline preload="metadata" style="width:100%" src="Batalla.mp4"></video><p><a href="Manos.jpg">Grip comparison</a> · <a href="Source/Battle/battle.csv">Battle data</a> · <a href="Combate.mp4">P1 combat</a> · <a href="Pasador.mp4">Walk and run</a> · <a href="4.jpg">64 soldiers</a> · <a href="Source/Combat/times.csv">Editor frame times</a></p><main></main>
+<footer><a href="Aunari.blend">Packed Blender master</a>　 ·　 <a href="../Aunari-02.png">Approved concept</a>　 ·　 <a href="https://github.com/HerrKlicova/mundo-vivo/pull/93">Draft PR 93</a></footer>
+<script>
+for(const [title,desc,images,small] of [
+['Belt fitting','The stitched leather keeper carries the brass D-ring. Projection was reduced by one quarter.',[['LongD','First fitting'],['Stud','Shortened fitting']]],
+['Waist','The riveted keeper and belt form one skinned mesh.',[['Belt','Front'],['WaistBack','Rear']]],
+['Boot opening','The trouser folds meet the wrap before narrowing inside each boot.',[['Boots','Front'],['BootSide','Side']]],
+['Fit revision','Helmet and turban at 86.5% and vial at 193% of their original dimensions.',[['V1/ArtBody0','Previous fit'],['ArtBody0','Revised fit']]],
+['Details','Checked against the approved frontal pose.',[['Profile','Helmet and wrap'],['Belt','Amber vial']]],
+['Portrait','Ivory linen, darker copper shadows and more contrast in the rivets. The collar and tunic share a deeper blue.',[['RawDetail','Tripo · 4K'],['ArtDetail','Blender · 4K']]],
+['Fit','The independent belt vial is present in both versions. The single boot and shoulder were mirrored.',[['RawBody0','Before'],['ArtBody0','After']]],
+['Strategy scale','Approximate distance study in Blender, around 150 pixels tall.',[['RawFar','Before'],['ArtFar','After']],true],
+['Unity · MV/Toon','Earlier revision · Isolated Humanoid pose samples with the 2K game textures. The stills do not evaluate spring motion.',[['UnityTPoseAndar','Walk'],['UnityTPoseCorrer','Run']]],
+['Crowd','The distant model uses one atlas. Its eye and belt detail simplify at this scale.',[['FarTPoseAndar','Full model'],['FarMultitud_LOD2Andar','LOD 2 · 5,794 triangles']]],
+['Crowd detail','Close inspection of the reduced meshes.',[['UnityMultitud_LOD1Correr','LOD 1 · 15,251 triangles'],['UnityMultitud_LOD2Correr','LOD 2 · 5,794 triangles']]]
+]) document.querySelector('main').insertAdjacentHTML('beforeend','<h2>'+title+'</h2><p>'+desc+'</p><section class="'+(small?'far':'')+'">'+images.map(([n,c])=>'<figure><a href="'+n+'.png"><img alt="'+title+' '+c+'" src="'+n+'.png"></a><figcaption>'+c+'</figcaption></figure>').join('')+'</section>')
+</script></html>

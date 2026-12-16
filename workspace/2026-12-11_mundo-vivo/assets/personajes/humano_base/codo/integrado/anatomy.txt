@@ -1,0 +1,72 @@
+  var bones=skins.SelectMany(sk=>sk.bones).Distinct().ToDictionary(t=>t.name);
+  Debug.Log("BONES "+string.Join(",",bones.Keys));
+  var bind=bones.Values.ToDictionary(t=>t,t=>t.localRotation);
+  var hips=bones["Hips"];var center=hips.position;
+  void Spin(string bone,Q delta){var t=bones[bone];t.rotation=delta*t.rotation;}
+  var raw=File.ReadAllLines(Path.Combine(folder,"stride.csv")).Select(line=>line.Split(',').Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray()).ToArray();
+  foreach(var prop in gear.props)if(prop)prop.gameObject.SetActive(false);
+  foreach(var p in all)p.rend.sharedMaterial=copy;
+  foreach(var o in others)if(!o.sk.name.EndsWith("_Head"))GameObject.Find(o.sk.name+" sample").GetComponent<MeshRenderer>().sharedMaterial=copy;
+  var feet=others.Where(o=>o.sk.name.Contains("_Foot")).ToArray();
+  int run=Environment.GetEnvironmentVariable("MV_PREVIEW")=="yes"?10:1;
+  for(int mode=0;mode<2;mode++)for(int f=0;f<(mode==0?160:100);f+=run){
+   foreach(var kv in bind)kv.Key.localRotation=kv.Value;
+   hips.position=center;
+   float ease(float t)=>SmoothStep(0,1,Clamp01(t));
+   float pulse(float k,int a,int b,int c,int d)=>ease((k-a)/(b-a))-ease((k-c)/(d-c));
+   float look(float k)=>pulse(k,3,21,30,53)-pulse(k,41,61,73,93);
+   float nod=pulse(f,88,102,107,117)-.73f*pulse(f,115,126,131,144);
+   float tilt=pulse(f,132,142,146,159);
+   if(mode==0){
+    Spin("Chest",Q.AngleAxis(12*look(f-6),V.up));
+    Spin("Neck",Q.Euler(10*nod,18*look(f-2),-4*look(f-2)+10*tilt));
+    Spin("Head",Q.Euler(13*nod,22*look(f),4.5f*look(f)+6*tilt));
+   }else{
+    hips.position+=new V(.023f*Sin(2*PI*f/100),0,0);
+    Spin("Hips",Q.Euler(raw[f][3]-15,-4*Cos(f*.02f*PI),-2*Sin(f*.02f*PI)));
+    Spin("Chest",Q.Euler(2,8*Cos(f*.02f*PI),2*Sin(f*.02f*PI)));
+    Spin("Neck",Q.Euler(-2,-4*Cos(f*.02f*PI),0));
+    foreach(int side in new[]{1,-1}){
+     string end=side==1?"_R":"_L";int k=(f+(side==1?0:50))%100;
+     var row=raw[k];float h=row[5]-15,b=Max(1,row[6]),ank=row[7];
+     Spin("UpperLeg"+end,Q.Euler(-h,-side*3,side*(-4+row[4]*.42f)));
+     Spin("LowerLeg"+end,Q.AngleAxis(b,V.right));
+     Spin("Foot"+end,Q.AngleAxis(-ank,V.right));
+     if(bones.ContainsKey("Toes"+end))Spin("Toes"+end,Q.AngleAxis(-31*pulse(k,40,58,60,72),V.right));
+    }
+   }
+   foreach(int side in new[]{1,-1}){
+    var a=side==1?hands.right:hands.left;
+    float swing=mode==0?0:14*Cos(f*.02f*PI)*side;
+    var restUpper=a.upper.rotation;
+    a.upper.parent.rotation=Q.AngleAxis(-side*13,V.forward)*a.upper.parent.rotation;
+    a.upper.rotation=Q.AngleAxis(swing,V.right)*Q.AngleAxis(-side*81,V.forward)*restUpper;
+    a.lower.rotation=Q.AngleAxis(-15-3*Sin(f*.02f*PI),V.right)*a.lower.rotation;
+   }
+   hands.Apply();
+   if(mode==1){
+    float floor=10;
+    foreach(var foot in feet){foot.sk.BakeMesh(foot.geo);foreach(var v in foot.geo.vertices)floor=Min(floor,foot.sk.transform.TransformPoint(v).y);}
+    hips.position-=floor*V.up;
+    Debug.Log("GROUND "+f+" "+floor);
+   }
+   foreach(var other in others)other.sk.BakeMesh(other.geo);
+   foreach(var part in all){part.Bake();part.mesh.vertices=part.pos;part.mesh.RecalculateBounds();}
+   version4=true;Apply();Refine(true);Left(hands,others);Join(f,others);
+   var foreL=others.First(z=>z.sk==leftParts[1].skin);
+   all[2].rend.enabled=false;
+   GameObject.Find(leftParts[2].skin.name+" sample").GetComponent<MeshRenderer>().enabled=false;
+   selected=2;
+   Fit(0,all[1].mesh,all[1].rest,null,arm.hand.position,arm.hand.rotation*Q.Inverse(hand0),copy,null,f);
+   Fit(1,foreL.geo,leftParts[1].rest,foreL.sk.transform,hands.left.hand.position,hands.left.hand.rotation*Q.Inverse(leftPalm),copy,null,f);
+   for(int view=0;view<2;view++){
+    V target=mode==0?new V(0,1.52f,0):new V(0,view==0?.923f:.56f,0);
+    cam.orthographicSize=mode==0?.386f:view==0?1.014f:.63f;
+    cam.transform.position=target+(view==0?new V(.35f,.2f,3):new V(3,.23f,.58f));cam.transform.LookAt(target);
+    if(f==0)cam.Render();cam.Render();RenderTexture.active=rt;img.ReadPixels(new Rect(0,0,size,size),0,0);img.Apply();
+    File.WriteAllBytes(Path.Combine(folder,$"anat{mode}{view}_{f:000}.png"),img.EncodeToPNG());
+   }
+  }
+ }
+}
+

@@ -1,0 +1,8 @@
+0 support abs mm 0.00037881546 swing max 38.55125 drift mm summed xz [0.01379848 0.16966035]
+knee max change 5.43 at 98 range 5.592911 65.418846
+hip max change 4.5 at 90 range 888.755 949.5362
+ankle Z max change 25.29 at 87 range -340.72235 260.387
+1 support abs mm 0.00038184226 swing max 38.51643 drift mm summed xz [0.01176447 0.14208257]
+knee max change 5.05 at 90 range 6.4095 66.03711
+hip max change 4.5 at 90 range 888.6021 948.0826
+ankle Z max change 25.22 at 87 range -338.77414 260.39105

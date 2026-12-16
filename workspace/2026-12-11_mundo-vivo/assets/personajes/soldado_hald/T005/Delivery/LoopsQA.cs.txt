@@ -1,0 +1,119 @@
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Playables;
+using UnityEngine.Animations;
+using System.Linq;
+using System.IO;
+public static class LoopsQA {
+ const string folder="Assets/Models/";
+ static T Load<T>(string file) where T:UnityEngine.Object => AssetDatabase.LoadAssetAtPath<T>(folder+file);
+ static ModelImporter Model(string file)=>(ModelImporter)AssetImporter.GetAtPath(folder+file);
+ static void Check(bool result,string what){if(!result)throw new System.Exception(what);}
+ public static void Run(){
+ var original=Load<GameObject>("SK_Hald_TPose.fbx").GetComponent<Animator>();
+ foreach(var name in Directory.GetFiles(folder+"Animaciones","*.fbx")){
+ var key=Path.GetFileNameWithoutExtension(name);
+ var imp=Model("Animaciones/"+key+".fbx");
+ if(!File.Exists("verify.txt")){
+ imp.preserveHierarchy=true; imp.animationType=ModelImporterAnimationType.Human;
+ imp.avatarSetup=ModelImporterAvatarSetup.CopyFromOther;
+ imp.sourceAvatar=original.avatar;
+ imp.animationCompression=ModelImporterAnimationCompression.Off;
+ imp.SaveAndReimport();
+ var clips=imp.defaultClipAnimations;
+ foreach(var c in clips){
+ c.name=key;c.loopTime=true;
+ c.lockRootRotation=c.lockRootHeightY=c.lockRootPositionXZ=true;
+ c.keepOriginalOrientation=c.keepOriginalPositionY=c.keepOriginalPositionXZ=true;
+ }
+ imp.clipAnimations=clips;
+ imp.SaveAndReimport();
+ }
+ var clip=AssetDatabase.LoadAllAssetsAtPath(imp.assetPath).OfType<AnimationClip>().First(c=>c.humanMotion&&!c.name.StartsWith("__"));
+ Check(!AnimationUtility.GetCurveBindings(clip).Any(b=>b.path.Contains("DYN_")),"dynamic bindings");Check(clip.name==key&&clip.isLooping&&clip.humanMotion,"clip "+key); Debug.Log("CLIP "+key);var cam=new GameObject("QA").AddComponent<Camera>();
+ cam.clearFlags=CameraClearFlags.SolidColor;
+ cam.backgroundColor=new Color(.36f,.42f,.44f);
+ cam.orthographic=true;
+ var sun=new GameObject("Key").AddComponent<Light>();
+ sun.type=LightType.Directional;
+ sun.transform.rotation=Quaternion.Euler(38,150,0);
+ RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
+ RenderSettings.ambientLight=Color.gray;
+ foreach(int level in new[]{1,2,0}){
+ string file="SK_Hald_Multitud_LOD"+level+".fbx";
+ if(level==0)file="SK_Hald_TPose.fbx"; var model=Model(file); var go=Object.Instantiate(Load<GameObject>(file));
+ var anim=go.GetComponent<Animator>();
+ Check(anim.avatar.isValid&&anim.isHuman,"invalid avatar");
+ foreach(var human in model.humanDescription.human) Check(anim.GetComponentsInChildren<Transform>().Any(t=>t.name==human.boneName),"missing "+human.boneName);
+ Check(anim.GetBoneTransform(HumanBodyBones.LeftToes)&&anim.GetBoneTransform(HumanBodyBones.RightToes),"toes");
+ if(level>0)Check(!go.GetComponentsInChildren<Transform>().Any(t=>t.name.StartsWith("DYN_")),"dynamics");
+ var r=go.GetComponentsInChildren<SkinnedMeshRenderer>().First(x=>level!=0||x.name.Contains("Botas"));
+ var mesh=r.sharedMesh;
+ Debug.Log($"QA {file} {mesh.vertexCount} vertices {mesh.triangles.Length/3} triangles, human {anim.avatar.humanDescription.human.Length}, texture {r.sharedMaterials.Single().mainTexture}, clip {clip.length}");
+ if(level>0)Check(r.sharedMaterial.mainTexture,"atlas");
+ r.updateWhenOffscreen=true;
+ anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+ anim.applyRootMotion=false;
+ var graph=PlayableGraph.Create();
+ graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+ var player=AnimationClipPlayable.Create(graph,clip);
+ AnimationPlayableOutput.Create(graph,"walk",anim).SetSourcePlayable(player);
+ graph.Play();
+ var baked=new Mesh();
+ Vector3 first=Vector3.zero;
+ float travel=0,seam=0,lo=10,hi=-10;
+ int count=Mathf.RoundToInt(clip.length*30); for(int f=0;f<=count*3;f++){
+ player.SetTime(f*clip.length/count);
+ graph.Evaluate(0);
+ r.BakeMesh(baked);
+ var foot=anim.GetBoneTransform(HumanBodyBones.LeftFoot).position;
+ if(f==0) first=foot;
+ travel=Mathf.Max(travel,Vector3.Distance(first,foot));
+ if(f%count==0)seam=Mathf.Max(seam,Vector3.Distance(first,foot));
+ float floor=baked.vertices.Min(v=>r.transform.TransformPoint(v).y);
+ lo=Mathf.Min(lo,floor);hi=Mathf.Max(hi,floor);
+  if(f<count){
+ var rf=anim.GetBoneTransform(HumanBodyBones.RightFoot).position;
+ var toe=anim.GetBoneTransform(HumanBodyBones.LeftToes).position;
+ var rt2=anim.GetBoneTransform(HumanBodyBones.RightToes).position;
+ Debug.Log(System.FormattableString.Invariant($"CONTACT {key} {level} {f} {floor} {foot.x} {foot.y} {foot.z} {rf.x} {rf.y} {rf.z} {toe.x} {toe.y} {toe.z} {rt2.x} {rt2.y} {rt2.z}"));
+ }
+ if(f<count && level==1 && !File.Exists("fast.txt")){
+ var right=anim.GetBoneTransform(HumanBodyBones.RightFoot).position;
+ var lh=anim.GetBoneTransform(HumanBodyBones.LeftHand).position;
+ var rh=anim.GetBoneTransform(HumanBodyBones.RightHand).position;
+ Debug.Log(System.FormattableString.Invariant($"TRACK {f} {floor} {foot.y} {foot.z} {right.y} {right.z} {lh.z} {rh.z}"));
+ var display=new GameObject("sample"); display.transform.SetParent(r.transform,false); display.AddComponent<MeshFilter>().sharedMesh=baked; display.AddComponent<MeshRenderer>().sharedMaterial=r.sharedMaterial; r.enabled=false; void Shot(string id,Vector3 pos,float y,float zoom,int size){
+ cam.transform.position=pos;
+ cam.transform.LookAt(new Vector3(0,y,0));
+ cam.orthographicSize=zoom;
+ var rt=RenderTexture.GetTemporary(size,size,24);
+ cam.targetTexture=rt;cam.Render();
+ RenderTexture.active=rt;
+ var tex=new Texture2D(size,size,TextureFormat.RGB24,false);
+ tex.ReadPixels(new Rect(0,0,size,size),0,0);
+ tex.Apply();
+ File.WriteAllBytes("D:/MundoVivo/Mocap/M4Loops/"+key+"_"+id+f+".png",tex.EncodeToPNG());
+ RenderTexture.active=null;cam.targetTexture=null;RenderTexture.ReleaseTemporary(rt);Object.DestroyImmediate(tex);
+ }
+ Shot("front",new Vector3(0,1,5),.92f,1,416);
+ Shot("side",new Vector3(5,1,0),.92f,1,416);
+ if(f%6==0)Shot("rear",new Vector3(0,1,-5),.92f,1,416);
+ if(f%6==0)Shot("low",new Vector3(.25f,-1.7f,-3),.78f,.52f,416);
+ if(f%6==0)Shot("battle",new Vector3(2,2,5),.92f,1.18f,level==1?124:62); Object.DestroyImmediate(display);r.enabled=true;
+ }
+ }
+ Debug.Log($"QA travel {travel:F4} seam {seam:F5} soles {lo:F4}..{hi:F4} root {go.transform.position}");
+ Check(go.transform.position.sqrMagnitude<1e-8f && travel>.13f&&seam<.01f,"walk");
+ graph.Destroy();Object.DestroyImmediate(go);
+ }
+ Object.DestroyImmediate(cam.gameObject); Object.DestroyImmediate(sun.gameObject);}
+ Debug.Log("QA PASS");
+ }
+}
+
+
+
+
+
+

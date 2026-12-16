@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-mak-report="document">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascua de Hald · Mundo Vivo</title>
+<link rel="stylesheet" href="../_shared/report.css">
+<script defer src="../_shared/report.js"></script>
+</head>
+<body><main class="container">
+<p>Hald · Approved reference · Geometry review</p>
+<h1>Ascua de Hald</h1>
+<p>Historical comparison under identical lighting. Production now uses Tripo with color, followed by Marso Edit Texture and PBR in Blender.</p>
+<img style="display:block;width:100%;height:auto" width="1728" height="1080" loading="lazy" src="assets/sword-study/manual/comparison.png" alt="Tripo on the left of each pair, manual Blender on the right. Front, 50 degree and wireframe views.">
+<p><a download href="assets/sword-study/Ascua-Hald.zip">Download both studies and sources</a> · <a href="TECNICA.md">3D workflow</a></p>
+<table>
+<thead><tr><th>Mesh</th><th>Tripo P2</th><th>Manual</th></tr></thead>
+<tbody>
+<tr><td>Vertices</td><td>1,309</td><td>680</td></tr>
+<tr><td>Quads</td><td>1,118</td><td>660</td></tr>
+<tr><td>Triangle faces</td><td>266</td><td>0</td></tr>
+<tr><td>Triangulated</td><td>2,502</td><td>1,320</td></tr>
+<tr><td>Open edges</td><td>114</td><td>0</td></tr>
+<tr><td>Split vertices¹</td><td>2,579</td><td>1,558</td></tr>
+<tr><td>Editable</td><td><a download href="assets/sword-study/tripo/Ascua_P2.blend">Blend</a></td><td><a download href="assets/sword-study/manual/Ascua_Manual.blend">Blend</a></td></tr>
+<tr><td>Exchange</td><td><a download href="assets/sword-study/tripo/Ascua_P2.fbx">FBX</a></td><td><a download href="assets/sword-study/manual/Ascua_Manual.fbx">FBX</a></td></tr>
+</tbody></table>
+<p>¹ Estimated by vertex index, UV and corner normal in Blender. Actual Unity counts depend on the importer. The ten editable manual parts should be batched or joined on a runtime copy where appropriate.</p>
+<h2>Tripo Studio · Smart Mesh P2.0</h2>
+<p>One approved PNG, 1,200 requested quad faces and a 2K color texture. The raw FBX is untouched. Its seven shells have open edges around the lower fittings. Inspect coverage before painting. No degenerate faces or collapsed UV triangles were found.</p>
+<img style="display:block;width:100%;height:auto" width="1200" height="900" loading="lazy" src="assets/sword-study/tripo/review.png" alt="Tripo color, clay, rear, profile and topology">
+<h2>Blender · Manual study</h2>
+<p>The mesh was built independently in Blender 5.2.1 using GPT-6.3 Astra. Both studies use Z up, a front camera looking along +Y and a centered pivot, normalized to one metre for comparison. Thickness and rear are inferred. Final character scale and attachment remain open.</p>
+<p>All ten parts are closed. Contact, topology and UV checks passed. The amber and bezel pairs were too small for automated density scoring and were reviewed visually. The shared 2K atlas covers 69.66% of the tile with 4 px padding. Local stretch remains near the tip. Preserve the atlas in the Marso working copy.</p>
+<p><a href="assets/sword-study/manual/overlay.png">Outline check</a> · <a href="assets/sword-study/manual/review/joints.png">Contacts</a> · <a href="assets/sword-study/manual/uv/uv.png">UV layout</a> · <a href="assets/sword-study/manual/uv/stretch.png">Stretch</a></p>
+<h2>Approved source</h2>
+<img style="display:block;width:100%;height:auto" width="1280" height="720" loading="lazy" src="assets/sword-study/ascua.png" alt="Front view of Ascua de Hald with a copper crown and a single amber crystal">
+<p><a download href="assets/sword-study/ascua.png">Download original PNG</a> · <a href="assets/sword-study/prompt.txt">Prompt</a> · <a href="https://elevenlabs.io/app/flows/A9MFToGD4h1B4REv8bHL">ElevenLabs flow</a></p>
+<h2>Reference review</h2>
+<p>The copper silhouette echoes the painted crown above it. The single amber crystal keeps Hald’s magic concentrated at the centre. The full outline is visible, although the dark backdrop reduces contrast around the black leather.</p>
+<p>ElevenLabs · GPT Image 2.5 Sunburst · 675 credits · 1280 × 720. The flow used Armas y equipo and LORE – Hald as visual references. It returned a landscape canvas with a dark background despite the portrait brief.</p>
+<p>Earlier Marso trials used a different prompt. Unity import remains open. <a href="assets/sword-study/marso/Ascua_PBR.png">Compare finishes</a> · <a download href="assets/sword-study/marso/Tripo/Ascua_Tripo_PBR.blend">Tripo PBR</a> · <a download href="assets/sword-study/marso/Manual/Ascua_Manual_PBR.blend">Manual PBR</a></p>
+</main></body></html>

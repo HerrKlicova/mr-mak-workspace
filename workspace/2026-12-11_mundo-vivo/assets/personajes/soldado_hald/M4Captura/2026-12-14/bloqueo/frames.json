@@ -1,0 +1,27 @@
+{
+  "input": "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\personajes\\soldado_hald\\M4Captura\\2026-12-14\\bloqueo.mp4",
+  "entity": "bloqueo",
+  "threshold": 1.2,
+  "max_frames": 24,
+  "frame_count": 3,
+  "frames": [
+    {
+      "index": 1,
+      "frame": 0,
+      "timestamp": 0.0,
+      "path": "frames/0001.jpg"
+    },
+    {
+      "index": 2,
+      "frame": 48,
+      "timestamp": 2.0,
+      "path": "frames/0002.jpg"
+    },
+    {
+      "index": 3,
+      "frame": 86,
+      "timestamp": 3.58,
+      "path": "frames/0003.jpg"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+A_Humano_Correr 23 peak-to-peak bound mm 0.002 sole range mm [ 0.1  87.59]
+A_Humano_Esprint 19 peak-to-peak bound mm 0.001 sole range mm [ 0.1  93.92]
+A_Humano_GuardiaAdelante 44 peak-to-peak bound mm 0.003 sole range mm [0.09 1.03]
+A_Humano_GuardiaAtras 44 peak-to-peak bound mm 0.003 sole range mm [0.09 1.03]
+A_Humano_GuardiaDerecha 39 peak-to-peak bound mm 0.003 sole range mm [0.09 1.03]
+A_Humano_GuardiaIzquierda 39 peak-to-peak bound mm 0.003 sole range mm [0.09 1.03]

@@ -1,0 +1,20 @@
+   if(id==0){
+    V axis=(wrist-arm.lower.position).normalized;
+    V outer=rot*V.up,thumb=V.Cross(axis,outer).normalized;
+    V offset=world-wrist;
+    float along=V.Dot(offset,axis);
+    float amount=S(-.164f,-.062f,x);
+    float taper=S(-.169f,0,x);
+    float yc=.010f*S(-.19f,-.09f,x)*(1-S(-.07f,0,x));
+    float zc=-.012f*S(-.175f,-.08f,x)*(1-S(-.070f,0,x));
+    float y=V.Dot(offset,outer)-yc,z=V.Dot(offset,thumb)-zc;
+    float ang=Atan2(z/.041f,y/.032f);
+    float axial=Lerp(along,x,amount*.94f)-.008f*taper;
+    float ry=Lerp(.042f,.026f,taper);
+    float rz=Lerp(.048f,.037f,taper);
+    float fade=1-S(-.155f,0,x);
+    float u=Lerp(V.Dot(offset,outer),ry*Cos(ang)+.006f*fade,amount);
+    float v1=Lerp(V.Dot(offset,thumb),rz*Sin(ang)-.006f*fade,amount);
+    V shaped=wrist+axis*axial+outer*u+thumb*v1;
+    q=Q.Inverse(rot)*(shaped-wrist);
+   }else{

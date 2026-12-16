@@ -1,0 +1,52 @@
+<!doctype html><html lang="es" data-mak-report="document" data-mak-theme="custom"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vareth VII · Tres escuelas</title>
+<link rel="stylesheet" href="../../../../_shared/report.css"><script defer src="../../../../_shared/report.js"></script>
+<style>
+*{box-sizing:border-box}html[data-mak-report] body{--mak-bg:#0d1217;--mak-surface:#141c23;--mak-text:#e5e6e3;--mak-muted:#afbfc6;--mak-accent:#e8c794;background:#0d1217;color:#e5e6e3;font:16px/1.53 system-ui;margin:0;padding:0}
+main{width:min(1150px,94%);margin:0 auto;padding:32px 0 70px}
+html[data-mak-report] main :is(h1,h2){font:normal clamp(30px,5vw,62px)/1.08 Georgia,serif;color:#f5eddf;margin:10px 0 15px}
+html[data-mak-report] main h2{font-size:clamp(27px,4vw,40px)}
+small{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#e8c794}
+a{color:#ebc995;text-underline-offset:4px}p,figcaption{color:#bccad2;max-width:79ch}p{margin:8px 0 17px}
+nav,.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0}
+button{color:#d5e0e6;background:#19232d;border:1px solid #36434e;padding:9px 13px;font:inherit;cursor:pointer;border-radius:5px}
+button[aria-pressed=true],button:hover{color:#ffdcaa;border-color:#deb77d;background:#302a23}
+video,img{width:100%;height:auto;display:block;background:#080e12;border-radius:6px;aspect-ratio:16/9}
+img{cursor:zoom-in}figure{margin:0}figcaption{font-size:14px;padding-top:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+section,footer{margin-top:34px;padding-top:26px;border-top:1px solid #303d47}
+@media(max-width:680px){.grid{grid-template-columns:1fr}button{font-size:14px;padding:8px}.row,nav{gap:7px 10px}}
+</style></head><body><main>
+<small>Mundo Vivo　 /　 Laboratorio de magia　 /　 VII</small>
+<h1>Tres escuelas de Vareth</h1><a href="#inicio">VII.1 · Ver el cambio en las partículas iniciales</a>
+<p>Los mismos modelos, cámaras y tiempos de la versión VI. Mira las tres escuelas juntas o salta a un hechizo para seguirlo de cerca.</p>
+<nav><button id="solo" aria-pressed="true">Versión VII.1</button><button id="both" aria-pressed="false">Comparar VI y VII</button><button id="speed" aria-pressed="false">Cámara lenta</button></nav>
+<small id="label" aria-live="polite">VII.1 · Captura de Unity</small>
+<video id="film" controls muted playsinline preload="metadata" poster="trio.jpg" src="VarethVII.mp4"></video>
+<div class="row"><button data-t="0">Conjunto</button><button data-t="3.8">Ascua</button><button data-t="7.6">Marea</button><button data-t="11.4">Luto</button><button data-t="15.2">A distancia</button></div>
+<nav><a download href="VarethVII.mp4">Guardar VII</a><a download href="VI-VII.mp4">Guardar comparación</a><a href="../choir.html">Abrir VI</a></nav>
+<section id="ascua"><small>01　 /　 <a href="ascua.mp4">Ver el clip de 3,8 s</a></small><h2>Ascua · Bola de fuego</h2><p>Una onda recorre el suelo. Las llamas se abren sobre las grietas y dejan roca caliente, humo y brasas al apagarse.</p>
+ <div class="grid"><figure><img loading="lazy" src="ascua.png" alt="Referencia de ascua"><figcaption>Referencia generada · <a href="ascua.png" download>Guardar</a></figcaption></figure>
+ <figure><img loading="lazy" src="ascua.jpg" alt="Render de ascua"><figcaption>Unity VII · Fotograma 158 · <a href="ascua.jpg" download>Guardar</a></figcaption></figure></div></section><section id="marea"><small>02　 /　 <a href="marea.mp4">Ver el clip de 3,8 s</a></small><h2>Marea · Aguja de sal</h2><p>La escarcha se ramifica antes de que asomen las agujas. La niebla azul se abre desde el inicio y deja ver las caras del cristal.</p>
+ <div class="grid"><figure><img loading="lazy" src="marea.png" alt="Referencia de marea"><figcaption>Referencia generada · <a href="marea.png" download>Guardar</a></figcaption></figure>
+ <figure><img loading="lazy" src="marea.jpg" alt="Render de marea"><figcaption>Unity VII · Fotograma 281 · <a href="marea.jpg" download>Guardar</a></figcaption></figure></div></section><section id="luto"><small>03　 /　 <a href="luto.mp4">Ver el clip de 3,8 s</a></small><h2>Luto · Coro de ausentes</h2><p>La bruma gira bajo las túnicas. Los filamentos verdes enmarcan al cantor central mientras abre los brazos. A distancia quedan tres figuras.</p>
+ <div class="grid"><figure><img loading="lazy" src="luto.png" alt="Referencia de luto"><figcaption>Referencia generada · <a href="luto.png" download>Guardar</a></figcaption></figure>
+ <figure><img loading="lazy" src="luto.jpg" alt="Render de luto"><figcaption>Unity VII · Fotograma 391 · <a href="luto.jpg" download>Guardar</a></figcaption></figure></div></section><section id="inicio"><small>VII.1　 /　 Detalle del arranque</small><h2>Esquirlas y ceniza</h2><p>Arriba, la primera versión VII. Abajo, la revisión con fragmentos de hielo y hebras espectrales. El primer segundo se reproduce a un tercio de velocidad.</p><video style="aspect-ratio:10/7" src="inicio.mp4" controls muted playsinline loop preload="metadata"></video></section><footer><small>Estudio visual · D-097</small><p>Captura en Unity a 1920 × 1080 y 30 fps. Los atlas de Combust y VFX Export Studio y las mallas de VFX Mesh Generator Pro se combinan con materiales y partículas de Unity. Las imágenes de referencia se usaron como guía. Falta medir el coste dentro del juego.</p></footer></main>
+<script>
+const film=document.querySelector('#film'),solo=document.querySelector('#solo'),both=document.querySelector('#both'),speed=document.querySelector('#speed');
+let rate=1;
+function swap(pair){
+ const src=pair?'VI-VII.mp4':'VarethVII.mp4';
+ if(film.getAttribute('src')===src)return;
+ const time=film.currentTime,playing=!film.paused;
+ film.removeAttribute('poster');film.style.aspectRatio=pair?'32/9':'16/9';
+ film.onloadedmetadata=()=>{film.currentTime=time;film.playbackRate=rate;if(playing)film.play()};
+ film.src=src;film.load();
+ solo.setAttribute('aria-pressed',!pair);both.setAttribute('aria-pressed',pair);
+ document.querySelector('#label').textContent=pair?'VI a la izquierda · VII.1 a la derecha':'VII.1 · Captura de Unity';
+}
+solo.onclick=()=>swap(false);both.onclick=()=>swap(true);
+speed.onclick=()=>{rate=rate===1?.5:1;film.playbackRate=rate;speed.setAttribute('aria-pressed',rate===.5)};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{film.currentTime=+b.dataset.t;film.playbackRate=rate;film.play()});
+</script></body></html>

@@ -1,0 +1,64 @@
+   var input=new List<(Mesh mesh,Transform tr,int region,int bindIndex)>();
+   foreach(int k in new[]{0,1,3})input.Add((all[k].mesh,null,0,k));
+   for(int k=0;k<others.Length;k++){
+    var o=others[k];
+    if(o.sk==leftParts[2].skin)continue;
+    input.Add((o.geo,o.sk.transform,o.sk.name.EndsWith("_Head")?1:0,k+4));
+   }
+   input.Add((xr[0],null,2,-1));input.Add((xr[1],null,3,-1));
+   if(f==0)data.surfaces=new JointSamples.Surface[input.Count];
+   float floor=feet.Min(o=>o.geo.vertices.Min(v=>o.sk.transform.TransformPoint(v).y));
+   bool grounded=clip.name.Contains("Andar")||clip.name.Contains("Guardia")||clip.name.Contains("Bloqueo")||clip.name.Contains("Reposo")||clip.name.StartsWith("A_Hald_")||clip.name.Contains("Correr")||clip.name.Contains("Esprint");
+   float lift=grounded?Max(0,-floor):0;
+   if(data.tool>=0){
+    var item=gear.props[j].transform;
+    data.gripPositions[f]=item.position;data.gripRotations[f]=item.rotation;
+   }
+   for(int m=0;m<input.Count;m++){
+    var (mesh,tr,region,bindIndex)=input[m];
+    var pos=mesh.vertices;var normal=mesh.normals;
+    var origin=region==1?bones["Head"].position:region==2?arm.hand.position:region==3?hands.left.hand.position:V.zero;
+    var rotation=region==1?bones["Head"].rotation:region==2?palm:region==3?lp:Q.identity;
+    var inverse=Q.Inverse(rotation);
+    var toActor=tr?tr.localToWorldMatrix:Matrix4x4.identity;
+    var toLocal=Matrix4x4.TRS(origin,rotation,V.one).inverse*toActor;
+    for(int k=0;k<pos.Length;k++){
+     pos[k]=toLocal.MultiplyPoint3x4(pos[k]);normal[k]=toLocal.MultiplyVector(normal[k]).normalized;
+    }
+    if(f==0){
+     var template=new Mesh{name="Surface "+m,vertices=pos,normals=normal,uv=mesh.uv,triangles=mesh.triangles};
+     var colors=new List<Vector4>();mesh.GetUVs(1,colors);template.SetUVs(1,colors);
+     template.bounds=new Bounds(V.zero,V.one*5);
+     AssetDatabase.AddObjectToAsset(template,data);
+     var indices=Enumerable.Range(0,pos.Length).Where(k=>region==0||
+      (region==1?bindAll[bindIndex][k].y<1.628f:
+       (region==2&&j==4)||k>=pos.Length-31||Abs(pos[k].x)<.046f)).ToArray();
+     data.surfaces[m]=new JointSamples.Surface{template=template,indices=indices,material=region==1?head:copy,
+      origins=new V[total],rotations=new Q[total],samples=new byte[9*indices.Length*total]};
+    }
+    var surface=data.surfaces[m];
+    if(surface.template.vertexCount!=pos.Length)throw new InvalidOperationException("Topology changed in "+clip.name);
+    surface.origins[f]=origin+lift*V.up;surface.rotations[f]=rotation;
+    var bytes=surface.samples;int offset=f*surface.indices.Length*9;
+    void Put(float x){
+     if(!float.IsFinite(x)||Abs(x)>3.2767f)throw new InvalidOperationException("Invalid actor space coordinate "+x);
+     int q=RoundToInt(x*10000);bytes[offset++]=(byte)q;bytes[offset++]=(byte)(q>>8);
+    }
+    foreach(int k in surface.indices){
+     V p=pos[k],n=normal[k];Put(p.x);Put(p.y);Put(p.z);
+     bytes[offset++]=(byte)(127+RoundToInt(n.x*127));bytes[offset++]=(byte)(127+RoundToInt(n.y*127));bytes[offset++]=(byte)(127+RoundToInt(n.z*127));
+    }
+   }
+   }
+   EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);library.Add(data);
+  }
+  AnimationMode.StopAnimationMode();
+  var actor=(GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>("Assets/unity-ready/humano_base/Trabajos/PF_Humano_Trabajos.prefab"));
+  temporary.Add(actor);
+  actor.AddComponent<JointPlayback>().library=library.ToArray();
+  var prefab=PrefabUtility.SaveAsPrefabAsset(actor,Output+"PF_Humano_D084.prefab");
+  if(!prefab)throw new Exception("Prefab save failed");
+  Debug.Log("BAKE COMPLETE "+library.Count);
+ }
+}
+}

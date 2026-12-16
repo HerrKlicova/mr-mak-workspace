@@ -41,3 +41,43 @@ Thumbs.db
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Mundo Vivo keeps text sources, not media, generated frame data or local job state.
+/workspace/2026-12-11_mundo-vivo/**/*
+!/workspace/2026-12-11_mundo-vivo/**/
+!/workspace/2026-12-11_mundo-vivo/**/*.md
+!/workspace/2026-12-11_mundo-vivo/**/*.json
+!/workspace/2026-12-11_mundo-vivo/**/*.html
+!/workspace/2026-12-11_mundo-vivo/**/*.js
+!/workspace/2026-12-11_mundo-vivo/**/*.css
+!/workspace/2026-12-11_mundo-vivo/**/*.csv
+!/workspace/2026-12-11_mundo-vivo/**/*.py
+!/workspace/2026-12-11_mundo-vivo/**/*.cs
+!/workspace/2026-12-11_mundo-vivo/**/*.csproj
+!/workspace/2026-12-11_mundo-vivo/**/*.ps1
+!/workspace/2026-12-11_mundo-vivo/**/*.txt
+!/workspace/2026-12-11_mundo-vivo/**/*.template
+!/workspace/2026-12-11_mundo-vivo/**/*.cjs
+!/workspace/2026-12-11_mundo-vivo/**/*.hlsl
+!/workspace/2026-12-11_mundo-vivo/**/*.shader
+/workspace/2026-12-11_mundo-vivo/**/obj/
+/workspace/2026-12-11_mundo-vivo/**/bin/
+/workspace/2026-12-11_mundo-vivo/**/__pycache__/
+/workspace/2026-12-11_mundo-vivo/**/*receipt*
+/workspace/2026-12-11_mundo-vivo/**/job*.json
+/workspace/2026-12-11_mundo-vivo/**/result.json
+/workspace/2026-12-11_mundo-vivo/**/upload*
+/workspace/2026-12-11_mundo-vivo/**/*credential*
+/workspace/2026-12-11_mundo-vivo/**/*secret*
+/workspace/2026-12-11_mundo-vivo/**/auth.json
+/workspace/2026-12-11_mundo-vivo/**/token*.json
+/workspace/2026-12-11_mundo-vivo/**/tripo*tasks*
+/workspace/2026-12-11_mundo-vivo/**/reference-manifest*
+/workspace/2026-12-11_mundo-vivo/**/track_resources*
+/workspace/2026-12-11_mundo-vivo/**/project.json
+/workspace/2026-12-11_mundo-vivo/**/*_artifacts.json
+/workspace/2026-12-11_mundo-vivo/**/flow_*
+/workspace/2026-12-11_mundo-vivo/**/*_flowhmr*
+/workspace/2026-12-11_mundo-vivo/**/rig_report*
+/workspace/2026-12-11_mundo-vivo/**/*-frames.js
+/workspace/2026-12-11_mundo-vivo/**/reel.js

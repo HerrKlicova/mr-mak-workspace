@@ -1,0 +1,82 @@
+ var lines=new[]{Stroke(bow,U,U+X,.005f,new Color(.86f,.77f,.56f)),Stroke(bow,U,U+X,.005f,new Color(.86f,.77f,.56f))};
+ foreach(var t in lines)t.gameObject.SetActive(revised);
+ var mask=new int[skins.Length][];
+ float Ramp(float v,float a,float b)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,v));
+ Vector3 L,R;
+ void Fit(string n,int i){
+ bool a=n.Contains("Arco");
+ float t=n.Contains("Apuntar")?64:n.Contains("Soltar")?92+i:i;
+ float w=a?Ramp(t,18,32)*(1-Ramp(t,96,108)):Ramp(i,11,27)*(1-Ramp(i,43,58))+Ramp(i,85,97)*(1-Ramp(i,126,142));
+ Vector3 Flat(Vector3 v,Vector3 norm)=>Vector3.ProjectOnPlane(v,norm).normalized;
+ var lr=Quaternion.FromToRotation(-lh.right,Flat(U,lh.up));
+ var rr=Quaternion.FromToRotation(rh.right,Flat(U,rh.up));
+ var ql=a?lr:Quaternion.identity;
+ var qr=a?Quaternion.Slerp(Quaternion.identity,rr,w):Quaternion.identity;
+ L=lh.position+ql*lh.TransformDirection(new Vector3(0,.071f,-.056f));
+ R=rh.position+qr*rh.TransformDirection(new Vector3(0,.071f,-.056f));
+ var dir=Vector3.Slerp(new Vector3(-.96f,.04f,-.30f).normalized,(L-R).normalized,w);
+ if(!a){
+  // Orient the visual along the two glove anchors. Keep the approved bones unchanged.
+  for(int it=0;it<8;it++){
+   ql=Quaternion.FromToRotation(lh.right,-dir);
+   qr=Quaternion.Slerp(Quaternion.identity,Quaternion.FromToRotation(rh.right,dir),w);
+   L=lh.position+ql*lh.TransformDirection(new Vector3(0,.071f,-.062f));
+   R=rh.position+qr*rh.TransformDirection(new Vector3(0,.071f,-.062f));
+   dir=Vector3.Slerp(new Vector3(-.96f,.04f,-.30f).normalized,(L-R).normalized,w);
+  }
+ }
+ if(!revised)return;
+ if(a){
+ var axis=ql*(-lh.right);
+ bow.SetPositionAndRotation(L,Quaternion.LookRotation(Vector3.Cross(Flat(-lh.up,axis),axis),axis));
+ var v=Vector3.Lerp(-X*.16f,bow.InverseTransformPoint(R),Ramp(t,22,32)*(1-Ramp(t,96,101)));
+ for(int j=0;j<2;j++){
+ var tip=U*(j==0?.64f:-.64f)-X*.16f;var h=lines[j];
+ h.localPosition=(tip+v)*.5f;h.localRotation=Quaternion.FromToRotation(U,tip-v);h.localScale=new Vector3(.005f,(tip-v).magnitude*.5f,.005f);
+ }
+ }else cross.SetPositionAndRotation(L,Quaternion.LookRotation(dir,U));
+ for(int j=0;j<skins.Length;j++){
+ bool inner=skins[j].name.Contains("Cuerpo");if(!inner&&!skins[j].name.Contains("Brazos"))continue;
+ var tr=skins[j].transform;var vs=draws[j].vertices;
+ bool first=mask[j]==null;if(first)mask[j]=new int[vs.Length];
+ for(int k=0;k<vs.Length;k++){
+ var wp=tr.TransformPoint(vs[k]);
+  if(first){
+ bool IsHand(Transform t){
+ var pt=t.InverseTransformPoint(wp);
+ return pt.y>-.11f && pt.y<.19f && Mathf.Abs(pt.x)<.11f && Mathf.Abs(pt.z)<.105f;
+ }
+ mask[j][k]=IsHand(lh)?1:IsHand(rh)?2:0;
+ }
+ if(mask[j][k]==0)continue;
+ bool left=mask[j][k]==1;
+ var hand=left?lh:rh;var q=left?ql:qr;float amount=left?1:w;
+ var p=hand.InverseTransformPoint(wp);float x=left?p.x:-p.x;
+ float z=a?.056f:.062f;
+ float r=a?.016f:.023f;
+ float roll=Ramp(p.y,-.087f,.022f);
+ if(inner)p=Vector3.Lerp(p,new Vector3(p.x*.61f,p.y*.67f,-.020f),Ramp(p.y,-.034f,.028f));var orig=p;
+ float thumb=1-Ramp(x,-.065f,-.046f);
+ float s=p.y-.071f;
+ if(s>0){
+ float theta=Mathf.Min(3.12f,s/(r+.012f));
+ float radius=Mathf.Max(r+.0004f,z+p.z+.33f*s);
+ p.y=.071f+radius*Mathf.Sin(theta);
+ p.z=-z+radius*Mathf.Cos(theta);
+ }
+ if(thumb>0){
+ var v=orig;v.y-=.024f*Ramp(v.y,.005f,.076f);v.z-=.022f*Ramp(v.y,.002f,.049f);
+ v.x*=1-.29f*Ramp(v.y,0,.052f);p=Vector3.Lerp(p,v,thumb);
+ }
+ var radial=new Vector2(p.y-.071f,p.z+z);
+ if(radial.magnitude<r&&p.y>.033f){radial=radial.normalized*r;p.y=.071f+radial.x;p.z=radial.y-z;}
+ var final=Quaternion.Slerp(Quaternion.identity,q,roll)*hand.TransformDirection(Vector3.Lerp(orig,p,amount));
+ vs[k]=tr.InverseTransformPoint(hand.position+final);
+ }
+ draws[j].vertices=vs;draws[j].RecalculateNormals();draws[j].RecalculateBounds();
+ }
+ Debug.Log($"TRACE {n} {i} {L:F5} {R:F5} {ql:F5} {qr:F5} {w:F4}");if(w>.999f)Debug.Log($"CONTACT {n} {i} {Vector3.Distance(L,R):F4} {Vector3.Distance(R,a?lines[0].position*2-bow.TransformPoint(U*.64f-X*.16f):L-dir*Mathf.Clamp(Vector3.Dot(L-R,dir),0,.47f)):F4}");
+ }
+
+
+

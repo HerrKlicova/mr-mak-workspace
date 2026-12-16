@@ -1,0 +1,112 @@
+using UnityEngine;
+
+// Optional visual attachment. Parent the prefab directly to Hald's Humanoid Animator.
+[DefaultExecutionOrder(510), DisallowMultipleComponent]
+public sealed class HaldShield : MonoBehaviour
+{
+    Animator owner;
+    Transform wrist, elbow, upper;
+    Quaternion previousUpper, previousElbow, appliedUpper, appliedElbow;
+    bool posed, wristPosed;
+    Quaternion previousWrist, appliedWrist;
+    static readonly int Guard = Animator.StringToHash("Guardia");
+    static readonly int IdleGuard = Animator.StringToHash("ReposoGuardia");
+    static float Weight(AnimatorStateInfo state) =>
+        state.shortNameHash == Guard || state.shortNameHash == IdleGuard || state.IsTag("HaldGuardia") ? 1f : 0f;
+
+    void OnEnable() => Bind();
+    void OnDisable() => Restore();
+    void OnTransformParentChanged() => Bind();
+
+    void Restore()
+    {
+        if (wristPosed && wrist && wrist.localRotation == appliedWrist) wrist.localRotation = previousWrist;
+        wristPosed=false;
+        if (!posed || !upper || !elbow) return;
+        if (upper.localRotation == appliedUpper) upper.localRotation = previousUpper;
+        if (elbow.localRotation == appliedElbow) elbow.localRotation = previousElbow;
+        posed = false;
+    }
+
+    public void Bind()
+    {
+        Restore();
+        owner = GetComponentInParent<Animator>();
+        wrist = elbow = upper = null;
+        if (!owner || !owner.isHuman) return;
+        wrist = owner.GetBoneTransform(HumanBodyBones.LeftHand);
+        elbow = owner.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+        upper = owner.GetBoneTransform(HumanBodyBones.LeftUpperArm);
+    }
+
+    static float Block(AnimatorStateInfo state)
+    {
+        if (!state.IsTag("HaldGuardia")) return 0f;
+        if (state.IsName("A_Humano_BloqueoEntrar")) return Mathf.SmoothStep(0f,1f,state.normalizedTime);
+        if (state.IsName("A_Humano_BloqueoSalir")) return Mathf.SmoothStep(1f,0f,state.normalizedTime);
+        return state.IsName("A_Humano_BloqueoMantener") ? 1f : 0f;
+    }
+
+    void LateUpdate()
+    {
+        if (!owner || !owner.isInitialized || !owner.runtimeAnimatorController) return;
+        float weight = Weight(owner.GetCurrentAnimatorStateInfo(0));
+        if (owner.IsInTransition(0))
+            weight = Mathf.SmoothStep(weight, Weight(owner.GetNextAnimatorStateInfo(0)),
+                owner.GetAnimatorTransitionInfo(0).normalizedTime);
+        float block = Block(owner.GetCurrentAnimatorStateInfo(0));
+        if (owner.IsInTransition(0))
+            block = Mathf.SmoothStep(block, Block(owner.GetNextAnimatorStateInfo(0)),
+                owner.GetAnimatorTransitionInfo(0).normalizedTime);
+        float fit = owner.GetCurrentAnimatorStateInfo(0).IsTag("HaldSuelo") ? 0f : 1f;
+        if (owner.IsInTransition(0))
+            fit = Mathf.SmoothStep(fit, owner.GetNextAnimatorStateInfo(0).IsTag("HaldSuelo") ? 0f : 1f,
+                owner.GetAnimatorTransitionInfo(0).normalizedTime);
+        Sample(weight, block, fit);
+    }
+
+    public void Sample(float guard) => Sample(guard, 0f, 1f);
+
+    void Sample(float guard, float block, float fit)
+    {
+        if (!wrist || !elbow || !upper || !owner) return;
+        Restore();
+        if (fit <= 0f) return;
+        var root = owner.transform;
+        guard = Mathf.Clamp01(guard);
+        previousUpper = upper.localRotation;
+        previousElbow = elbow.localRotation;
+        var arm = root.InverseTransformDirection((elbow.position - upper.position).normalized);
+        var fore = root.InverseTransformDirection((wrist.position - elbow.position).normalized);
+        var carry = new Vector3(-.39f, arm.y, arm.z).normalized;
+        var aim = Vector3.Lerp(carry, new Vector3(-.20f, -.82f, .54f), .80f).normalized;
+        var low = new Vector3(-.14f, Mathf.Min(fore.y, .26f), Mathf.Max(fore.z,.52f)).normalized;
+        var reach = Vector3.Lerp(fore, new Vector3(.80f, .26f, .49f), .89f).normalized;
+        // Preserve the vertical contrast from the capture through the guard correction.
+        aim = Vector3.Slerp(aim, new Vector3(-.12f, -.34f, .93f).normalized, block);
+        reach = Vector3.Slerp(reach, new Vector3(.68f, .40f, .63f).normalized, block);
+        upper.rotation = Quaternion.FromToRotation(elbow.position-upper.position,
+            root.TransformDirection(Vector3.Slerp(carry,aim,guard))) * upper.rotation;
+        elbow.rotation = Quaternion.FromToRotation(wrist.position-elbow.position,
+            root.TransformDirection(Vector3.Slerp(low,reach,guard))) * elbow.rotation;
+        upper.localRotation = Quaternion.Slerp(previousUpper, upper.localRotation, fit);
+        elbow.localRotation = Quaternion.Slerp(previousElbow, elbow.localRotation, fit);
+        appliedUpper = upper.localRotation;
+        appliedElbow = elbow.localRotation;
+        posed = true;
+        // Fit the left glove in wrist coordinates. Local -X follows the handle axis.
+        var axis = root.InverseTransformDirection((wrist.position - elbow.position).normalized);
+        float yaw = Mathf.Lerp(-88f, Mathf.Lerp(-23f,-10f,block),guard);
+        var side = Quaternion.Euler(0,yaw,0);
+        Vector3 local = Quaternion.Inverse(side)*axis;
+        float roll = Mathf.Clamp(Mathf.Atan2(local.y,Mathf.Max(.18f,local.x))*Mathf.Rad2Deg,-63,28);
+        Quaternion rotation = root.rotation*side*Quaternion.Euler(0,0,roll);
+        previousWrist=wrist.localRotation;
+        wrist.rotation=rotation*Quaternion.AngleAxis(-90,Vector3.forward);
+        wrist.localRotation=Quaternion.Slerp(previousWrist,wrist.localRotation,fit);
+        appliedWrist=wrist.localRotation;
+        wristPosed=true;
+        Vector3 grip = wrist.TransformPoint(new Vector3(-.004f,.068f,-.057f));
+        transform.SetPositionAndRotation(grip - rotation*new Vector3(0,.031f,-.017f)*root.lossyScale.x,rotation);
+    }
+}

@@ -1,0 +1,8 @@
+ for(int j=0;j<skins.Length;j++)skins[j].BakeMesh(draws[j]);
+ Fit(clip.name,i);if(i==count)continue;
+ cam.orthographicSize=1.23f;Shot(new Vector3(0,0,5),new Vector3(0,1,0));
+ cam.orthographicSize=.21f;Shot(new Vector3(-2,1,5),lh.position+lh.up*.07f);
+ Shot(new Vector3(2,1,5),rh.position+rh.up*.07f);
+ cam.orthographicSize=.72f;Shot(new Vector3(-4,1,3),new Vector3(-.2f,1.22f,.13f));
+ }}Debug.Log("DONE "+id);
+ }}

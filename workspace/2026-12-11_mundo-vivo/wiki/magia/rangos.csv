@@ -1,0 +1,9 @@
+rango,nombre,xp,prueba,permite
+1,Aprendiz,0,Lección o cuaderno y práctica guiada,Raíz y gestos
+2,Iniciado,20,Cerrar una huella prestada en clase,Cierres y primera runa
+3,Adepto,60,Superar un encargo real,Elegir una rama e investigar variantes
+4,Mago,140,Demostración ante un maestro o reconstrucción documentada,Segunda rama y combinar dos disciplinas
+5,Maestro,300,Formar un iniciado y completar una obra,Una especialidad y dirigir un coro
+6,Gran maestro,600,Validar una receta propia con dos testigos,Segunda especialidad y segunda runa
+7,Archimago,1200,Conservar dos especialidades y superar una prueba de oposición,Culminación táctica si existe
+8,Legendario,2400,Completar una obra con consecuencias regionales verificadas y obtener tres firmas independientes,Culminación regional si existe y fundar una tradición

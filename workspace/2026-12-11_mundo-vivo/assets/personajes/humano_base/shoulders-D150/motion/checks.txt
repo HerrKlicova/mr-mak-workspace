@@ -1,0 +1,14 @@
+SEAM Humana_Arm_L 21
+SEAM Humana_Arm_R 21
+MOV F PF_Humana(Clone) A_Humano_Andar seconds=1,006061 frames=30 loop=True
+RESULT F grip_m=0,000000 angle=0,0000
+SEAM Humano_Arm_L 21
+SEAM Humano_Arm_R 21
+MOV M PF_Humano_D084(Clone) A_Humano_Andar seconds=1,006061 frames=30 loop=True
+RESULT M grip_m=0,000000 angle=0,0000
+SEAM Humano_Arm_L 21
+SEAM Humano_Arm_R 21
+MOV H PF_Humano_D084(Clone) Trabajo_Martillear seconds=0,8666667 frames=26 loop=True
+CACHE 598,472,1333,599,337,337,472,21731,223,221,201,204,6768,6770
+RESULT H grip_m=0,000001 angle=0,0000
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

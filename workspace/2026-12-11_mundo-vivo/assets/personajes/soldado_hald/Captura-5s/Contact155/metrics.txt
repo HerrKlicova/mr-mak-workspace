@@ -1,0 +1,15 @@
+ARM 312 312 True
+POSE 312 312 True
+TAKE 4 4 True
+ArcoTensar 6 45 4.77
+ArcoTensar 10 21 8.34
+contact 33 0.0
+ArcoApuntar 6 23 0.49
+ArcoApuntar 10 0 0.45
+contact 29 0.0
+ArcoSoltar 6 32 5.48
+ArcoSoltar 10 9 15.35
+contact 5 0.0
+BallestaRecargar 6 48 11.98
+BallestaRecargar 10 91 10.86
+contact 47 0.0

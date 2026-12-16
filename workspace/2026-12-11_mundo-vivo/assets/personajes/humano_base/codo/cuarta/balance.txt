@@ -1,0 +1,61 @@
+ static V Wrist(Q palm,V dir)=>Q.Inverse(palm*Q.Inverse(hand0))*dir.normalized;
+ static float Bend(V h)=>Asin(Clamp(h.y,-1,1))*Rad2Deg;
+ static float Deviation(V h)=>Atan2(h.z,h.x)*Rad2Deg;
+ static float Soft(float x,float limit){
+  float t=Abs(x);return Sign(x)*(t<limit-5?t:limit-5+5*TanhSafe((t-limit+5)/5));
+ }
+ static float TanhSafe(float v)=>(float)Math.Tanh(v);
+ static float worstGrip,worstTool;
+ static void Balance(int job,WorkEquipment gear,V plane){
+  V sh=arm.upper.position,el=arm.lower.position,wr=arm.hand.position;
+  Q palm=arm.hand.rotation;
+  V aim=(wr-el).normalized;
+  V h=Wrist(palm,aim);
+  if(job>=3){
+   float pitch=Soft(Bend(h),16)*Deg2Rad,yaw=Soft(Deviation(h),15)*Deg2Rad;
+   V local=new V(Cos(pitch)*Cos(yaw),Sin(pitch),Cos(pitch)*Sin(yaw));
+   Q turn=Q.FromToRotation(aim,palm*Q.Inverse(hand0)*local);
+   arm.upper.rotation=Q.Slerp(Q.identity,turn,.42f)*arm.upper.rotation;
+   arm.lower.rotation=Q.Slerp(Q.identity,turn,.58f)*arm.lower.rotation;
+   arm.hand.rotation=palm;
+   if(V.Angle(arm.lower.position-sh,arm.hand.position-arm.lower.position)<10)LimitExtension(plane);
+   handsUpdate();
+   return;
+  }
+  Transform prop=gear.props[job].transform;
+  V anchor=arm.socket.position,handle=prop.up,tool=prop.position;
+  Q toolRotation=prop.rotation;
+  float L=(el-sh).magnitude,M=(wr-el).magnitude;
+  V pole=V.ProjectOnPlane(el-sh,wr-sh).normalized;
+  float best=1e9f,bestRoll=0,bestSwing=0;
+  Q bestPalm=palm;V bestEl=el,bestWr=wr;
+  void Test(float roll,float swing){
+   Q r=Q.AngleAxis(roll,handle);
+   V w=anchor+r*(wr-anchor),line=w-sh;
+   float len=line.magnitude;
+   if(len>=L+M-.0005f || len<=Abs(L-M)+.002f)return;
+   line/=len;
+   float x=(len*len+L*L-M*M)/(2*len);
+   V side=Q.AngleAxis(swing,line)*V.ProjectOnPlane(pole,line).normalized;
+   V e=sh+line*x+side*Sqrt(Max(0,L*L-x*x));
+   V local=Wrist(r*palm,w-e);
+   float p=Abs(Bend(local)),d=Abs(Deviation(local));
+   float sq(float v)=>v*v;
+   float score=12*sq(Max(0,p-18))+7*sq(Max(0,d-20))+.16f*sq(p)+.1f*sq(d)+.022f*sq(roll)+.086f*sq(swing)+8000*sq(Max(0,.204f-e.x));
+   if(score<best){best=score;bestPalm=r*palm;bestEl=e;bestWr=w;bestRoll=roll;bestSwing=swing;}
+  }
+  for(int r=-100;r<=100;r+=5)for(int t=-50;t<=50;t+=5)Test(r,t);
+  for(float step=1;step>.02f;step*=.2f){
+   float r=bestRoll,t=bestSwing;
+   for(int i=-5;i<=5;i++)for(int k=-5;k<=5;k++)Test(r+step*i,t+step*k);
+  }
+  arm.upper.rotation=Q.FromToRotation(el-sh,bestEl-sh)*arm.upper.rotation;
+  arm.lower.rotation=Q.FromToRotation(arm.hand.position-arm.lower.position,bestWr-bestEl)*arm.lower.rotation;
+  arm.hand.rotation=bestPalm;handsUpdate();
+  prop.SetPositionAndRotation(tool,toolRotation);
+  worstGrip=Max(worstGrip,V.Distance(anchor,arm.socket.position));
+  worstTool=Max(worstTool,V.Distance(tool,prop.position));
+  if(!fast)Debug.Log(FormattableString.Invariant($"GRIP {job} {bestRoll:F2} {bestSwing:F2}"));
+ }
+ static void handsUpdate()=>arm.Apply();
+ static bool fast=false;

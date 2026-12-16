@@ -1,0 +1,51 @@
+using System;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using System.Collections;
+using System.IO;
+using UnityEngine;
+namespace MV.Juego {
+public class Capture155 : MonoBehaviour {
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+ static void Init(){if(Environment.GetEnvironmentVariable("MV155")!=null)new GameObject("QA155").AddComponent<Capture155>();}
+ IEnumerator Start(){
+ Application.runInBackground=true;Time.captureFramerate=30;QualitySettings.vSyncCount=0;
+ var folder=Environment.GetEnvironmentVariable("MV155");Directory.CreateDirectory(folder);
+ for(int i=0;i<35;i++)yield return null;
+ var ah=FindAnyObjectByType<AnimacionHald>();var anim=ah.GetComponent<Animator>();var mov=ah.movimiento;
+ var input=mov.GetComponent<EntradaJugador>();var sim=new EntradaSimulada();input.simulada=sim;
+ var cam=Camera.main;mov.TeletransportarA(new Vector3(22,0,-26),Quaternion.Euler(0,105,0));
+ cam.GetComponent<CamaraOrbital>().FijarYaw(105);
+ for(int i=0;i<20;i++)yield return null;
+ var rt=new RenderTexture(1280,720,24);var tex=new Texture2D(1280,720,TextureFormat.RGB24,false);
+ int k=0;string prev="";int errors=0;
+ foreach(int n in new[]{0,3,4,5,6,7,9,10}){
+ if(n==10){sim.mover=Vector2.up;for(int i=0;i<12;i++)yield return null;}
+  var kb=Keyboard.current??InputSystem.AddDevice<Keyboard>();
+ InputSystem.QueueStateEvent(kb,new KeyboardState(Key.F8));yield return null;
+ InputSystem.QueueStateEvent(kb,new KeyboardState());
+ int frames=0;
+ for(;frames<200;frames++){
+ yield return new WaitForEndOfFrame();
+ string state=ah.Estado;if(state!=prev){Debug.Log("QA155 "+k+" "+state+" "+mov.transform.position+" "+anim.runtimeAnimatorController.name);prev=state;}
+ if(frames==0 && state!=AnimacionHald.Gestos[n]){Debug.LogError("F8 mismatch "+state+" expected "+n);errors++;}if(!state.StartsWith("A_Humano_"))break;
+ var tr=ah.transform;
+ var pos=cam.transform.position;var rot=cam.transform.rotation;var fov=cam.fieldOfView;
+ var center=tr.TransformPoint(new Vector3(n<4?-.24f:0,n<4?1.14f:1.04f,0));
+ var from=n<4?new Vector3(-.25f,.28f,4.75f):new Vector3(.86f,.48f,4.82f);
+  if(n==3){from=new Vector3(-1.6f,1.3f,3.2f);center=tr.TransformPoint(new Vector3(-.15f,1.08f,.23f));}
+ if(n==10)from=new Vector3(3.9f,.2f,2.4f);
+ cam.transform.position=center+tr.TransformDirection(from);cam.transform.LookAt(center);cam.fieldOfView=29;
+ cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;tex.ReadPixels(new Rect(0,0,1280,720),0,0);tex.Apply();RenderTexture.active=null;cam.targetTexture=null;
+ cam.transform.SetPositionAndRotation(pos,rot);cam.fieldOfView=fov;
+ File.WriteAllBytes(Path.Combine(folder,$"f{k++:D4}.jpg"),tex.EncodeToJPG(94));
+ if(n==10&&frames>=49)break;
+ }
+ if(frames<5||frames==200)errors++;
+ sim.mover=Vector2.zero;
+ for(int i=0;i<15;i++)yield return null;
+ }
+ foreach(var r in ah.GetComponentsInChildren<SkinnedMeshRenderer>())if(!r.enabled)Debug.LogWarning("OFF "+r.name);
+ Debug.Log("QA155 DONE "+k+" errors "+errors+" "+ah.Estado);Application.Quit(errors);
+ }
+}}

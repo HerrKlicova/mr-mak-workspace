@@ -1,0 +1,67 @@
+static V grip0;
+ static Q relative0;
+ static void Solve(int f, Transform t){
+  V[] a=File.ReadAllLines(Path.Combine(folder,$"target{f}.txt")).Select(line=>{
+   var n=line.Split(',').Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+   return new V(n[0],n[1],n[2]);}).ToArray();
+  var sh=arm.upper.position;
+  arm.upper.rotation=Q.FromToRotation(arm.lower.position-sh,a[0]-sh)*arm.upper.rotation;
+  Q palm=Q.LookRotation(a[2],a[3]);
+  arm.lower.rotation=Q.FromToRotation(palm*V.right,a[1]-a[0])*palm*lower0;
+  arm.hand.rotation=palm*hand0;
+  handsUpdate();
+  t.SetPositionAndRotation(a[4],Q.LookRotation(a[5],a[6]));
+  V grip=t.InverseTransformPoint(arm.socket.position);
+  var rel=Q.Inverse(t.rotation)*arm.hand.rotation;
+  if(f==0){grip0=grip;relative0=rel;}
+  float contact=V.Distance(t.TransformPoint(a[8]),a[7]);
+  Debug.Log(FormattableString.Invariant($"CHECK {f} {V.Distance(grip,grip0)*1000:F5} {Q.Angle(rel,relative0):F4} {contact*1000:F4} {V.Angle(arm.lower.position-sh,arm.hand.position-arm.lower.position):F3} {grip.y:F4}"));
+ }
+ static void Join(int frame,(SkinnedMeshRenderer sk,Mesh geo)[] others){
+  var meshes=all.Select(x=>x.mesh).Concat(others.Select(x=>x.geo)).ToArray();
+  var names=all.Select(x=>x.skin.name).Concat(others.Select(x=>x.sk.name)).ToArray();
+  var points=meshes.Select(x=>x.vertices).ToArray();
+  var normal=meshes.Select(x=>x.normals).ToArray();
+  var rest=all.Select(x=>x.rest).Concat(others.Select(x=>{
+   var mat=x.sk.bones[0].localToWorldMatrix*x.sk.sharedMesh.bindposes[0];
+   return x.sk.sharedMesh.vertices.Select(v=>mat.MultiplyPoint3x4(v)).ToArray();
+  })).ToArray();
+  var nodes=new Dictionary<Vector3Int,List<(int m,int i)>>();
+  for(int m=0;m<meshes.Length;m++)for(int i=0;i<points[m].Length;i++){
+   if(m>=4){var tr=others[m-4].sk.transform;points[m][i]=tr.TransformPoint(points[m][i]);normal[m][i]=tr.TransformDirection(normal[m][i]);}
+   var k=Vector3Int.RoundToInt(rest[m][i]*100000);
+   if(!nodes.ContainsKey(k))nodes.Add(k,new List<(int,int)>());
+   nodes[k].Add((m,i));
+  }
+  var seams=nodes.Values.Where(g=>g.Select(n=>n.m).Distinct().Count()>1).ToList();
+  var mask=points.Select(x=>new float[x.Length]).ToArray();
+  foreach(var g in seams){
+   V avg=V.zero;foreach(var n in g)avg+=points[n.m][n.i];avg/=g.Count;
+   foreach(var n in g){points[n.m][n.i]=avg;mask[n.m][n.i]=1;}
+  }
+  for(int m=0;m<meshes.Length;m++){
+   var tri=meshes[m].triangles;
+   for(int step=0;step<2;step++){
+    float[] next=(float[])mask[m].Clone();
+    for(int k=0;k<tri.Length;k+=3)for(int j=0;j<3;j++)for(int l=0;l<3;l++)
+     next[tri[k+j]]=Max(next[tri[k+j]],.54f*mask[m][tri[k+l]]);
+    mask[m]=next;
+   }
+   meshes[m].vertices=points[m];meshes[m].RecalculateNormals();
+   var fresh=meshes[m].normals;
+   for(int i=0;i<fresh.Length;i++)normal[m][i]=V.Lerp(normal[m][i],fresh[i],mask[m][i]).normalized;
+  }
+  foreach(var entry in seams.GroupBy(g=>string.Join("+",g.Select(n=>names[n.m]).Distinct()))){
+   float gap=0,angle=0;
+   foreach(var g in entry){
+    V avg=V.zero;foreach(var n in g)avg+=normal[n.m][n.i];avg=avg.normalized;
+    foreach(var n in g){angle=Max(angle,V.Angle(normal[n.m][n.i],avg));normal[n.m][n.i]=avg;gap=Max(gap,V.Distance(points[n.m][n.i],points[g[0].m][g[0].i]));}
+   }
+   if(frame==5)Debug.Log($"JOIN {entry.Key} {entry.Count()} {gap} {angle}");
+  }
+  for(int m=0;m<meshes.Length;m++){
+   if(m>=4){var tr=others[m-4].sk.transform;for(int i=0;i<points[m].Length;i++){points[m][i]=tr.InverseTransformPoint(points[m][i]);normal[m][i]=tr.InverseTransformDirection(normal[m][i]);}}
+   meshes[m].vertices=points[m];meshes[m].normals=normal[m];meshes[m].RecalculateBounds();
+  }
+ }
+ 

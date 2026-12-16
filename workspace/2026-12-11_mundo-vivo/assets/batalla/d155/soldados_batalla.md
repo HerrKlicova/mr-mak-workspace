@@ -1,0 +1,38 @@
+# Prueba de D-155: soldados de la IA con T-008 y T-009
+
+- Prueba de D-155 (soldados de la IA con T-008 y T-009) · 2026-12-15 20:09 · NVIDIA GeForce RTX 5080 · ejecutable
+- OK    batalla en marcha: 136 soldados, 5 grupos, Motor + Animator con multitud horneada de lejos
+- OK    los once clips de Codex están puestos para los soldados
+- OK    la multitud de lejos tiene horneado cada gesto
+- OK    grupos de la prueba: muro, milicia y tiradores en los dos bandos
+- OK    la fila no se mueve al unísono: 112 esperando: 3 variantes, 88 poses distintas (fase redondeada a 0,1 s)
+- captura s01_vista a los 1,5 s: 
+- captura s02_arqueros a los 5,5 s: Tirador (bando 1, 16 en pie, 16 con Animator): ArcoTensar 12, ArcoSoltar 4
+- captura s03_muro a los 9,9 s: Infantería (bando 1, 24 en pie, 24 con Animator): MuroMantener 21, RecibirFrente 3
+- captura s04_fila a los 13,9 s: Milicia (bando 1, 24 en pie, 24 con Animator): Ninguna 24
+- captura s05_arqueros_avanzan a los 17,9 s: Tirador (bando 0, 24 en pie, 24 con Animator): ArcoTensar 12, ArcoSoltar 11, ArcoApuntar 1
+- OK    un grupo rompe la moral a los 24,5 s: Milicia del bando 1
+- captura s06_huir a los 26,6 s: Milicia (bando 1, 0 en pie, 7 con Animator): Huir 15
+- captura s07_vitorear a los 30,1 s: Infantería (bando 0, 47 en pie, 47 con Animator): Ninguna 45, RecibirFrente 2
+- la batalla acaba a los 43,5 s: gana el bando 0
+- captura s08_fin a los 43,5 s: Infantería (bando 0, 47 en pie, 47 con Animator): Vitorear 47
+- Gestos vistos: ArcoTensar 40 soldados (de cerca 220, de lejos 604) · ArcoApuntar 40 soldados (de cerca 84, de lejos 187) · ArcoSoltar 40 soldados (de cerca 225, de lejos 523) · BallestaRecargar 0 soldados (de cerca 0, de lejos 0) · FilaA 38 soldados (de cerca 212, de lejos 60) · FilaB 37 soldados (de cerca 200, de lejos 66) · FilaC 37 soldados (de cerca 191, de lejos 64) · MuroEntrar 24 soldados (de cerca 101, de lejos 24) · MuroMantener 24 soldados (de cerca 48, de lejos 0) · Vitorear 47 soldados (de cerca 58, de lejos 0) · Huir 48 soldados (de cerca 31, de lejos 17)
+- OK    cada disparo del motor se pinta soltando en ese fotograma: 1064 bien, 0 mal
+- OK    ningún soltar sin disparo: 1065 soltares para 1082 disparos vistos
+- OK    la cuerda está tensa al disparar (tensar → apuntar antes): 64 % de los soltares
+- OK    apuntan (bucle) mientras esperan el disparo: 40 tiradores
+- OK    nadie se queda tensando o apuntando sin enemigo: 0
+- OK    los quietos y formados esperan en la fila: 2017 muestras bien, 0 mal
+- OK    hubo una fila de 20 o más esperando para mirar las fases
+- OK    el grupo en muro alza el muro (24 de 24) y lo mantiene: 7389 muestras bien, 0 mal
+- OK    al huir se suelta el muro: 0 muestras con muro huyendo
+- OK    quien huye corre con el clip de huir: 20514 muestras bien, 0 mal
+- OK    vitorean al romper el enemigo: 47 soldados
+- OK    en el cuerpo a cuerpo no hay gestos encima: 0 muestras (62 golpes de cerca)
+- OK    cada gesto se ve de cerca con Animator: todos
+- OK    y de lejos en la multitud horneada: sin ver MuroMantener, sin ver Vitorear
+- motor 0,03 ms y preparar 0,13 ms por fotograma (media del último segundo, 136 soldados)
+- OK    con ballesta: 318 recargas, una por disparo (318 de 318 disparos vistos), sin tensar el arco
+- OK    sin errores en el log (0)
+- RESULTADO: todo bien
+- 705 fotogramas de vídeo a 15 fps en C:\Dev\mv-t015d-logs\d155\cap5\soldados_fotogramas

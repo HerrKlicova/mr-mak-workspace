@@ -1,0 +1,38 @@
+# Magia en la batalla (Slice C): prueba automática
+
+- OK    los sombreadores de Vareth (Ash, Mourner) compilan en esta máquina
+- ## 1. Uno contra uno (un mago por bando, 40 contra 40)
+- OK    la batalla lleva magia con 2 magos (2) y 360 plazas para alzados
+- captura C:\Dev\mv-magia-logs\ccap-magiabatalla\b01_inicio.png
+- OK    b01_inicio: sin magenta de sombreador roto (0,00 %)
+- OK    b01_inicio: VFX con material, tamaño y sitio correctos (4 materiales, 0 lotes con 0 vértices, 0 piezas (mayor 0,0 m), 0 figuras (mayor 0,0 m))
+- captura C:\Dev\mv-magia-logs\ccap-magiabatalla\b02_fuego_carga.png
+- OK    b02_fuego_carga: sin magenta de sombreador roto (0,00 %)
+- OK    b02_fuego_carga: VFX con material, tamaño y sitio correctos (4 materiales, 1 lotes con 504 vértices, 0 piezas (mayor 0,0 m), 0 figuras (mayor 0,0 m))
+- captura C:\Dev\mv-magia-logs\ccap-magiabatalla\b03_fuego_impacto.png
+- OK    b03_fuego_impacto: sin magenta de sombreador roto (0,00 %)
+- OK    b03_fuego_impacto: VFX con material, tamaño y sitio correctos (14 materiales, 7 lotes con 7926 vértices, 32 piezas (mayor 0,6 m), 0 figuras (mayor 0,0 m))
+- con IA: 60 eventos de magia, 12 decisiones, 6 caídos en el inventario, 60 eventos pintados
+- OK    los dos magos entran en el campo dentro de su grupo
+- OK    la IA de los magos decide y lanza (12 decisiones)
+- OK    la batalla con Unity es la misma que sin Unity (paso 380: magia 1cb83b9676d8e00f/1cb83b9676d8e00f, IA 5abc51d55b2fb1e1/5abc51d55b2fb1e1)
+- OK    los soldados están en el mismo sitio y estado con o sin Unity
+- fotogramas grabados: 286 en C:\Dev\mv-magia-logs\ccap-magiabatalla\magia_batalla_fotogramas (cada 2.º fotograma de 30 por segundo: vídeo a 15 fps)
+- ## 2. Dos secciones (dos magos por bando, en infantería y en tiradores; 80 contra 80)
+- OK    cada bando lleva un mago en cada contingente
+- OK    los cuatro magos entran (4) en grupos distintos (4)
+- OK    lanzan magos de los dos lados o de las dos secciones (4 magos distintos)
+- captura C:\Dev\mv-magia-logs\ccap-magiabatalla\b11_dos_secciones_fin.png
+- OK    b11_dos_secciones_fin: sin magenta de sombreador roto (0,00 %)
+- OK    b11_dos_secciones_fin: VFX con material, tamaño y sitio correctos (9 materiales, 3 lotes con 4776 vértices, 0 piezas (mayor 0,0 m), 0 figuras (mayor 0,0 m))
+- ## 3. 200 contra 200 con 16 magos y zonas que se pisan
+- captura C:\Dev\mv-magia-logs\ccap-magiabatalla\b20_masa_cerca.png
+- OK    b20_masa_cerca: sin magenta de sombreador roto (0,00 %)
+- OK    b20_masa_cerca: VFX con material, tamaño y sitio correctos (29 materiales, 18 lotes con 34782 vértices, 0 piezas (mayor 0,0 m), 8 figuras (mayor 3,0 m))
+- captura C:\Dev\mv-magia-logs\ccap-magiabatalla\b21_masa_lejos.png
+- OK    b21_masa_lejos: sin magenta de sombreador roto (0,00 %)
+- OK    b21_masa_lejos: VFX con material, tamaño y sitio correctos (29 materiales, 18 lotes con 36798 vértices, 64 piezas (mayor 0,0 m), 24 figuras (mayor 3,1 m))
+- medida (4042 fotogramas): fotograma mediana 5.2 ms, p95 7.7 ms · motor+magia por fotograma mediana 0.03 ms, p95 0.04 ms · zonas a la vez 32 · piezas V6 64 · vértices de efectos 54654 · recolecciones GC gen0 217 · memoria +8.9 MB
+- OK    16 zonas o más a la vez (32)
+- OK    capturas de la masa de cerca y de lejos
+- resumen: 0 fallos, 0 errores en el log

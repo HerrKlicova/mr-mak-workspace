@@ -1,0 +1,201 @@
+{
+  "version": 9,
+  "preset": "normal",
+  "mode": "flat",
+  "frames": 155,
+  "fps": 30.0,
+  "floor": -0.02519844099879265,
+  "core_frames": 1024,
+  "halo_frames": 120,
+  "native_seconds": 0.0,
+  "contacts": 301,
+  "max_root_y_offset_m": 0.02030719630420208,
+  "max_root_xz_offset_m": 0.012623556889593601,
+  "max_contact_goal_error_m": 2.3524307398654008e-07,
+  "max_reach_pelvis_drop_m": 0.0,
+  "max_reach_pelvis_raise_m": 0.0,
+  "max_transition_goal_error_m": 1.0622473840311782e-07,
+  "pelvis_offset_m": 0.0,
+  "max_applied_pelvis_lift_m": 0.0,
+  "max_applied_pelvis_lower_m": 0.0,
+  "max_ankle_global_change_deg": 3.194806457180453e-06,
+  "rejected_knee_frames": 0,
+  "straight_knee_support_frames": 0,
+  "max_added_knee_off_axis_deg": 1.9744816190525696e-06,
+  "max_added_knee_rotation_deg": 5.732377562443263,
+  "max_corrected_knee_flex_deg": 48.43276261747287,
+  "swing_clearance_frames": 0,
+  "max_swing_clearance_lift_m": 0.0,
+  "air_clearance_frames": 0,
+  "max_air_clearance_lift_m": 0.0,
+  "airborne_rejected_frames": 0,
+  "transition_frames": 9,
+  "support_model": "geometry-driven heel/forefoot material handoff; physical minimum Y",
+  "method": "RGB MoCap Motion Correction; native anatomical contacts; continuous sole support; source global ankle rotations retained",
+  "warning": "",
+  "max_transition_offset_speed_mps": 0.18823554869363124,
+  "fast_transition_steps": 0,
+  "contact_temporal_root": {
+    "config": {
+      "position_sigma": 0.01,
+      "pose_sigma": 0.175,
+      "velocity_sigma": 0.025,
+      "acceleration_sigma": 0.004,
+      "root_acceleration_sigma": 0.0004,
+      "limit": 0.02,
+      "iterations": 60,
+      "temporal_weight": 0.5,
+      "total_root_smoothing": true
+    },
+    "seconds": 0.0560397999943234,
+    "evaluations": 9,
+    "success": true,
+    "cost_before": 103.65218817221333,
+    "cost_after": 52.09469202932748,
+    "additional_root_height_max_m": 0.008214466706404112,
+    "frozen_frames": 0,
+    "jacobian_relative_error_max": null,
+    "note": "Changes root plan only; retains exact original native anatomical solver and unchanged contact goals."
+  },
+  "contact_chain_plan": {
+    "config": {
+      "root_free": true,
+      "hip_weight": 0.5,
+      "target_limit": 0.02,
+      "target_sigma": 0.02,
+      "root_sigma": 0.01,
+      "pose_sigma": 0.175,
+      "velocity_sigma": 0.025,
+      "acceleration_sigma": 0.002,
+      "root_acceleration_sigma": 0.0004,
+      "iterations": 60
+    },
+    "seconds": 0.12364170000364538,
+    "evaluations": 7,
+    "success": true,
+    "message": "`ftol` termination condition is satisfied.",
+    "cost_before": 159.41129791944698,
+    "cost_after": 113.65372481705127,
+    "root_freeze_frames": 0,
+    "transition_variables": 8,
+    "planned_free_foot_clearance_frames": 9,
+    "target_y_extra_max_m": 0.0042146730910148115,
+    "trial_scaling": "sparse Jacobian column norms",
+    "free_goal_basis": "final planned root with finite C1 joins",
+    "root_extra_from_app_max_m": 0.013040157772869668,
+    "source_speed_method": "relative SO(3)",
+    "physics_simulation": false
+  },
+  "contact_plan_limit_windows": 0,
+  "hand_lock": {
+    "segments": [],
+    "automatic": [
+      [],
+      []
+    ],
+    "contacts": 0,
+    "warning": "",
+    "method": "Finite palm-only source-relative contact trajectories"
+  },
+  "support_material_speed_before_max_mps": 0.26000817377648094,
+  "support_material_speed_before_p95_mps": 0.12603056206733937,
+  "support_material_speed_after_max_mps": 0.00023791836560745536,
+  "support_material_speed_after_p95_mps": 8.270730068328122e-05,
+  "automatic_handoff_frames": 0,
+  "full_lock_frames": 301,
+  "blended_contact_frames": 0,
+  "full_lock_surface_error_max_m": 9.8241861819571e-05,
+  "full_lock_height_error_max_m": 9.783171117305756e-05,
+  "full_lock_sole_penetration_max_m": 9.783171117305756e-05,
+  "blended_sole_penetration_max_m": null,
+  "noncontact_sole_penetration_max_m": 0.0,
+  "contact_sole_penetration_over_1cm": 0,
+  "geometric_support_modes": [
+    {
+      "foot": 0,
+      "mode": "heel",
+      "frames": 0
+    },
+    {
+      "foot": 0,
+      "mode": "flat",
+      "frames": 146
+    },
+    {
+      "foot": 0,
+      "mode": "forefoot",
+      "frames": 0
+    },
+    {
+      "foot": 1,
+      "mode": "heel",
+      "frames": 0
+    },
+    {
+      "foot": 1,
+      "mode": "flat",
+      "frames": 155
+    },
+    {
+      "foot": 1,
+      "mode": "forefoot",
+      "frames": 0
+    }
+  ],
+  "short_contact_segments": 0,
+  "contact_sole_height_before_m": 0.006967742461711168,
+  "contact_sole_height_after_m": 1.751331910782028e-05,
+  "source": "initial",
+  "model_key": "smplh",
+  "model_stat": [
+    87259106,
+    1797189179983746100
+  ],
+  "options": {
+    "auto_floor": true,
+    "floor": 0.0,
+    "preset": "normal",
+    "pelvis_offset": 0.0,
+    "mode": "flat",
+    "foot_lock": true,
+    "hand_lock": false,
+    "body_contact": false,
+    "hand_floor_guard": false,
+    "knee_pin": false,
+    "stay_in_place": false,
+    "finger_smoothing": false
+  },
+  "contact_revision": null,
+  "output_stat": [
+    201555,
+    1797282685626593600
+  ],
+  "contacts_stat": [
+    2297,
+    1797282685628603600
+  ],
+  "segment_count": 3,
+  "adapter_version": 1,
+  "code": {
+    "flow_correction.py": "987790a15c6fed5870cb73b77e049edcfcf8cad606ac2050bd709d48905df90b",
+    "flow_floor.py": "27767b059fec68591c5b7b751ad91d70e27b2c3862f0a509efc6037e19442f1d",
+    "correction.py": "13d191648a5bbe7a8f2098d31728fa96fe1a2f29c45f1f0e7c8500cff88adf30",
+    "multilevel_contacts.py": "abcf930484d82e8cfe0575f9ea0ee38388809192305c9aca5bf085836c5dbe92",
+    "stay_in_place.py": "9cb1c3f03a1c4bbd0a6c307469bb8507cf2ccfaea9cacf1d27321a7ab91842d3",
+    "hand_lock.py": "9b640f245ccc49d5d830ba62eb16d03a76502432a10d2d353879bbd05dc867f9",
+    "contact_trajectory.py": "1ff2b0bf52c71c77d5b267cc0cbb88e7e393a38faee478837e731a5b2fea448c",
+    "contact_arm_plan.py": "147f0f2b233628bd9a3c4fdc11a0884eb09e37ea6dc4677b4f3f79f6a4f363f8",
+    "palm_contact.py": "6953468ba5cf972120bedc5391dc7c763eb7d3a422de34cef320ec8916696776",
+    "contact_pose_plan.py": "c442252def49642c97925da0ea06d0f4aa1c61560629ff3e5bcd70b8aeb7cb6b",
+    "contact_temporal_root.py": "cabc2147dd0bcf47286699fa21ab5885d741412bc666e0f00d40fc157b125956",
+    "anatomical_ik.py": "960fa6f0b59f70ceeaeceae1fe9fde4a05c20fa22a169f01a68b7f6f9c6c50a9",
+    "correction_settings.py": "bb049095a7188ddc31b5d5ab6133aaefb761c180f8e01c7b7dda36d7fb086c02",
+    "foot_contacts.py": "43638a03bc4d4e1ae5c5513ba23a95452cea7f0563a70ba31ceafe8e951844bb",
+    "option_tracks.py": "81a2e572cffb14530d4f32be2cffaa2a454a403563a9142e21b496739dc8ed64",
+    "scene_floor.py": "e41e6309b1118dc8e16f9ab60a30caaff0bda3afd699f0cdf74f46788119c0de",
+    "body_contacts.py": "a5e937ec890a20a1005aca268596d07626b655e23e846eabd698be8cf4723c52"
+  },
+  "backend_sha256": "46fea913e302fafa2281842e8b081ba34cfcbc572e2d2f36ac107bc89ed22638",
+  "elapsed": 0.6090000000040163,
+  "contact_input": "FlowHMR regressed L ankle/toe, R ankle/toe values clipped to [0,1]; not sigmoid logits"
+}

@@ -1,0 +1,173 @@
+id,disciplina,rama,rango,requiere,nombre,escala,efecto,op,valor,mana,trazo_t,duracion_t,insumo,huella,defensa,ley
+d010,Piromancia,Raíz,1,-,Bola de fuego,personal,Una esfera prende al primer blanco visible,dano,30,20,6,0,-,calor,Enfría el foco con agua o corta el paso de la llama.,ordinaria
+d011,Piromancia,Horno,3,d010,Tiro de alfarero,oficio,Mantén uniforme la cocción y ahorra combustible por lote,ahorro,15,20,10,0,-,calor,Enfría el foco con agua o corta el paso de la llama.,ordinaria
+d012,Piromancia,Incendio,3,d010,Lumbre errante,grupo,La llama salta entre tres enemigos próximos una sola vez por objetivo,dano,12,25,12,0,-,calor,Enfría el foco con agua o corta el paso de la llama.,ordinaria
+d013,Piromancia,Horno,5,d011,Fragua sin carbón,oficio,Acorta la fundición de una partida de metal,tiempo,30,40,20,0,cobre,calor,Enfría el foco con agua o corta el paso de la llama.,ordinaria
+d014,Piromancia,Incendio,5,d012,Círculo de ascuas,grupo,Quema al primer grupo que atraviese el borde anunciado,dano,32,45,22,60,-,calor,Enfría el foco con agua o corta el paso de la llama.,ordinaria
+d015,Piromancia,Culminación,8,d013/d014,El día rojo,región,Enciende hasta tres depósitos marcados de un mismo barrio y obliga a evacuarlos,incendio,3,80,0,0,tres marcas,calor,Enfría el foco con agua o corta el paso de la llama.,catástrofe
+m11,Piromancia,Gesto,1,d010,Pabilo,personal,Prende un foco y delata a quien lo lleva,iluminar,1,10,4,20,-,calor,Apaga con agua o separa la carga.,ordinaria
+m12,Piromancia,Dominio,3,d012,Lengua de horno,grupo,Barre el frente con una llamarada breve,dano,18,20,10,50,-,calor,Apaga con agua o separa la carga.,ordinaria
+m13,Piromancia,Oficio,3,d011,Pan de invierno,oficio,Calienta el horno con la última brasa y ahorra combustible,ahorro,20,10,30,600,lote,calor,Apaga con agua o separa la carga.,ordinaria
+m14,Piromancia,Coro,5,d013,Sol de escoria,grupo,Levanta un arco de fuego sobre suelo marcado,dano,36,40,40,100,dos ayudantes,calor,Apaga con agua o separa la carga.,ordinaria
+m15,Piromancia,Cierre,2,d010,Ceniza blanca,cierre,Apaga el calor y deja una pantalla opaca,ocultar,35,0,5,30,calor/agua/luz,-,Apaga con agua o separa la carga.,ordinaria
+d020,Criomancia,Raíz,1,-,Aliento blanco,personal,Una bocanada entumece al primer perseguidor,frenar,15,10,6,30,-,agua,Rompe la costra con calor o sal antes de avanzar.,ordinaria
+d021,Criomancia,Conservación,3,d020,Caja de invierno,oficio,Retrasa la merma del pescado en un carro,merma,30,20,10,0,sal,agua,Rompe la costra con calor o sal antes de avanzar.,ordinaria
+d022,Criomancia,Escarcha,3,d020,Piso de cristal,grupo,Congela suelo húmedo y frena a ambos bandos,frenar,35,25,12,50,suelo húmedo,agua,Rompe la costra con calor o sal antes de avanzar.,ordinaria
+d023,Criomancia,Conservación,5,d021,Puente de enero,oficio,Abre un cruce peatonal temporal sobre un arroyo,ruta,1,40,20,0,arroyo,agua,Rompe la costra con calor o sal antes de avanzar.,ordinaria
+d024,Criomancia,Escarcha,5,d022,Jaula de granizo,grupo,Cierra una salida estrecha con una reja de hielo quebradiza,bloquear,1,45,22,80,agua,agua,Rompe la costra con calor o sal antes de avanzar.,ordinaria
+d025,Criomancia,Culminación,8,d023/d024,Invierno cautivo,región,Inmoviliza un puerto durante un día y deja los barcos en tierra,helada,1,80,0,0,bahía,agua,Rompe la costra con calor o sal antes de avanzar.,catástrofe
+m21,Criomancia,Gesto,1,d020,Aguja de sal,personal,Lanza hielo que entumece al primer rival,frenar,20,10,4,20,-,agua,Busca altura o drena la marca.,ordinaria
+d030,Electromancia,Raíz,1,-,Chasquido,personal,Una chispa alcanza un blanco y delata tu mano,dano,18,10,6,0,-,viento,Aísla la marca o sepárate de los otros conductores.,ordinaria
+d031,Electromancia,Conducción,3,d030,Aguja de tormenta,oficio,La aguja vibra cuando entra una tormenta en la comarca,alarma,1,20,10,0,cobre,viento,Aísla la marca o sepárate de los otros conductores.,ordinaria
+d032,Electromancia,Trueno,3,d030,Cadena azul,grupo,La descarga recorre hasta tres marcas conductoras distintas,dano,14,25,12,0,conductores,viento,Aísla la marca o sepárate de los otros conductores.,ordinaria
+d033,Electromancia,Conducción,5,d031,Campanario gemelo,oficio,Entrega una señal previamente acordada entre dos torres,mensaje,1,40,20,0,torres enlazadas,viento,Aísla la marca o sepárate de los otros conductores.,ordinaria
+d034,Electromancia,Trueno,5,d032,Trueno seco,grupo,El estampido interrumpe órdenes vocales de la sección alcanzada,silencio,1,45,22,80,-,viento,Aísla la marca o sepárate de los otros conductores.,ordinaria
+d035,Electromancia,Culminación,7,d033/d034,Cielo partido,grupo,En una tormenta descarga un rayo en cada uno de tres puntos señalados,dano,55,80,40,0,tormenta,viento,Aísla la marca o sepárate de los otros conductores.,ordinaria
+d040,Hidromancia,Raíz,1,-,Hilo de pozo,oficio,Muestra la dirección del agua accesible más próxima,revelar,8,10,6,0,-,agua,Busca terreno alto o corta el suministro de agua.,ordinaria
+d041,Hidromancia,Cauce,3,d040,Surco,oficio,Deriva agua de una acequia para salvar una cosecha,merma,20,20,10,0,acequia,agua,Busca terreno alto o corta el suministro de agua.,ordinaria
+d042,Hidromancia,Presión,3,d040,Golpe de esclusa,grupo,Expulsa del paso a una sección junto al agua,empujar,3,25,12,0,agua,agua,Busca terreno alto o corta el suministro de agua.,ordinaria
+d043,Hidromancia,Cauce,5,d041,Rueda fiel,oficio,Acelera el molino a costa de caudal aguas abajo,tiempo,30,40,20,0,molino,agua,Busca terreno alto o corta el suministro de agua.,ordinaria
+d044,Hidromancia,Presión,5,d042,Velo del delta,grupo,La niebla avanza por la orilla y cubre dos secciones contiguas,ocultar,55,45,22,80,orilla,agua,Busca terreno alto o corta el suministro de agua.,ordinaria
+d045,Hidromancia,Culminación,8,d043/d044,Río prestado,región,Abre un vado desviando la corriente a un cauce vecino durante un día,ruta,1,80,0,0,dos cauces,agua,Busca terreno alto o corta el suministro de agua.,ordinaria
+m22,Hidromancia,Dominio,3,d042,Boca de niebla,grupo,Alza vaho que ciega a ambos lados,ocultar,45,20,10,50,-,agua,Busca altura o drena la marca.,ordinaria
+m23,Hidromancia,Oficio,3,d041,Sed del aljibe,oficio,Recoge condensación y reduce la merma de agua,ahorro,20,10,30,600,lote,agua,Busca altura o drena la marca.,ordinaria
+m24,Hidromancia,Coro,5,d043,La presa de un latido,grupo,Sostiene una crecida en un paso preparado,bloquear,1,40,40,100,dos ayudantes,agua,Busca altura o drena la marca.,ordinaria
+m25,Hidromancia,Cierre,2,d040,Desagüe,cierre,Suelta la presión hacia una salida señalada,empujar,3,0,5,30,agua/presión,-,Busca altura o drena la marca.,ordinaria
+d050,Aeromancia,Raíz,1,-,Bolsillo de aire,personal,Suaviza una caída corta del lanzador,cubrir,25,10,6,30,-,viento,Rompe la línea con un obstáculo sólido o busca abrigo.,ordinaria
+d051,Aeromancia,Viaje,3,d050,Paso de cometa,personal,Salva una grieta visible sin ganar altura,paso,4,20,10,0,-,viento,Rompe la línea con un obstáculo sólido o busca abrigo.,ordinaria
+d052,Aeromancia,Vendaval,3,d050,Ráfaga cruzada,grupo,Aparta una fila de la trayectoria de una carga,empujar,2,25,12,0,-,viento,Rompe la línea con un obstáculo sólido o busca abrigo.,ordinaria
+d053,Aeromancia,Viaje,5,d051,Ala de lino,oficio,Planea desde una altura hasta un punto de aterrizaje despejado,marcha,25,40,20,0,tela,viento,Rompe la línea con un obstáculo sólido o busca abrigo.,ordinaria
+d054,Aeromancia,Vendaval,5,d052,Ojo sin viento,grupo,Mantiene firme a un grupo frente a una corriente de aire,anclar,1,45,22,80,-,viento,Rompe la línea con un obstáculo sólido o busca abrigo.,ordinaria
+d055,Aeromancia,Culminación,8,d053/d054,Ruta de los alisios,región,Impulsa un convoy de barcos por una ruta conocida durante una jornada,marcha,45,80,0,0,flota,viento,Rompe la línea con un obstáculo sólido o busca abrigo.,ordinaria
+m41,Aeromancia,Gesto,1,d050,Silbo,personal,Envía una orden que atraviesa el barullo,alcance,20,10,4,20,-,viento,Rompe la línea con un obstáculo sólido.,ordinaria
+m42,Aeromancia,Dominio,3,d052,Costado de vendaval,grupo,Empuja de lado a quienes cruzan el abanico,empujar,3,20,10,50,-,viento,Rompe la línea con un obstáculo sólido.,ordinaria
+m43,Aeromancia,Oficio,3,d051,Vela de secano,oficio,Un viento bajo acompaña la caravana,marcha,12,10,30,600,lote,viento,Rompe la línea con un obstáculo sólido.,ordinaria
+m44,Aeromancia,Coro,5,d053,Campana muda,grupo,Vacía de sonido una plaza y corta el canto coral,silencio,1,40,40,100,dos ayudantes,viento,Rompe la línea con un obstáculo sólido.,ordinaria
+m45,Aeromancia,Cierre,2,d050,Soplo de vuelta,cierre,Abre un claro en cualquier niebla o humo,disipar,1,0,5,30,viento/agua/calor,-,Rompe la línea con un obstáculo sólido.,ordinaria
+d060,Geomancia,Raíz,1,-,Mano de cantera,oficio,Desplaza un bloque suelto a una casilla contigua,mover,1,10,6,0,-,presión,Abandona la fisura marcada o rompe una de sus anclas.,ordinaria
+d061,Geomancia,Cantera,3,d060,Lecho firme,oficio,Reduce el tiempo de cimentación de un módulo,tiempo,20,20,10,0,piedra,presión,Abandona la fisura marcada o rompe una de sus anclas.,ordinaria
+d062,Geomancia,Falla,3,d060,Diente de pizarra,grupo,Levanta un obstáculo bajo en una celda de roca,bloquear,1,25,12,60,roca,presión,Abandona la fisura marcada o rompe una de sus anclas.,ordinaria
+d063,Geomancia,Cantera,5,d061,Arco de sillares,oficio,Reabre un tramo de camino sepultado sin crear piedra,ruta,1,40,20,0,derrumbe,presión,Abandona la fisura marcada o rompe una de sus anclas.,ordinaria
+d064,Geomancia,Falla,5,d062,Grieta de asedio,grupo,Daña un módulo de muralla sobre la fisura y permite evacuarlo,estructura,30,45,22,0,roca,presión,Abandona la fisura marcada o rompe una de sus anclas.,licencia
+d065,Geomancia,Culminación,8,d063/d064,La ciudad partida,región,Abre una falla urbana con riesgo de ruina si ceden los cimientos,fractura,1,80,0,0,falla cartografiada,presión,Abandona la fisura marcada o rompe una de sus anclas.,catástrofe
+d070,Naturaleza,Raíz,1,-,Semilla despierta,personal,Un brote se inclina hacia quien pisa el terreno,revelar,6,10,6,0,hierbas,vida,Busca suelo seco o separa al guía de su criatura.,ordinaria
+d071,Naturaleza,Brote,3,d070,Seto viajero,oficio,Oculta la parada de una caravana entre matorrales,ocultar,30,20,10,0,vegetación,vida,Busca suelo seco o separa al guía de su criatura.,ordinaria
+d072,Naturaleza,Bestia,3,d070,Ojos de milano,grupo,Comparte la vista de un ave cercana mientras permaneces quieto,revelar,18,25,12,0,ave,vida,Busca suelo seco o separa al guía de su criatura.,ordinaria
+d073,Naturaleza,Brote,5,d071,Raíz de ribera,oficio,Frena la erosión de un campo inundado,merma,40,40,20,0,hierbas,vida,Busca suelo seco o separa al guía de su criatura.,ordinaria
+d074,Naturaleza,Bestia,5,d072,Piel de ciervo,personal,Toma forma de ciervo sin poder lanzar ni llevar carga pesada,marcha,40,45,22,80,-,vida,Busca suelo seco o separa al guía de su criatura.,ordinaria
+d075,Naturaleza,Culminación,8,d073/d074,Bosque de paso,región,Entrelaza la vegetación y habilita un camino de campaña en una marisma,ruta,1,80,0,0,marisma,vida,Busca suelo seco o separa al guía de su criatura.,ordinaria
+m52,Naturaleza,Dominio,3,d072,Manos de raíz,grupo,Traba los tobillos en tierra viva,frenar,40,20,10,50,-,vida,Corta el vínculo saliendo de su radio.,ordinaria
+m53,Naturaleza,Oficio,3,d071,Injerto,oficio,Salva parte de la siembra dañada con semilla real,merma,25,10,30,600,lote,vida,Corta el vínculo saliendo de su radio.,ordinaria
+m54,Naturaleza,Coro,5,d073,El ciervo de juncos,grupo,Traza una senda segura sobre barro conocido,marcha,30,40,40,100,dos ayudantes,vida,Corta el vínculo saliendo de su radio.,ordinaria
+d080,Restauración,Raíz,1,-,Pulso de lino,personal,Cierra una lesión leve sin reparar una parte perdida,curar,8,10,6,0,-,vida,Separa al paciente del vínculo o interrumpe al sanador.,ordinaria
+d081,Restauración,Cirugía,3,d080,Fiebre baja,oficio,Acorta una convalecencia bajo techo,tiempo,15,20,10,0,hierbas,vida,Separa al paciente del vínculo o interrumpe al sanador.,ordinaria
+d082,Restauración,Amparo,3,d080,Respirar juntos,grupo,Calma el pánico de una sección aliada que aún oye,moral,8,25,12,0,-,vida,Separa al paciente del vínculo o interrumpe al sanador.,ordinaria
+d083,Restauración,Cirugía,5,d081,Sutura de ámbar,personal,Recupera tejido de una parte presente tras estabilizarla,curar,35,40,20,0,elixires,vida,Separa al paciente del vínculo o interrumpe al sanador.,ordinaria
+d084,Restauración,Amparo,5,d082,Refugio de camillas,grupo,Estabiliza hasta tres heridos de una misma sección,estabilizar,3,45,22,0,tela,vida,Separa al paciente del vínculo o interrumpe al sanador.,ordinaria
+d085,Restauración,Culminación,7,d083/d084,Hospital de alba,grupo,Mantiene vivos hasta doce heridos durante la evacuación del hospital,estabilizar,12,80,40,0,hospital,vida,Separa al paciente del vínculo o interrumpe al sanador.,ordinaria
+m51,Restauración,Gesto,1,d080,Punto de lino,personal,Estabiliza una herida abierta sin recuperar tejido,estabilizar,1,10,4,20,-,vida,Corta el vínculo saliendo de su radio.,ordinaria
+m55,Restauración,Cierre,2,d080,Segunda piel,cierre,Convierte la huella en una costra protectora,cubrir,20,0,5,30,vida/presión,-,Corta el vínculo saliendo de su radio.,ordinaria
+d090,Nigromancia,Raíz,1,-,Eco del difunto,oficio,Recupera la última voz registrada junto a un fallecido,leer,1,10,6,0,restos,memoria,Niega el acceso a los restos o interrumpe el vínculo visible.,vigilada
+d091,Nigromancia,Testimonio,3,d090,Censo del barro,oficio,Distingue caídos confirmados de heridos entre dos líneas,revelar,12,20,10,0,campo de bajas,memoria,Niega el acceso a los restos o interrumpe el vínculo visible.,vigilada
+d092,Nigromancia,Hueste,3,d090,Centinela vacío,personal,Alza un cuerpo para vigilar una sola entrada,animar,1,25,12,180,cadáveres,memoria,Niega el acceso a los restos o interrumpe el vínculo visible.,licencia
+d093,Nigromancia,Testimonio,5,d091,Nombres devueltos,oficio,Identifica hasta seis difuntos si existen registros o testigos,identificar,6,40,20,0,archivo,memoria,Niega el acceso a los restos o interrumpe el vínculo visible.,vigilada
+d094,Nigromancia,Hueste,5,d092,Guardia de hueso,grupo,Ocho caídos como máximo cubren una retirada,animar,8,45,22,250,cadáveres,memoria,Niega el acceso a los restos o interrumpe el vínculo visible.,licencia
+d095,Nigromancia,Culminación,7,d093/d094,Levantar la compañía,grupo,Convoca hasta sesenta caídos para cumplir una única orden,animar,60,70,40,450,cadáveres,memoria,Niega el acceso a los restos o interrumpe el vínculo visible.,licencia
+m72,Nigromancia,Dominio,3,d092,Coro de ausentes,grupo,Devuelve los gritos guardados en el terreno,moral,-12,20,10,50,-,memoria,Borra el rastro con un cierre antes de la lectura.,ordinaria
+d100,Hemomancia,Raíz,1,-,Precio rojo,personal,Cede quince puntos propios para curar a un aliado,curar,12,10,6,0,vida 15,vida,Corta el vínculo visible o espera a que se agote el donante.,vigilada
+d101,Hemomancia,Pacto,3,d100,Firma de sangre,oficio,Verifica el consentimiento de un firmante que dejó su marca,leer,1,20,10,0,vida 5,vida,Corta el vínculo visible o espera a que se agote el donante.,vigilada
+d102,Hemomancia,Sacrificio,3,d100,Febril,personal,Cambia salud propia por una carrera breve,marcha,25,25,12,50,vida 10,vida,Corta el vínculo visible o espera a que se agote el donante.,vigilada
+d103,Hemomancia,Pacto,5,d101,Vínculo de hermanos,personal,Asume parte del siguiente impacto de un aliado voluntario,cubrir,30,40,20,80,consentimiento,vida,Corta el vínculo visible o espera a que se agote el donante.,vigilada
+d104,Hemomancia,Sacrificio,5,d102,Última gota,grupo,Sostén a una sección en retirada a costa de tu salud,moral,18,45,22,0,vida 20,vida,Corta el vínculo visible o espera a que se agote el donante.,vigilada
+d105,Hemomancia,Culminación,7,d103/d104,Corazón de la plaza,grupo,Un círculo de donantes estabiliza hasta ocho defensores,estabilizar,8,80,40,0,ocho voluntarios,vida,Corta el vínculo visible o espera a que se agote el donante.,vigilada
+d110,Ilusión,Raíz,1,-,Otra silueta,personal,Un reflejo sale corriendo en dirección contraria,senuelo,1,10,6,30,-,luz,Verifica la imagen de cerca o reconoce su sombra falsa.,ordinaria
+d111,Ilusión,Máscara,3,d110,Rostro de feria,personal,Dificulta el reconocimiento a distancia hasta que hablas,ocultar,25,20,10,50,-,luz,Verifica la imagen de cerca o reconoce su sombra falsa.,ordinaria
+d112,Ilusión,Espejismo,3,d110,Falsa hoguera,grupo,Simula un campamento sin generar calor,senuelo,1,25,12,60,-,luz,Verifica la imagen de cerca o reconoce su sombra falsa.,ordinaria
+d113,Ilusión,Máscara,5,d111,Telón del mercado,oficio,Oculta un puesto inmóvil al observador lejano,ocultar,45,40,20,0,tela,luz,Verifica la imagen de cerca o reconoce su sombra falsa.,ordinaria
+d114,Ilusión,Espejismo,5,d112,Segunda columna,grupo,Proyecta un contacto falso que desaparece al tocarlo,senuelo,1,45,22,80,-,luz,Verifica la imagen de cerca o reconoce su sombra falsa.,ordinaria
+d115,Ilusión,Culminación,7,d113/d114,Ciudad de espejos,grupo,Muestra tres accesos falsos al barrio hasta que son verificados,senuelo,3,80,40,120,tres espejos,luz,Verifica la imagen de cerca o reconoce su sombra falsa.,ordinaria
+m62,Ilusión,Dominio,3,d112,Gemelo de polvo,grupo,Proyecta un doble que imita tu última carrera,senuelo,1,20,10,50,-,luz,Acércate y comprueba la silueta por contacto.,ordinaria
+m64,Ilusión,Coro,5,d113,La calle ausente,grupo,Oculta la entrada a un callejón mientras nadie lo cruce,ocultar,65,40,40,100,dos ayudantes,luz,Acércate y comprueba la silueta por contacto.,ordinaria
+m65,Ilusión,Cierre,2,d110,Mediodía,cierre,Quema una ilusión y muestra quién la firmó,disipar,1,0,5,30,luz/memoria,-,Acércate y comprueba la silueta por contacto.,ordinaria
+d120,Magia mental,Raíz,1,-,Firmeza,personal,Devuelve confianza a un aliado asustado,moral,5,10,6,0,-,memoria,Recobra la calma junto a un aliado o rompe el contacto visual.,vigilada
+d121,Magia mental,Concordia,3,d120,Lengua común,oficio,Transmite una intención sencilla a un interlocutor dispuesto,mensaje,1,20,10,0,consentimiento,memoria,Recobra la calma junto a un aliado o rompe el contacto visual.,vigilada
+d122,Magia mental,Temor,3,d120,Duda,grupo,Hace vacilar a un perseguidor que falla su resistencia,moral,-8,25,12,0,-,memoria,Recobra la calma junto a un aliado o rompe el contacto visual.,vigilada
+d123,Magia mental,Concordia,5,d121,Consejo lúcido,grupo,Reúne a los dispersos que reconozcan al oficial,moral,15,40,20,0,oficial,memoria,Recobra la calma junto a un aliado o rompe el contacto visual.,vigilada
+d124,Magia mental,Temor,5,d122,Pavor prestado,grupo,Proyecta un recuerdo temido en una sección susceptible,moral,-18,45,22,0,-,memoria,Recobra la calma junto a un aliado o rompe el contacto visual.,vigilada
+d125,Magia mental,Culminación,7,d123/d124,Silencio de la multitud,grupo,Detiene una estampida durante una ventana breve para abrir salidas,pausa,1,80,40,10,plaza,memoria,Recobra la calma junto a un aliado o rompe el contacto visual.,vigilada
+m74,Magia mental,Coro,5,d123,Lista de los vivos,grupo,Las voces de compañeros presentes llaman a los dispersos,moral,20,40,40,100,dos ayudantes,memoria,Borra el rastro con un cierre antes de la lectura.,ordinaria
+m75,Magia mental,Cierre,2,d120,Duelo,cierre,Deja descansar la voz y devuelve calma,moral,8,0,5,30,memoria/vida,-,Borra el rastro con un cierre antes de la lectura.,ordinaria
+d130,Magia espacial,Raíz,1,-,Bolsillo cosido,oficio,Acerca a tu mano un objeto suelto visible y propio,mover,1,10,6,0,-,distancia,Ocupa el destino o desactiva uno de los dos hitos.,ordinaria
+d131,Magia espacial,Camino,3,d130,Par de umbrales,oficio,Envía una hoja entre dos arcos registrados,mensaje,1,20,10,0,arcos,distancia,Ocupa el destino o desactiva uno de los dos hitos.,ordinaria
+d132,Magia espacial,Desvío,3,d130,Desvío de esquina,personal,Reubica al lanzador en un flanco libre sin atravesar muros,paso,4,25,12,0,-,distancia,Ocupa el destino o desactiva uno de los dos hitos.,ordinaria
+d133,Magia espacial,Camino,5,d131,Atajo de posta,oficio,Acorta un viaje de mercancías entre postas activas,marcha,25,40,20,0,postas,distancia,Ocupa el destino o desactiva uno de los dos hitos.,ordinaria
+d134,Magia espacial,Desvío,5,d132,Anillo cerrado,grupo,Impide nuevos saltos de ambos bandos dentro del círculo,bloquear,1,45,22,80,-,distancia,Ocupa el destino o desactiva uno de los dos hitos.,ordinaria
+d135,Magia espacial,Culminación,7,d133/d134,Puerta de exilio,oficio,Traslada hasta veinte civiles voluntarios entre dos refugios vinculados,evacuar,20,80,40,0,dos refugios,distancia,Ocupa el destino o desactiva uno de los dos hitos.,ordinaria
+m81,Magia espacial,Gesto,1,d130,Paso de aguja,personal,Salta a suelo visible y transitable sin cruzar muros,paso,3,10,4,20,-,distancia,Ocupa el destino o corta la línea de visión.,ordinaria
+m82,Magia espacial,Dominio,3,d132,Puerta torcida,grupo,Desvía el primer cruce a un lado libre,empujar,2,20,10,50,-,distancia,Ocupa el destino o corta la línea de visión.,ordinaria
+m83,Magia espacial,Oficio,3,d131,Cerrojo de huésped,oficio,Señala una entrada y avisa del primer cruce,alarma,1,10,30,600,lote,distancia,Ocupa el destino o corta la línea de visión.,ordinaria
+m84,Magia espacial,Coro,5,d133,Camino doblado,grupo,Acorta la marcha entre dos hitos ya visitados,marcha,35,40,40,100,dos ayudantes,distancia,Ocupa el destino o corta la línea de visión.,ordinaria
+m85,Magia espacial,Cierre,2,d130,Echar la llave,cierre,Cierra la huella y corta nuevos saltos,bloquear,1,0,5,30,distancia/luz,-,Ocupa el destino o corta la línea de visión.,ordinaria
+d140,Magia temporal,Raíz,1,-,Latido largo,personal,Demora el avance de un objetivo durante un instante,frenar,10,10,6,30,-,distancia,Sal de la zona o desmonta el reloj que la sostiene.,ordinaria
+d141,Magia temporal,Ritmo,3,d140,Turno ligero,oficio,Acelera la siguiente tarea sin multiplicar sus productos,tiempo,15,20,10,0,-,distancia,Sal de la zona o desmonta el reloj que la sostiene.,ordinaria
+d142,Magia temporal,Demora,3,d140,Segundero roto,grupo,Ralentiza a la primera sección que pisa la esfera,frenar,25,25,12,50,-,distancia,Sal de la zona o desmonta el reloj que la sostiene.,ordinaria
+d143,Magia temporal,Ritmo,5,d141,Cámara lenta,oficio,Frena la merma en un almacén hasta el próximo recuento,merma,45,40,20,0,almacén,distancia,Sal de la zona o desmonta el reloj que la sostiene.,ordinaria
+d144,Magia temporal,Demora,5,d142,Hora muerta,grupo,Inmoviliza el avance de una sección durante dos segundos,pausa,1,45,22,20,reloj,distancia,Sal de la zona o desmonta el reloj que la sostiene.,ordinaria
+d145,Magia temporal,Culminación,7,d143/d144,Mediodía inmóvil,grupo,Suspende por tres segundos el avance de todas las secciones de una plaza,pausa,3,80,40,30,reloj de plaza,distancia,Sal de la zona o desmonta el reloj que la sostiene.,ordinaria
+d150,Protección,Raíz,1,-,Palma de cobre,personal,Amortigua el siguiente impacto frontal,cubrir,20,10,6,30,-,presión,Atraviesa el límite antes del cierre o agota la barrera.,ordinaria
+d151,Protección,Bastión,3,d150,Techo de viaje,oficio,Reduce las pérdidas de un campamento bajo la lluvia,merma,15,20,10,0,tela,presión,Atraviesa el límite antes del cierre o agota la barrera.,ordinaria
+d152,Protección,Contramagia,3,d150,Nudo ciego,grupo,Rompe un señuelo o velo menor visible,disipar,1,25,12,0,-,presión,Atraviesa el límite antes del cierre o agota la barrera.,ordinaria
+d153,Protección,Bastión,5,d151,Parapeto de luz,grupo,Cubre al grupo mientras mantiene la formación,cubrir,35,40,20,80,-,presión,Atraviesa el límite antes del cierre o agota la barrera.,ordinaria
+d154,Protección,Contramagia,5,d152,Sello inverso,grupo,Interrumpe el siguiente coro hostil iniciado dentro del sello,silencio,1,45,22,80,ambar_vivo,presión,Atraviesa el límite antes del cierre o agota la barrera.,ordinaria
+d155,Protección,Culminación,7,d153/d154,Santuario de Hald,grupo,Reduce el primer impacto de área contra los evacuados de una plaza,cubrir,60,80,40,120,tres sellos,presión,Atraviesa el límite antes del cierre o agota la barrera.,ordinaria
+m34,Protección,Coro,5,d153,Bóveda de Hald,grupo,Dobla la caída de escombros sobre un patio,cubrir,40,40,40,100,dos ayudantes,presión,Abandona el círculo antes de que cierre.,ordinaria
+d160,Invocación,Raíz,1,-,Luciérnaga guía,personal,Una luz viva acompaña al explorador hasta el siguiente cruce,iluminar,1,10,6,30,-,vida,Corta el vínculo con el ancla o agota el tiempo de servicio.,ordinaria
+d161,Invocación,Compañía,3,d160,Sabueso de hollín,oficio,Un espíritu rastrea una huella existente,revelar,12,20,10,0,rastro,vida,Corta el vínculo con el ancla o agota el tiempo de servicio.,ordinaria
+d162,Invocación,Pacto,3,d160,Vigía del umbral,oficio,Una presencia avisa del primer intruso,alarma,1,25,12,0,pacto,vida,Corta el vínculo con el ancla o agota el tiempo de servicio.,ordinaria
+d163,Invocación,Compañía,5,d161,Buey de nube,oficio,Un animal prestado arrastra un carro en suelo firme,marcha,20,40,20,0,raciones,vida,Corta el vínculo con el ancla o agota el tiempo de servicio.,ordinaria
+d164,Invocación,Pacto,5,d162,Abogado de ceniza,oficio,Convoca al testigo de una deuda para negociar una prórroga,mensaje,1,45,22,0,contrato,vida,Corta el vínculo con el ancla o agota el tiempo de servicio.,ordinaria
+d165,Invocación,Culminación,7,d163/d164,El huésped mayor,grupo,Una entidad pactada mantiene una posición y luego exige su precio,invocar,1,80,40,120,pacto mayor,vida,Corta el vínculo con el ancla o agota el tiempo de servicio.,licencia
+d170,Transmutación,Raíz,1,-,Barro dócil,oficio,Moldea una pieza de arcilla sin alterar su masa,mover,1,10,6,0,arcilla,presión,Retira el sustrato o espera a que vuelva a su estado original.,ordinaria
+d171,Transmutación,Oficio,3,d170,Veta pura,oficio,Recupera parte del mineral que iba a perderse al refinar,merma,20,20,10,0,mineral_hierro,presión,Retira el sustrato o espera a que vuelva a su estado original.,ordinaria
+d172,Transmutación,Materia,3,d170,Suelo de brea,grupo,Convierte tierra suelta en un lodazal pegajoso,frenar,35,25,12,50,tierra,presión,Retira el sustrato o espera a que vuelva a su estado original.,ordinaria
+d173,Transmutación,Oficio,5,d171,Vidrio de sal,oficio,Vuelve translúcido un pequeño panel para inspeccionar el otro lado,revelar,8,40,20,0,sal,presión,Retira el sustrato o espera a que vuelva a su estado original.,ordinaria
+d174,Transmutación,Materia,5,d172,Piel de roca,grupo,Endurece el abrigo de un aliado y le impide correr,cubrir,40,45,22,80,ropa,presión,Retira el sustrato o espera a que vuelva a su estado original.,ordinaria
+d175,Transmutación,Culminación,7,d173/d174,La cantera que anda,grupo,Da movimiento a un gólem hecho con piedra reservada para una obra,invocar,1,80,40,120,marmol,presión,Retira el sustrato o espera a que vuelva a su estado original.,vigilada
+d180,Encantamiento,Raíz,1,-,Firma de taller,oficio,Marca una pieza y permite verificar su procedencia,leer,1,10,6,0,cobre,luz,Borra la inscripción o separa la pieza de su soporte.,ordinaria
+d181,Encantamiento,Inscripción,3,d180,Huso diligente,oficio,Acelera un lote de tejido sin reducir la lana necesaria,tiempo,20,20,10,0,lana,luz,Borra la inscripción o separa la pieza de su soporte.,ordinaria
+d182,Encantamiento,Custodia,3,d180,Umbral vigilante,oficio,Un sello avisa si alguien abre el arcón,alarma,1,25,12,0,cofre,luz,Borra la inscripción o separa la pieza de su soporte.,ordinaria
+d183,Encantamiento,Inscripción,5,d181,Memoria de oficio,oficio,Graba una receta conocida en una matriz que otro artesano puede estudiar,copiar,1,40,20,0,ambar_vivo,luz,Borra la inscripción o separa la pieza de su soporte.,ordinaria
+d184,Encantamiento,Custodia,5,d182,Coraza de eco,grupo,Un equipo encantado amortigua un único impacto de la sección,cubrir,30,45,22,80,armaduras,luz,Borra la inscripción o separa la pieza de su soporte.,ordinaria
+d185,Encantamiento,Culminación,7,d183/d184,Archivo vivo,oficio,Conserva tres recetas de la escuela en una reliquia heredable,copiar,3,80,40,0,archivo,luz,Borra la inscripción o separa la pieza de su soporte.,ordinaria
+d190,Maldiciones,Raíz,1,-,Mal paso,personal,Marca unas botas hasta que su dueño se detenga,frenar,15,10,6,30,-,memoria,Descubre y rompe la condición inscrita en el objeto.,vigilada
+d191,Maldiciones,Atadura,3,d190,Voto de sal,oficio,Un contrato firmado denuncia la primera ruptura de sus términos,alarma,1,20,10,0,contrato,memoria,Descubre y rompe la condición inscrita en el objeto.,vigilada
+d192,Maldiciones,Quebranto,3,d190,Herrumbre,oficio,Aumenta la merma de una carga maldita hasta purificar el sello,mermaExtra,15,25,12,0,marca,memoria,Descubre y rompe la condición inscrita en el objeto.,vigilada
+d193,Maldiciones,Atadura,5,d191,Peaje del perjuro,oficio,Cierra un umbral al deudor hasta que pague o se anule la deuda,bloquear,1,40,20,0,contrato,memoria,Descubre y rompe la condición inscrita en el objeto.,vigilada
+d194,Maldiciones,Quebranto,5,d192,Pena compartida,grupo,Una tropa marcada vacila al abandonar a un compañero,moral,-15,45,22,0,marca,memoria,Descubre y rompe la condición inscrita en el objeto.,vigilada
+d195,Maldiciones,Culminación,8,d193/d194,El nombre proscrito,región,Impide que un cargo active el sello de la casa hasta que se celebre un juicio,bloquear,1,80,0,0,sello de casa,memoria,Descubre y rompe la condición inscrita en el objeto.,vigilada
+d200,Adivinación,Raíz,1,-,Brújula de sal,oficio,Señala el último rastro de una persona conocida,revelar,10,10,6,0,rastro,memoria,Oculta la fuente o destruye su registro antes de que sea leído.,ordinaria
+d201,Adivinación,Rastro,3,d200,Lector de lindes,oficio,Reconstruye el último cruce registrado de una frontera,leer,1,20,10,0,mojón,memoria,Oculta la fuente o destruye su registro antes de que sea leído.,ordinaria
+d202,Adivinación,Lectura,3,d200,Cristal de juicio,oficio,Revela qué disciplina produjo una huella activa,leer,1,25,12,0,huella,memoria,Oculta la fuente o destruye su registro antes de que sea leído.,ordinaria
+d203,Adivinación,Rastro,5,d201,Catastro de sombras,oficio,Relaciona tres firmas de un inventario con sus autores documentados,identificar,3,40,20,0,archivo,memoria,Oculta la fuente o destruye su registro antes de que sea leído.,ordinaria
+d204,Adivinación,Lectura,5,d202,Cartas superpuestas,grupo,Reúne los últimos avistamientos de dos vigías sobre el mapa,revelar,20,45,22,0,dos vigías,memoria,Oculta la fuente o destruye su registro antes de que sea leído.,ordinaria
+d205,Adivinación,Culminación,7,d203/d204,La noche del archivo,oficio,Reconstruye hasta ocho eslabones de una cadena de hechos conservados,leer,8,80,40,0,archivo,memoria,Oculta la fuente o destruye su registro antes de que sea leído.,ordinaria
+m61,Adivinación,Gesto,1,d200,Ojo prestado,personal,Mira desde tu última marca visible,revelar,6,10,4,20,-,luz,Acércate y comprueba la silueta por contacto.,ordinaria
+m63,Adivinación,Oficio,3,d201,Vidrio de escribano,oficio,Revela la firma de un objeto alterado,leer,1,10,30,600,lote,luz,Acércate y comprueba la silueta por contacto.,ordinaria
+m71,Adivinación,Gesto,1,d200,Última pisada,personal,Repite la dirección del último paso registrado,leer,1,10,4,20,-,memoria,Borra el rastro con un cierre antes de la lectura.,ordinaria
+m73,Adivinación,Oficio,3,d201,Acta de barro,oficio,Reconstruye el último intercambio presenciado por un sello,leer,1,10,30,600,lote,memoria,Borra el rastro con un cierre antes de la lectura.,ordinaria
+d210,Gravedad,Raíz,1,-,Pluma de cobre,oficio,Levanta brevemente una carga que ya puedes transportar,mover,1,10,6,0,-,presión,Fija los pies antes del impulso o abandona la zona señalada.,ordinaria
+d211,Gravedad,Ligereza,3,d210,Escalón de aire,personal,Alcanza una repisa visible y libre,paso,2,20,10,0,-,presión,Fija los pies antes del impulso o abandona la zona señalada.,ordinaria
+d212,Gravedad,Atracción,3,d210,Pozo breve,grupo,Atrae hacia la marca a una sección sin ancla,atraer,2,25,12,0,-,presión,Fija los pies antes del impulso o abandona la zona señalada.,ordinaria
+d213,Gravedad,Ligereza,5,d211,Grúa invisible,oficio,Acelera el montaje de un módulo con materiales disponibles,tiempo,30,40,20,0,obra,presión,Fija los pies antes del impulso o abandona la zona señalada.,ordinaria
+d214,Gravedad,Atracción,5,d212,Centro de plomo,grupo,Frena a todas las secciones dentro del anillo durante el avance,frenar,60,45,22,60,-,presión,Fija los pies antes del impulso o abandona la zona señalada.,ordinaria
+d215,Gravedad,Culminación,7,d213/d214,Órbita de piedra,grupo,Desvía hacia un centro despejado a dos formaciones sin anclar,atraer,5,80,40,0,círculo de piedra,presión,Fija los pies antes del impulso o abandona la zona señalada.,ordinaria
+m31,Gravedad,Gesto,1,d210,Nudillo,personal,Un golpe de aire aparta a un perseguidor,empujar,2,10,4,20,-,presión,Abandona el círculo antes de que cierre.,ordinaria
+m32,Gravedad,Dominio,3,d212,Yunque,grupo,Clava las sombras al suelo y frena la carrera,frenar,50,20,10,50,-,presión,Abandona el círculo antes de que cierre.,ordinaria
+m33,Gravedad,Oficio,3,d211,Espalda de mula,oficio,Aligera un carro sin ampliar su capacidad,marcha,15,10,30,600,lote,presión,Abandona el círculo antes de que cierre.,ordinaria
+m35,Gravedad,Cierre,2,d210,Contrapeso,cierre,Vuelve la presión hacia el suelo y fija los pies,anclar,1,0,5,30,presión/viento/agua,-,Abandona el círculo antes de que cierre.,ordinaria
+d220,Magia de la Veta,Raíz,1,-,Oído cian,oficio,Lee el estado de un filón sin abrirlo,leer,1,10,6,0,filón,luz,Sella el punto antes del trazo o agota la reserva utilizable.,ordinaria
+d221,Magia de la Veta,Escucha,3,d220,Sonda de latón,oficio,Localiza la explotación conectada al pulso más cercano,revelar,15,20,10,0,cobre,luz,Sella el punto antes del trazo o agota la reserva utilizable.,ordinaria
+d222,Magia de la Veta,Extracción,3,d220,Sangría de cristal,personal,Abre el filón tras confirmar una unidad de exposición,extraer,1,0,12,0,filón,luz,Sella el punto antes del trazo o agota la reserva utilizable.,licencia
+d223,Magia de la Veta,Escucha,5,d221,Sello de relevo,oficio,Suspende una extracción en tu concesión y protege el saldo restante,bloquear,1,40,20,0,filón,luz,Sella el punto antes del trazo o agota la reserva utilizable.,ordinaria
+d224,Magia de la Veta,Extracción,5,d222,Caudal compartido,personal,Extrae tres cargas para la compañía y asume las tres marcas,extraer,3,0,22,0,filón,luz,Sella el punto antes del trazo o agota la reserva utilizable.,licencia
+d225,Magia de la Veta,Culminación,8,d223/d224,El último latido,región,Clausura una explotación regional y obliga a sustituir su suministro,bloquear,1,80,0,0,manantial,luz,Sella el punto antes del trazo o agota la reserva utilizable.,ordinaria

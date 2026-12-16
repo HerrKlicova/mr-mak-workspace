@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" data-mak-report="document" data-mak-theme="custom">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vareth IV · Ceniza y sal</title>
+<link rel="stylesheet" href="../../../_shared/report.css"><script defer src="../../../_shared/report.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a101b;color:#f7ecd5;font:15px/1.5 system-ui}
+#review{max-width:min(1240px,121vh);margin:auto;padding:16px}
+header,nav,.controls,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:12px}
+small{font:600 11px system-ui;letter-spacing:.13em;text-transform:uppercase;color:#daa970}
+button,a{color:#d7deea;background:#141d2a;border:1px solid #334053;border-radius:4px;padding:10px 14px;font:inherit;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],button:hover,a:hover{color:var(--tone,#ffd299);border-color:currentColor}
+nav button{flex:1;white-space:nowrap}nav button:nth-child(2){--tone:#ff9952}nav button:nth-child(3){--tone:#6eeaff}nav button:nth-child(4){--tone:#71ffcd}
+#review img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:zoom-in}
+input{flex:1;min-width:80px;accent-color:#e4b174}output{font-variant-numeric:tabular-nums;color:#c5cfdd}
+#review h1{font:normal clamp(24px,3vw,34px) Georgia;margin:18px 0 6px;color:#fae3c3}
+#review p{color:#c7cfdf;margin:0 0 12px;max-width:83ch}
+footer{padding:10px 0;font-size:13px;color:#b9c3cf}
+@media(max-width:650px){#review{padding:10px}button,a{padding:8px;font-size:13px}nav{gap:4px}small{font-size:10px}header{gap:4px}output{font-size:13px}}
+</style>
+<main id="review">
+<header><small>Mundo Vivo &nbsp; / &nbsp; Vareth</small><small>Unity 6.7 · Estudio 04</small></header>
+<nav><button>Las tres</button><button>Ascua</button><button>Marea</button><button>Luto</button><button>A distancia</button></nav>
+<img id="frame" width="1920" height="1080" style="height:auto" alt="Los tres impactos de magia en Unity" >
+<div class="controls"><button id="run">Reproducir</button><input id="line" aria-label="Fotograma" type="range" min="0" max="113" value="30"><output></output><button id="rate">× 1</button></div>
+<h1></h1><p id="desc"></p>
+<div class="controls"><button id="compare">Ver versión III</button><button id="hit">Impacto</button><button id="peak">Volumen</button><button id="end">Disipación</button><a id="download" download>Guardar imagen</a></div>
+<section style="margin:22px 0;border-top:1px solid #35404b;padding-top:16px">
+<small>Unity 6.7 · Coste de los scripts</small>
+<h2 style="font:normal 25px Georgia;color:#fae3c3">Veinte impactos simultáneos</h2>
+<p>Mediana en milisegundos por fotograma. Cada prueba descarta el primer ciclo y mide 228 fotogramas. Las dos columnas corresponden al estudio IV antes y después de optimizar las mallas.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;color:#c7cfdf;line-height:2;font-variant-numeric:tabular-nums">
+<thead><tr><th>Prueba</th><th>Antes</th><th>Después</th></tr></thead>
+<tbody><tr><td>Ascua</td><td>0,229</td><td>0,172</td></tr>
+<tr><td>Marea</td><td>0,096</td><td>0,079</td></tr>
+<tr><td>Luto</td><td>1,083</td><td>0,442</td></tr>
+<tr style="color:#f5ce94"><td>20 cerca</td><td>8,444</td><td>4,089</td></tr>
+<tr><td>20 a distancia</td><td>4,226</td><td>2,243</td></tr></tbody></table></div>
+<p>Prueba aislada del editor a 1920 × 1080 con 7 efectos de fuego, 7 de hielo y 6 coros. Se midieron los scripts que forman las mallas y envían sus instancias. La GPU no devolvió tiempos válidos. Faltan las unidades, la simulación del juego y las pruebas de solapamiento en combate.</p>
+<p>Las figuras de Luto siguen siendo lo más costoso. Ahora reutilizan la geometría de los pliegues y los búferes de los modelos en cada fotograma. El suelo admite tres focos de color compartidos en la prueba.</p>
+</section>
+<footer>Arrastra la barra para comparar el mismo instante. Cada vista contiene 114 capturas reales de Unity a 30 muestras por segundo. La reproducción depende del navegador.</footer>
+<footer>Escena de prueba sin combate. Las formas se construyen en 3D con C# y un shader propio. Effekseer añade partículas locales y Visual Effect Graph simula una ráfaga de color para cada escuela.</footer>
+<footer><a id="earlier" href="kit.html">Biblioteca del estudio III</a></footer>
+</main>
+<script src="ash-frames.js"></script>
+<script>
+const $=s=>document.querySelector(s),buttons=[...document.querySelectorAll('nav button')],notes=[
+['Ceniza y sal','Pulsa «Ver versión III» para comparar el mismo instante. Las cámaras y los tiempos coinciden. El suelo y los efectos cambian juntos.'],
+['Ascua · Bola de fuego','El calor se concentra a ras de suelo. El humo y las chispas siguen subiendo cuando la llama ya se ha apagado.'],
+['Marea · Aguja de sal','La aguja central marca la dirección del golpe. Las vetas del hielo y la niebla fría sustituyen los adornos luminosos.'],
+['Luto · Coro de ausentes','Las figuras inclinan la cabeza bajo el peso de la tela. Un halo de latón roto distingue a la voz principal.'],
+['A distancia','El plano elevado reduce las figuras de cinco a tres y simplifica las partículas. Comprueba qué siluetas siguen siendo reconocibles.']]
+
+let prior=false
+$('#compare').onclick=async()=>{
+ play(false)
+ if(typeof kitFrames==='undefined'){
+ const script=document.createElement('script');script.src='kit-frames.js'
+ $('#compare').disabled=true
+ const ready=new Promise((ok,fail)=>{script.onload=ok;script.onerror=fail})
+ document.head.appendChild(script)
+ try{await ready}catch{$('#compare').textContent='No se pudo abrir III';return}finally{$('#compare').disabled=false}
+ }
+ prior=!prior;$('#compare').textContent=prior?'Volver a IV':'Ver versión III'
+ $('header small:last-child').textContent='Unity 6.7 · Estudio '+(prior?'03':'04')
+ select(part)
+}
+let part=0,n=30,playing=false,slow=false,start=0,base=0
+function draw(){const file='data:image/webp;base64,'+(prior?kitFrames:ashFrames)[114*part+n];$('#frame').src=file;$('#download').href=file;$('#download').download=(prior?'III-':'IV-')+part+'-'+n+'.webp';$('#line').value=n;$('output').textContent=(n/30).toFixed(2)+' s'}
+function select(i){part=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('h1').textContent=notes[i][0];$('#desc').textContent=prior?'Estudio III · piedra circular, máscaras de cobre y colores planos. Vuelve a IV para comparar el mismo momento.':notes[i][1];$('#frame').alt=notes[i][0];draw()}
+function play(b){playing=b;$('#run').textContent=b?'Pausa':'Reproducir';base=n;start=performance.now()}
+function jump(v){play(false);n=v;draw()}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));$('#line').oninput=e=>jump(+e.target.value)
+$('#hit').onclick=()=>jump(12);$('#peak').onclick=()=>jump(part===3?49:29);$('#end').onclick=()=>jump(79)
+$('#run').onclick=()=>play(!playing);$('#rate').onclick=()=>{slow=!slow;$('#rate').textContent=slow?'× 0,25':'× 1';play(playing)}
+$('#frame').addEventListener('pointerdown',()=>play(false),true)
+function animate(now){if(playing){let next=(base+Math.floor(Math.max(0,now-start)*(slow?.0075:.03)))%114;if(next!==n){n=next;draw()}}requestAnimationFrame(animate)}
+select(0);requestAnimationFrame(animate)
+</script></html>

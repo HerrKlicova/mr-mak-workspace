@@ -1,0 +1,21 @@
+BloqueoEntrar 36 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+BloqueoMantener 241 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+BloqueoSalir 41 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+CaerHerido 109 low mm 1.4 1.5 body range 1.4 1.5 1.5 feet drift 0.415
+Golpe1 56 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+Golpe2 56 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+Golpe3 78 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+HeridoSuelo 201 low mm 1.5 1.5 body range 1.5 1.5 1.5 feet drift 0.023
+Levantarse 159 low mm 1.4 1.4 body range 1.4 1.5 1.4 feet drift 0.415
+MuerteA 127 low mm 1.4 1.5 body range 1.4 1.5 1.5 feet drift 1.188
+MuerteB 151 low mm 1.4 1.5 body range 1.4 19.7 1.5 feet drift 1.199
+MuerteC 149 low mm 1.4 1.5 body range 1.4 1.5 1.5 feet drift 0.777
+RecibirEspalda 64 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+RecibirFrente 59 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+Golpe1 Golpe2 0.0
+Golpe2 Golpe3 0.0
+BloqueoEntrar BloqueoMantener 0.0
+BloqueoMantener BloqueoSalir 0.0
+CaerHerido HeridoSuelo 0.0
+HeridoSuelo Levantarse 0.0
+Levantarse Golpe1 0.2665

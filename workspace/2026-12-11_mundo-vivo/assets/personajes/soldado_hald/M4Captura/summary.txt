@@ -1,0 +1,38 @@
+BloqueoEntrar 36 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+BloqueoMantener 241 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+BloqueoSalir 41 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+CaerHerido 109 low mm 0.5 0.5 body range 0.5 1.4 0.5 feet drift 0.362
+Golpe1 56 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+Golpe2 56 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+Golpe3 78 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+HeridoSuelo 201 low mm 0.5 0.5 body range 0.5 0.5 0.5 feet drift 0.0
+Levantarse 159 low mm 0.5 1.4 body range 0.5 1.6 1.4 feet drift 0.362
+MuerteA 127 low mm 1.4 1.5 body range 1.4 1.5 1.5 feet drift 1.188
+MuerteB 151 low mm 1.4 1.5 body range 1.4 19.7 1.5 feet drift 1.199
+MuerteC 149 low mm 1.4 1.5 body range 1.4 1.5 1.5 feet drift 0.777
+RecibirEspalda 64 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+RecibirFrente 59 low mm 1.4 1.4 body range 1.4 1.4 1.4 feet drift 0.0
+ReposoGuardia 321 low mm -4.5 -1.3 body range -4.5 0.8 -1.3 feet drift 0.046
+Golpe1 Golpe2 0.0
+Golpe2 Golpe3 0.0
+BloqueoEntrar BloqueoMantener 0.0
+BloqueoMantener BloqueoSalir 0.0
+CaerHerido HeridoSuelo 0.0
+HeridoSuelo Levantarse 0.0
+Levantarse Golpe1 0.2665
+BloqueoEntrar outer,inner mm -32.3 237.2 frames outside 0
+BloqueoMantener outer,inner mm -35.8 230.5 frames outside 0
+BloqueoSalir outer,inner mm -32.2 237.2 frames outside 0
+CaerHerido lowest 0.00046 knees height, forward, min [0.37448, 0.00046, 0.24011, -0.14067, 0.00046]
+Golpe1 outer,inner mm -28.2 241.5 frames outside 0
+Golpe2 outer,inner mm -28.3 241.5 frames outside 0
+Golpe3 outer,inner mm -26.3 242.8 frames outside 0
+HeridoSuelo lowest 0.00046 knees height, forward, min [0.37447, 0.00046, 0.24011, -0.14067, 0.00046]
+Levantarse lowest 0.00046 knees height, forward, min [0.37447, 0.00046, 0.24011, -0.14067, 0.00046]
+RecibirEspalda outer,inner mm -32.7 236.9 frames outside 0
+RecibirFrente outer,inner mm -32.7 236.9 frames outside 0
+ReposoGuardia outer,inner mm -32.1 237.2 frames outside 0
+old (0.0015, -0.16618)
+old (0.08167, -0.13835)
+contact (0.00061, -0.24182)
+contact (0.00046, -0.09981)

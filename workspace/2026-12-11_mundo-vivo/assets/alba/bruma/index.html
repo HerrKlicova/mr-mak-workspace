@@ -1,0 +1,49 @@
+<!doctype html><html lang="es" data-mak-report="document" data-mak-theme="custom"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruma · Magia de Vareth</title><link rel="stylesheet" href="../../../../_shared/report.css">
+<script defer src="../../../../_shared/report.js"></script>
+<style>
+*{box-sizing:border-box}html[data-mak-report] body{--mak-bg:#10171d;--mak-surface:#18232b;--mak-text:#f2ecdc;--mak-muted:#b1bfca;--mak-accent:#f5bd7f;background:#10171d;color:var(--mak-text);font-size:16px}
+html[data-mak-report=document] main>header,html[data-mak-report=document] main>section{padding:clamp(14px,3vw,34px);margin:0 0 24px;background:#17232b;border:1px solid #33434b;border-radius:12px}
+html[data-mak-report=document] main :is(h1,h2){font:400 clamp(31px,4vw,54px)/1.07 Georgia,serif;letter-spacing:-.03em;color:#fff4db;margin:12px 0 16px}
+p{max-width:83ch;color:#ced9df;line-height:1.6}small,summary,nav a,a,b{color:#f4c18c}small{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px}nav a{text-decoration:none;border-bottom:1px solid #886d52}
+figure{margin:0;min-width:0}figure img,video{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:6px;background:#0d1419}figure img{cursor:zoom-in}figcaption{line-height:1.5;font-size:14px;color:#c1d0d5;margin:7px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+details{border-top:1px solid #3c515c;padding:12px 0 0;margin-top:12px}summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere}
+button{color:#c8dbea;background:#283c48;border:1px solid #587482;border-radius:6px;padding:8px 14px;cursor:pointer;margin-right:8px}button[aria-pressed=true]{color:#fff4db;border-color:#f4c18c}
+@media(max-width:680px){.grid{grid-template-columns:1fr}html[data-mak-report=document] body{padding:12px 8px 40px}}
+</style></head><body><main>
+<header><small>Mundo Vivo　 /　 Estudio de magia 02</small><h1>Bruma en el patio de Hald</h1>
+<p>Una esfera atraviesa el patio, la barrera se ilumina por tramos y una columna de ceniza se retuerce sobre el suelo. Tres pruebas de movimiento en Unity, con un fondo fijo generado para comparar la luz y la forma.</p>
+<video controls muted playsinline preload="metadata" poster="veta3.jpg" src="Bruma3.mp4"></video>
+<nav><a download href="Bruma3.mp4">Guardar los tres efectos</a><a href="#cambios">Comparar Veta y Luto</a></nav>
+<nav><a href="#ascua">Ascua revisada</a><a href="#veta">Veta</a><a href="#luto">Luto</a><a href="../index.html">Primera versión</a></nav>
+<details><summary>Ver las tres pruebas originales de Bruma</summary><video playsinline controls muted preload="metadata" poster="ascua.jpg" src="Bruma.mp4"></video>
+<a href="Bruma.mp4" download>Guardar vídeo original</a></details>
+</header><section id="ascua"><small>01　/　Ascua · Revisión 3</small><h2>Fuego en movimiento</h2>
+<p>Las llamas rompen el contorno de la bola y se funden con una estela más intensa. Fíjate en el borde delantero al pasar por el centro del patio.</p>
+ <video playsinline controls muted loop preload="metadata" poster="ascua3.jpg" src="ascua3.mp4"></video>
+ <nav><button aria-pressed="true" data-rate="1">Tiempo real</button><button aria-pressed="false" data-rate=".5">Cámara lenta</button></nav>
+
+<nav><a href="ascua3.mp4" download>Guardar Ascua</a><a href="duelo.mp4" download>Guardar comparación</a></nav>
+<h3>Antes a la izquierda · Ahora a la derecha</h3>
+<video playsinline controls muted loop preload="metadata" style="aspect-ratio:32/9" src="duelo.mp4"></video>
+<p>Ambas tomas duran cuatro segundos y muestran el mismo recorrido. La estela nueva sigue siendo más ancha que los filamentos de la referencia.</p>
+<div class="grid"><figure><img src="ascua.png" loading="lazy" alt="Referencia de La bola y su trayectoria"><figcaption>Referencia generada · Pulsa para ampliar</figcaption></figure>
+ <figure><img src="ascua3.jpg" loading="lazy" alt="Unity · La bola y su trayectoria"><figcaption>Unity · Fotograma 42 de 120</figcaption></figure></div>
+<details><summary>Ver la versión anterior de Bruma</summary><video playsinline controls muted loop preload="none" poster="ascua.jpg" src="ascua.mp4"></video> <p>El núcleo es una esfera 3D con un material animado. La trayectoria dura 1,52 s. El atlas de Combust y VFX Export Studio se reserva para el impacto. La referencia tiene filamentos más finos y un reflejo más natural en la piedra.</p></details><details><summary>Ver la versión inicial de Alba</summary><video playsinline controls muted preload="none" poster="../ascua.jpg" src="../ascua.mp4"></video></details></section><section id="veta"><small>02　/　La Veta</small><h2>Electricidad sobre cristal</h2><p>La piedra sigue visible a través del escudo. Dos destellos marcan el contacto con el suelo. La luz recorre el cristal y se concentra donde nace cada descarga.</p>
+ <div class="grid"><figure><img src="veta.png" loading="lazy" alt="Referencia de Electricidad sobre cristal"><figcaption>Referencia generada · Pulsa para ampliar</figcaption></figure>
+ <figure><img src="veta3.jpg" loading="lazy" alt="Unity · Electricidad sobre cristal"><figcaption>Unity · Fotograma 42 de 120</figcaption></figure></div>
+ <video playsinline controls muted loop preload="metadata" poster="veta3.jpg" src="veta3.mp4"></video>
+ <nav><button aria-pressed="true" data-rate="1">Tiempo real</button><button aria-pressed="false" data-rate=".5">Cámara lenta</button></nav>
+ <p>Se conservan HALF_SPHERE y RING de VFX Mesh Generator Pro. La luz depende del ángulo de visión. El borde y la onda tienen poca opacidad. El azul frío es una propuesta para esta variante. Falta refracción real del entorno.</p><details><summary>Ver la versión anterior de Bruma</summary><video controls playsinline muted loop preload="none" poster="veta.jpg" src="veta.mp4"></video></details><details><summary>Ver la versión inicial de Alba</summary><video playsinline controls muted preload="none" poster="../velo.jpg" src="../velo.mp4"></video></details></section><section id="luto"><small>03　/　Luto</small><h2>Tinta y ceniza</h2><p>Una nube de ceniza se levanta del patio. Una segunda espiral gris cruza el núcleo oscuro y se deshace al subir.</p>
+ <div class="grid"><figure><img src="luto.png" loading="lazy" alt="Referencia de Tinta y ceniza"><figcaption>Referencia generada · Pulsa para ampliar</figcaption></figure>
+ <figure><img src="luto3.jpg" loading="lazy" alt="Unity · Tinta y ceniza"><figcaption>Unity · Fotograma 42 de 120</figcaption></figure></div>
+ <video playsinline controls muted loop preload="metadata" poster="luto3.jpg" src="luto3.mp4"></video>
+ <nav><button aria-pressed="true" data-rate="1">Tiempo real</button><button aria-pressed="false" data-rate=".5">Cámara lenta</button></nav>
+ <p>La hélice del complemento pierde su borde sólido. Se combina con una proyección de la implosión de Combust, ruido animado y partículas de ceniza. La columna central aún depende de una vista frontal.</p><details><summary>Ver la versión anterior de Bruma</summary><video controls playsinline muted loop preload="none" poster="luto.jpg" src="luto.mp4"></video></details><details><summary>Ver la versión inicial de Alba</summary><video playsinline controls muted preload="none" poster="../luto.jpg" src="../luto.mp4"></video></details></section><section id="cambios"><small>Veta y Luto · Comparación</small><h2>Antes a la izquierda · Ahora a la derecha</h2>
+<p>La Veta ocupa los primeros cuatro segundos. Después aparece Luto. Usa la cámara lenta para seguir las ramificaciones y el movimiento de la ceniza.</p>
+<video style="aspect-ratio:32/9" controls playsinline muted loop preload="metadata" src="contraste.mp4"></video>
+<nav><button aria-pressed="true" data-rate="1">Tiempo real</button><button aria-pressed="false" data-rate=".5">Cámara lenta</button><a href="contraste.mp4" download>Guardar comparación</a></nav></section><section><small>Alcance de la prueba</small><p>El patio es una imagen fija independiente. Las tres referencias se usaron como guía visual. Unity calcula los efectos con geometría, materiales y partículas. El reflejo de Ascua se simula sobre un plano. Las capturas son de laboratorio a 30 fps de reproducción. Faltan la cámara libre, la integración en el juego y las pruebas de rendimiento.</p><p>Fuentes editables en <code>C:/Dev/MV-Dawn/Bruma</code>.</p></section></main>
+<script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=b.closest('section'),v=s.querySelector('video');s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));v.playbackRate=Number(b.dataset.rate);v.play()});document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),true)</script></body></html>

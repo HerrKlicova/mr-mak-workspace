@@ -1,0 +1,115 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.Animations;
+using System.IO;
+using System.Linq;
+using MV.Visual;
+using Object=UnityEngine.Object;
+public class CombatReview {
+ public static void Run(){
+ const string root="Assets/unity-ready/soldado_hald/", dest="D:/MundoVivo/M4Captura/Tomas/qa/";
+ Directory.CreateDirectory(dest);
+ var ctrl=AnimatorController.CreateAnimatorControllerAtPath("Assets/Hald_Locomocion.controller");
+ var state=ctrl.layers[0].stateMachine;
+ var clips=Directory.GetFiles(root+"Animaciones","*.fbx").Where(f=>System.Text.RegularExpressions.Regex.IsMatch(f,"_(Golpe|Bloqueo|Recibir|Caer|Herido|Levantarse|Muerte)")).OrderBy(f=>f).Select(f=>AssetDatabase.LoadAllAssetsAtPath(f.Replace((char)92,'/')).OfType<AnimationClip>().First(c=>!c.name.StartsWith("__"))).ToArray();
+ foreach(var clip in clips){var st=state.AddState(clip.name);st.motion=clip;if(clip.name.Contains("Golpe")||clip.name.Contains("Bloqueo")||clip.name.Contains("Recibir"))st.tag="HaldGuardia";else st.tag="HaldSuelo";Debug.Log("TAKE "+clip.name+" "+clip.length+" "+clip.frameRate+" "+clip.humanMotion+" "+clip.isLooping);}
+ state.AddState("ReposoGuardia").motion=AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/_MV/Juego/Animacion/A_Hald_ReposoGuardia.anim");
+ AssetDatabase.SaveAssets();
+ var go=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(root+"Hald_Physics.prefab"));
+ var anim=go.GetComponent<Animator>();anim.runtimeAnimatorController=ctrl;anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;anim.applyRootMotion=false;anim.Rebind();anim.Update(0);
+ var dyn=go.GetComponent<HaldSecondaryMotion>();
+ var socket=go.GetComponentsInChildren<Transform>(true).First(t=>t.name=="Socket_Arma_R");
+ var item=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/unity-ready/ascua/PF_Ascua_Hald.prefab"),socket,false);
+ item.transform.localRotation=new Quaternion(0,-.7071068f,-.7071068f,0);
+ dyn.Bind();dyn.SendMessage("Start");var shield=go.GetComponentInChildren<HaldShield>();shield.Bind();dyn.Bind();
+ var dir=new GameObject().AddComponent<DirectorVisual>();dir.sol=new GameObject().AddComponent<Light>();dir.sol.type=LightType.Directional;dir.ajustes=ScriptableObject.CreateInstance<AjustesVisuales>();dir.Aplicar();
+ var cam=new GameObject().AddComponent<Camera>();cam.orthographic=true;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.36f,.42f,.44f);
+ var floor=GameObject.CreatePrimitive(PrimitiveType.Cube);floor.transform.localScale=new Vector3(20,1,20);floor.transform.position=Vector3.down*.5f;
+ floor.GetComponent<Renderer>().sharedMaterial=new Material(Shader.Find("MV/Toon"));floor.GetComponent<Renderer>().sharedMaterial.SetColor("_BaseColor",Color.gray);
+ var skins=go.GetComponentsInChildren<SkinnedMeshRenderer>();var draws=skins.Select(sk=>{var ob=new GameObject("sample");ob.transform.SetParent(sk.transform,false);ob.AddComponent<MeshRenderer>().sharedMaterials=sk.sharedMaterials;sk.enabled=false;return ob.AddComponent<MeshFilter>().sharedMesh=new Mesh();}).ToArray();
+ var rt=new RenderTexture(384,384,24);cam.targetTexture=rt;var tex=new Texture2D(384,384,TextureFormat.RGB24,false);
+ var log=new System.Text.StringBuilder();
+ var shieldMesh=shield.GetComponent<MeshFilter>().sharedMesh;
+ var cloud=shieldMesh.vertices;
+ var tris=shieldMesh.triangles;
+ var planes=new float[201,261];
+ var inner=new float[201,261];
+ for(int x=0;x<201;x++)for(int y=0;y<261;y++){planes[x,y]=-100;inner[x,y]=100;}
+ for(int j=0;j<tris.Length;j+=3){
+  Vector3 a=cloud[tris[j]],b=cloud[tris[j+1]],c=cloud[tris[j+2]];
+  var s=b-a;var t=c-a;float area=s.x*t.y-s.y*t.x;if(Mathf.Abs(area)<1e-10f)continue;
+  for(int x=Mathf.Max(0,Mathf.CeilToInt(Mathf.Min(a.x,b.x,c.x)*250+100));x<=Mathf.Min(200,Mathf.FloorToInt(Mathf.Max(a.x,b.x,c.x)*250+100));x++)
+  for(int y=Mathf.Max(0,Mathf.CeilToInt(Mathf.Min(a.y,b.y,c.y)*250+130));y<=Mathf.Min(260,Mathf.FloorToInt(Mathf.Max(a.y,b.y,c.y)*250+130));y++){
+   float dx=(x-100)*.004f-a.x,dy=(y-130)*.004f-a.y;
+   float u=(dx*t.y-dy*t.x)/area,v=(s.x*dy-s.y*dx)/area;
+   if(u<0||v<0||u+v>1)continue;
+   float z=a.z+u*s.z+v*t.z;
+   planes[x,y]=Mathf.Max(planes[x,y],z);inner[x,y]=Mathf.Min(inner[x,y],z);
+  }
+ }
+ var audit=new System.Text.StringBuilder();
+ var kneeL=anim.GetBoneTransform(HumanBodyBones.LeftLowerLeg);var kneeR=anim.GetBoneTransform(HumanBodyBones.RightLowerLeg);
+ var forearm=anim.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+ var bones=new[]{HumanBodyBones.Hips,HumanBodyBones.Head,HumanBodyBones.LeftFoot,HumanBodyBones.RightFoot,HumanBodyBones.LeftHand,HumanBodyBones.RightHand}.Select(h=>anim.GetBoneTransform(h)).ToArray();
+ foreach(var clip in clips.Concat(new[]{AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/_MV/Juego/Animacion/A_Hald_ReposoGuardia.anim")})){ string name=clip.name.Contains("ReposoGuardia")?"ReposoGuardia":clip.name.Substring(9);
+ bool fall=name.StartsWith("Muerte")||name.StartsWith("Caer")||name.StartsWith("Herido")||name.StartsWith("Lev");
+ item.SetActive(!fall);shield.gameObject.SetActive(!fall);bool scan=File.Exists(dest+"scan");int count=Mathf.RoundToInt(clip.length*(scan?100:30));
+ for(int j=-3;j<=count;j++){
+ int i=Mathf.Max(j,0);
+ anim.Play(name=="ReposoGuardia"?name:clip.name,0,Mathf.Min(.99999f,i/(float)count));anim.Update(0);
+ dyn.Step(1f/(scan?100:30));if(!fall)shield.SendMessage("LateUpdate");
+ if(j<0)continue;
+ float min=10,sole=10,body=10;string parts="";
+ foreach(var sk in skins){
+ var mesh=draws[System.Array.IndexOf(skins,sk)];sk.BakeMesh(mesh);var m=sk.transform.localToWorldMatrix;float low=10;
+ foreach(var v in mesh.vertices)low=Mathf.Min(low,m.MultiplyPoint3x4(v).y);
+ if(sk.name.StartsWith("SK_") && !sk.name.Contains("Tabardo") && !sk.name.Contains("Cinturon") && !sk.name.Contains("Bufanda"))body=Mathf.Min(low,body);parts+=" "+sk.name+"="+low.ToString("F4");if(sk.name.Contains("Botas"))sole=low;min=Mathf.Min(low,min);
+ }
+ if(fall && (i==count||i==count/2||min<-.002f))Debug.Log("SUPPORT "+name+" "+i+parts);log.AppendLine(name+" "+i+" "+min+" "+sole+" "+body+" "+string.Join(" ",bones.Select(t=>t.position.ToString("F4"))));
+ float soleL=10,soleR=10,kl=10,kr=10,front=-10,back=-10;
+ foreach(var sk in skins){
+  if(!sk.name.Contains("Brazos")&&!sk.name.Contains("Piernas")&&!sk.name.Contains("Botas"))continue;
+  var m=sk.transform.localToWorldMatrix;var mesh=draws[System.Array.IndexOf(skins,sk)];
+  foreach(var v in mesh.vertices){
+   var p=m.MultiplyPoint3x4(v);
+   if(sk.name.Contains("Brazos")){
+    if(fall||Vector3.Distance(p,forearm.position)>.234f)continue;
+    var q=shield.transform.InverseTransformPoint(p);
+    int x=Mathf.RoundToInt(q.x*250)+100,y=Mathf.RoundToInt(q.y*250)+130;
+    if(x<0||x>200||y<0||y>260||planes[x,y]<-5)continue;
+    front=Mathf.Max(front,q.z-planes[x,y]);back=Mathf.Max(back,q.z-inner[x,y]);
+   }else{
+    if(sk.name.Contains("Botas")){if(p.x<0)soleL=Mathf.Min(p.y,soleL);else soleR=Mathf.Min(p.y,soleR);}if(Vector3.Distance(p,kneeL.position)<.165f)kl=Mathf.Min(kl,p.y);
+    if(Vector3.Distance(p,kneeR.position)<.165f)kr=Mathf.Min(kr,p.y);
+   }
+  }
+ }
+ if(fall)Debug.Log(System.FormattableString.Invariant($"SOLE {name} {i} {soleL:F5} {soleR:F5}"));audit.AppendLine(System.FormattableString.Invariant($"{name} {i} {front:F5} {back:F5} {kl:F5} {kr:F5} {kneeL.position.z:F5} {kneeR.position.z:F5} {min:F5}"));
+ if(i%4!=0 && i!=count && i!=23)continue;
+ for(int view=0;view<(fall&&!name.StartsWith("Muerte")?3:2);view++){
+ cam.transform.position=view==0?new Vector3(1,1.35f,6):view==1?new Vector3(5,1.62f,-1):new Vector3(-5,1.25f,1);
+ cam.transform.LookAt(new Vector3(0,fall?.78f:1.14f,0));cam.orthographicSize=fall?1.52f:1.42f;
+ if(j==0)cam.Render();cam.Render();RenderTexture.active=rt;tex.ReadPixels(new Rect(0,0,384,384),0,0);tex.Apply();
+ File.WriteAllBytes(dest+"final/"+name+"_"+view+"_"+i+".png",tex.EncodeToPNG());
+ }
+ }
+ File.WriteAllText(dest+"metrics.txt",log.ToString());
+ }
+ item.SetActive(true);shield.gameObject.SetActive(true);
+ foreach(int fps in new[]{30,60,120}){
+  anim.Play("A_Humano_Levantarse",0,.99999f);anim.Update(0f);dyn.Step(1f/fps);shield.SendMessage("LateUpdate");
+  var prev=bones.Select(t=>t.position).ToArray();
+  var peak=new float[6];
+  anim.CrossFadeInFixedTime("ReposoGuardia",.20f,0,0f);
+  for(int j=0;j<=fps*.35f;j++){
+   anim.Update(1f/fps);dyn.Step(1f/fps);shield.SendMessage("LateUpdate");
+   for(int k=0;k<6;k++){peak[k]=Mathf.Max(peak[k],Vector3.Distance(bones[k].position,prev[k]));prev[k]=bones[k].position;}
+  }
+  Debug.Log("RISE "+fps+" "+anim.GetCurrentAnimatorStateInfo(0).IsName("ReposoGuardia")+" "+string.Join(" ",peak.Select(x=>x.ToString("F5"))));
+ }
+ File.WriteAllText(dest+"audit.txt",audit.ToString());
+ Debug.Log("REVIEW DONE "+clips.Length);
+ }
+}
+
+

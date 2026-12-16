@@ -1,0 +1,6 @@
+A_Humano_Correr 0.0016 mm
+A_Humano_Esprint 0.0011 mm
+A_Humano_GuardiaAdelante 0.0019 mm
+A_Humano_GuardiaAtras 0.0015 mm
+A_Humano_GuardiaIzquierda 0.0018 mm
+A_Humano_GuardiaDerecha 0.0018 mm

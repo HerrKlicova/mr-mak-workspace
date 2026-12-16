@@ -1,0 +1,132 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using MV.Juego;
+
+[DefaultExecutionOrder(900)]
+public class HaldTrial : MonoBehaviour {
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Boot(){new GameObject("Hald A-B").AddComponent<HaldTrial>();}
+    SkinnedMeshRenderer[] pieces;
+    Material[] original, warm;
+    Transform root;
+    Camera cam;
+    bool hidden;
+    int mode,torso;
+    Material[] variants;
+    readonly string[] labels={"Tripo","Edit","New","Manual"};
+    int view;
+    string folder;
+    bool qa;
+    Texture2D Map(string key,string role){
+        var tex=new Texture2D(2,2,TextureFormat.RGBA32,true,role!="Color");
+        if(!tex.LoadImage(File.ReadAllBytes(Path.Combine(Application.dataPath,"..","Acabado",key+role+".png")),true)||tex.width!=2048||tex.height!=2048)throw new IOException(key);
+        tex.name=key+role;return tex;
+    }
+    IEnumerator Start(){
+        var args=Environment.GetCommandLineArgs();
+        int i=Array.IndexOf(args,"-revisarHald");
+        qa=i>=0;
+        if(!args.Contains("-mvPruebaHald"))Application.targetFrameRate=qa?60:120;
+        if(qa){folder=args[i+1];Directory.CreateDirectory(folder);Application.runInBackground=true;}
+        gameObject.AddComponent<RestoreHaldView>().restore=RestoreCamera;
+        yield return null;
+        root=GameObject.Find("Jugador").transform;
+        cam=Camera.main;
+        pieces=root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(r=>r.name.StartsWith("SK_Hald_")&&r.name.EndsWith("_color")).ToArray();
+        if(pieces.Length!=9)throw new Exception("Parts "+pieces.Length);
+        original=pieces.Select(r=>r.sharedMaterial).ToArray();
+        warm=pieces.Select(r=>{
+            var k=r.name.Split('_')[2];var m=new Material(r.sharedMaterial);
+            if(m.shader.name!="MV/Toon")throw new Exception(k+" "+m.shader.name);
+            m.SetTexture("_BaseMap",Map(k,"Color"));m.SetTexture("_BumpMap",Map(k,"Normal"));m.SetTexture("_MetallicGlossMap",Map(k,"Metal"));
+            m.SetFloat("_UsarNormal",1);m.SetFloat("_UsarMetal",1);
+            m.EnableKeyword("_NORMALMAP");m.EnableKeyword("_METALLICSPECGLOSSMAP");
+            return m;
+        }).ToArray();
+        torso=Array.FindIndex(pieces,r=>r.name=="SK_Hald_Torso_color");
+        Material Raw(string key){
+            var m=new Material(warm[torso]);
+            m.SetTexture("_BaseMap",Map(key,"Color"));m.SetTexture("_BumpMap",Map(key,"Normal"));
+            m.SetTexture("_MetallicGlossMap",Map(key,"Metal"));return m;
+        }
+        variants=new[]{original[torso],Raw("Edit"),Raw("New"),warm[torso]};
+        for(int n=0;n<pieces.Length;n++)pieces[n].sharedMaterial=warm[n];
+        Switch(2);
+        Debug.Log("HALD READY "+pieces.Length+" parts, 33 maps, "+cam.name+" "+Screen.width+"x"+Screen.height);
+        if(!qa)yield break;
+        var mov=root.GetComponent<MovimientoJugador>();
+        var sim=new EntradaSimulada();
+        root.GetComponent<EntradaJugador>().simulada=sim;
+        var orbit=cam.GetComponent<CamaraOrbital>();
+        yield return new WaitForSeconds(1);
+        yield return new WaitForEndOfFrame();
+        Pair("Juego");view=1;yield return Shot("Frente");view=2;yield return Shot("Detalle");view=3;yield return Shot("Espalda");view=4;yield return Shot("Bajo");
+        view=0;RestoreCamera();mov.TeletransportarA(new Vector3(0,0,-10), Quaternion.Euler(0,-90,0));orbit.FijarYaw(-90);
+        yield return new WaitForSeconds(.5f);var start=root.position;sim.mover=Vector2.up;sim.andar=true;
+        yield return new WaitForSeconds(1.05f);view=1;yield return Shot("Paso");
+        var walked=root.position;Debug.Log("HALD WALK distance "+Vector3.Distance(start,walked));sim.andar=false;yield return new WaitForSeconds(.92f);yield return Shot("Carrera");
+        Debug.Log("HALD RUN distance "+Vector3.Distance(walked,root.position));sim.mover=Vector2.zero;view=0;yield return new WaitForSeconds(.65f);
+        var target=FindObjectsByType<MunecoEntrenamiento>().OrderBy(t=>t.name).First();
+        mov.TeletransportarA(target.transform.position-Vector3.forward*4,Quaternion.identity);orbit.FijarYaw(0);
+        yield return new WaitForSeconds(.6f);sim.fijar=true;yield return new WaitForSeconds(.7f);
+        Debug.Log("HALD GUARD "+mov.EnGuardia);view=1;yield return Shot("Guardia");
+        view=2;yield return Shot("GuardiaDetalle");
+        Switch(3);
+        if(pieces.Where((p,n)=>p.sharedMaterial!=warm[n]).Any())throw new Exception("Restore");
+        Debug.Log("HALD VERIFIED");Application.Quit(0);
+    }
+    IEnumerator Shot(string name){for(int i=0;i<4;i++)yield return null;yield return new WaitForEndOfFrame();Pair(name);}
+    void Switch(int n){mode=n;pieces[torso].sharedMaterial=variants[n];}
+    void Update(){
+        var kb=Keyboard.current;if(qa||kb==null||warm==null)return;
+        if(kb.f6Key.wasPressedThisFrame)Switch((mode+1)%4);
+        if(kb.f7Key.wasPressedThisFrame)view=(view+1)%4;
+        if(kb.f8Key.wasPressedThisFrame)hidden=!hidden;
+    }
+    Vector3 savedPosition;
+    Quaternion savedRotation;
+    bool inspecting;
+    void LateUpdate(){
+        if(view!=0&&cam!=null){
+            savedPosition=cam.transform.position;savedRotation=cam.transform.rotation;inspecting=true;
+            PlaceCamera();
+        }
+    }
+    void RestoreCamera(){
+        if(!inspecting)return;
+        cam.transform.SetPositionAndRotation(savedPosition,savedRotation);
+        inspecting=false;
+    }
+    void PlaceCamera(){
+        if(view==0||cam==null)return;
+        var pos=view==1?new Vector3(.72f,1.24f,2.08f):view==2?new Vector3(.44f,1.56f,.90f):view==3?new Vector3(-.72f,1.49f,-1.62f):new Vector3(.42f,.18f,1.32f);
+        var aim=Vector3.up*(view==2?1.49f:view==3?1.21f:view==4?.85f:.94f);
+        cam.transform.SetPositionAndRotation(root.TransformPoint(pos),Quaternion.LookRotation(root.TransformDirection(aim-pos)));
+    }
+    void OnGUI(){
+        if(qa||hidden||warm==null)return;
+        GUI.Box(new Rect(Screen.width*.5f-210,Screen.height-51,420,32),("TORSO   /   "+labels[mode])+"      F6 Cambiar     F7 Vista     F8 Ocultar");
+    }
+    void Pair(string id){
+        const int W=1920,H=1080;
+        var rt=RenderTexture.GetTemporary(W,H,24);var old=RenderTexture.active;var prev=cam.targetTexture;
+        var img=new Texture2D(W,H,TextureFormat.RGB24,false);
+        for(int on=0;on<4;on++){
+            Switch(on);if(pieces.Where((p,n)=>n!=torso&&p.sharedMaterial!=warm[n]).Any())throw new Exception("Unexpected change");cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
+            img.ReadPixels(new Rect(0,0,W,H),0,0);img.Apply();
+            File.WriteAllBytes(Path.Combine(folder,id+labels[on]+".png"),img.EncodeToPNG());
+        }
+        cam.targetTexture=prev;RenderTexture.active=old;RenderTexture.ReleaseTemporary(rt);Destroy(img);
+        Debug.Log("HALD PAIR "+id+" "+root.position);
+    }
+}
+
+[DefaultExecutionOrder(-1000)]
+public class RestoreHaldView:MonoBehaviour{
+    public Action restore;
+    void Update(){restore?.Invoke();}
+}

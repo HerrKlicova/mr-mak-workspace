@@ -1,0 +1,62 @@
+ // Blend into a one-sided extension stop over the last ten degrees.
+ // Split the angular change around the shoulder-wrist ray.
+ static void LimitExtension(V plane){
+  V u=(arm.lower.position-arm.upper.position).normalized;
+  V l=(arm.hand.position-arm.lower.position).normalized;
+  float signed=V.SignedAngle(u,l,plane);
+  if(signed>=10)return;
+  float next=5f+.05f*Pow(Max(0,signed),2);
+  float x=V.Distance(arm.upper.position,arm.lower.position);
+  float y=V.Distance(arm.lower.position,arm.hand.position);
+  float offset(float degrees)=>Atan2(y*Sin(degrees*Deg2Rad),x+y*Cos(degrees*Deg2Rad))*Rad2Deg;
+  Q palm=arm.hand.rotation;
+  arm.upper.rotation=Q.AngleAxis(offset(signed)-offset(next),plane)*arm.upper.rotation;
+  arm.lower.rotation=Q.AngleAxis(next-signed,plane)*arm.lower.rotation;
+  arm.hand.rotation=palm;
+ }
+ static void ShapeV3(Dictionary<Vector3Int,V> values,Dictionary<Vector3Int,HashSet<Vector3Int>> neighbors,Dictionary<Vector3Int,List<(Piece p,int i)>> nodes, Dictionary<Vector3Int,float> strength){
+  V shoulder=arm.upper.position,e=arm.lower.position,a=(e-shoulder).normalized,b=(arm.hand.position-e).normalized;
+  V inner=(b-a).normalized,mid=(a+b).normalized,axis=V.Cross(mid,inner).normalized;
+  float angle=V.Angle(a,b),deep=S(93,143,angle);
+  V outward=(shoulder-arm.upper.parent.position).normalized;
+  V front=V.ProjectOnPlane(V.forward,outward).normalized;
+  var masks=new Dictionary<Vector3Int,float>();
+  foreach(var pair in nodes){
+   var k=pair.Key;var n=pair.Value[0];V rest=n.p.rest[n.i];V r=rest-shoulder0;
+   V v=values[k];
+   if(r.magnitude<.20f){
+    // Soft anterior deltoid and fan of the pectoral insertion.
+    float fade=1-S(.115f,.192f,r.magnitude);
+    float chest=G(r.x+.042f,.086f)*G(r.y+.016f,.059f);
+    float face=S(-.012f,.056f,r.z);
+    float fold=chest*face;
+    float armPad=G(r.x-.025f,.075f)*G(r.y+.044f,.054f)*S(-.02f,.045f,r.z);
+    V shoulderLine=V.ProjectOnPlane(v-shoulder,a);
+    v+=fade*(fold*(front*.029f+outward*.008f+V.down*.022f)+armPad*(front*.012f-outward*.006f)+.006f*shoulderLine.normalized*G(r.x-.044f,.052f));
+    masks[k]=fade*(.24f+.65f*face);
+   }
+   V t=rest-elbow0;
+   if(deep>0 && t.magnitude<.158f){
+    float s=t.x,d=Abs(s);
+    float q=V.Dot(v-e,inner),x=V.Dot(v-e,mid),z=V.Dot(v-e,axis);
+    float inside=S(.002f,.056f,q-.42f*d);
+    float w=deep*(1-S(.072f,.135f,d))*inside;
+    float floor=.084f+.016f*S(.0f,.065f,d)+.022f*S(.067f,.117f,d)-.016f*S(.009f,.048f,Abs(z));
+    float goal=Sign(s)*(.002f*S(0,.026f,d)+.003f*S(.072f,.12f,d));
+    v+=w*(inner*Clamp(floor-q,-.008f,.021f)+mid*(goal-x)*.78f);
+    masks[k]=w*.69f;
+   }
+   values[k]=v;
+  }
+  for(int pass=0;pass<4;pass++){
+   var tmp=new Dictionary<Vector3Int,V>(values);
+   foreach(var pair in masks){
+    var k=pair.Key;float w=pair.Value;if(w<=0)continue;
+    V sum=V.zero;float total=0;
+    foreach(var l in neighbors[k]){float c=1f/Max(.007f,(values[k]-values[l]).magnitude);sum+=values[l]*c;total+=c;}
+    if(total>0)tmp[k]=V.Lerp(values[k],sum/total,w*.52f);
+    strength[k]=Max(strength[k],w);
+   }
+   foreach(var pair in tmp)values[pair.Key]=pair.Value;
+  }
+ }

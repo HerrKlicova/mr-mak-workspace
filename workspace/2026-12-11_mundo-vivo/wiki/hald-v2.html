@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hald • Print studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1240px,94%);background:#161614;color:#eee3cf;font:16px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin:24px 0 10px}a,b{color:#e4b475}header span{letter-spacing:.18em;font-size:12px}h1{font:normal clamp(30px,5vw,54px) Georgia;margin:0}nav{margin:16px 0}button{font:inherit;padding:8px 12px;border:1px solid #62543f;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{color:#1a1714;background:#e4b475}section{display:flex;gap:5px;flex-wrap:wrap}figure{position:relative;margin:0;aspect-ratio:16/9}img{position:absolute;width:100%;height:100%;inset:0}#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}figure:focus-within{outline:2px solid #8cc}i{position:absolute;height:100%;border-left:2px solid ivory;pointer-events:none}i:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:ivory;color:black;padding:5px 8px;border-radius:20px}footer{margin:12px 0}p{max-width:80ch;color:#c5bbaa}small{color:#acada3}main{padding-bottom:32px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}.frames img{position:static;aspect-ratio:16/9;height:auto;display:block;margin-bottom:6px}</style>
+<main><header><span>MUNDO VIVO / V2 &nbsp; · &nbsp; P1_BLOCKOUT</span><a href="hald-patio.html">Courtyard · brush comparison ↗</a><a href="arte.html">Style 5 ↗</a></header>
+<h1>Hald · Soft Temple</h1>
+<nav><section id="views"><button>Portrait</button><button>Gameplay</button><button>Lining</button></section>
+<section id="looks"><button>Original Temple</button><button>Soft Temple</button><button>V1 → Soft</button></section></nav>
+<figure><img id="after" alt="Selected shader study"><img id="before" alt="Original V1"><i></i><input id="split" type="range" min="0" max="100" value="38" aria-label="Width of original V1 in percent"></figure>
+<footer><a id="left">V1 · Original ↗</a><small>Drag to compare</small><a id="right"></a></footer>
+<p id="note"></p>
+<small>Windows player · Unity 6000.7.0f1 · URP 17.7 · 1600 × 900 · Matched camera and review light across builds. Cloth may settle differently. The metre grid belongs to P1.</small><h2>In play</h2><p>Open any frame at full size. The lantern tests use a neutral HDR multiplier to isolate each emission colour.</p>
+<div class="frames"><a href="../assets/v2/walk2.png"><img loading="lazy" src="../assets/v2/walk2.png" alt="Moving lining">Moving lining</a><a href="../assets/v2/walk5.png"><img loading="lazy" src="../assets/v2/walk5.png" alt="Side view">Side view</a><a href="../assets/v2/army100.png"><img loading="lazy" src="../assets/v2/army100.png" alt="100 full rigs">100 full rigs</a><a href="../assets/v2/lantern0.png"><img loading="lazy" src="../assets/v2/lantern0.png" alt="Amber">Amber</a><a href="../assets/v2/lantern1.png"><img loading="lazy" src="../assets/v2/lantern1.png" alt="Cyan">Cyan</a><a href="../assets/v2/m01_mapa_politico.png"><img loading="lazy" src="../assets/v2/m01_mapa_politico.png" alt="M3 · Politics">M3 · Politics</a><a href="../assets/v2/m03_mapa_relieve.png"><img loading="lazy" src="../assets/v2/m03_mapa_relieve.png" alt="M3 · Relief">M3 · Relief</a><a href="../assets/v2/m06b_plaza_a_pie.png"><img loading="lazy" src="../assets/v2/m06b_plaza_a_pie.png" alt="M3 · On foot">M3 · On foot</a><a href="../assets/v2/m07_vuelta_al_mapa.png"><img loading="lazy" src="../assets/v2/m07_vuelta_al_mapa.png" alt="M3 · Return">M3 · Return</a></div>
+<h2>Frame cost</h2><p>100 full Hald rigs, DX12, RTX 5080, 1600 × 900. With Temple the two median frame times were 13.59 and 13.04 ms. With pigment off they were 13.44 and 13.60 ms. These include rendering and a synchronous GPU readback. The GPU timer was unavailable. M4 simulation and combat are outside this test.</p></main>
+<script>
+const el=id=>document.getElementById(id)
+let view=0,look=1
+function draw(){
+ const base='../assets/v2/'+['front','play','low'][view]
+ el('before').src=el('left').href=base+(look===1?'2':'0')+'.png'
+ el('left').textContent=look===1?'Original Temple ↗':'V1 ↗'
+ el('after').src=el('right').href=base+(look===0?'2':'Soft')+'.png'
+ el('right').textContent=['Original Temple','Soft Temple','Soft Temple'][look]+' ↗'
+ el('note').textContent=look===0?'First study. Screen-space strokes and a full-strength glaze.':'The new glaze is at 55%. Horizontal blockout surfaces receive 30% of that mix. Brush marks follow cloth UVs and fade with distance.'
+ for(const [id,index] of [['views',view],['looks',look]])Array.from(el(id).children).forEach((b,j)=>{
+ b.setAttribute('aria-pressed',j===index)
+ b.onclick=()=>{if(id==='views')view=j;else look=j;draw()}
+ })
+}
+el('split').oninput=()=>{let x=el('split').value+'%';el('before').style.clipPath='inset(0 calc(100% - '+x+') 0 0)';document.querySelector('i').style.left=x}
+el('split').oninput();draw()
+</script></html>

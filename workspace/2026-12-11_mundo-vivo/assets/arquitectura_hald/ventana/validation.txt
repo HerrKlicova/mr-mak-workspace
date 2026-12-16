@@ -1,0 +1,9 @@
+00:01.813  blend            | Read blend: "C:\Dev\mr-mak-workspace\workspace\2026-12-11_mundo-vivo\assets\arquitectura_hald\ventana\Ventana.blend"
+1 pairs 15 0 0 0 0
+miss -1 0 []
+miss 1 0 []
+56 pairs 0 0 0 0 0
+116 pairs 15 0 0 0 0
+Blender 5.2.1 LTS (hash 9e2066aef7ef built 2026-08-25 02:38:20)
+
+Blender quit

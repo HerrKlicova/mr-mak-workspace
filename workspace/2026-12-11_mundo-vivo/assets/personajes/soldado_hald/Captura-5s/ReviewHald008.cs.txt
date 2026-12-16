@@ -1,0 +1,61 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.Animations;
+using Object=UnityEngine.Object;
+public static class ReviewHald008 {
+ const string root="Assets/unity-ready/soldado_hald/";
+ static readonly string[] names={"ArcoTensar","ArcoApuntar","ArcoSoltar","BallestaRecargar"};
+ public static void Run(){
+ var ctrl=AnimatorController.CreateAnimatorControllerAtPath(AssetDatabase.GenerateUniqueAssetPath("Assets/Hald008.controller"));
+ var state=ctrl.layers[0].stateMachine;
+ var clips=names.Select(n=>AssetDatabase.LoadAllAssetsAtPath(root+"Animaciones/A_Humano_"+n+".fbx").OfType<AnimationClip>().Single(c=>!c.name.StartsWith("__"))).ToArray();
+ foreach(var clip in clips){if(!clip.humanMotion)throw new Exception("Avatar");var st=state.AddState(clip.name);st.motion=clip;
+ Debug.Log("TAKE "+clip.name+" "+clip.length+" "+clip.frameRate+" "+clip.isLooping+" events "+string.Join(",",clip.events.Select(e=>e.functionName+"@"+e.time)));}
+ AssetDatabase.SaveAssets();
+ var go=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(root+"Hald_Physics.prefab"));
+ var anim=go.GetComponent<Animator>();anim.runtimeAnimatorController=ctrl;anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;anim.applyRootMotion=false;anim.Rebind();anim.Update(0);
+ var dyn=go.GetComponent<HaldSecondaryMotion>();dyn.Bind();typeof(HaldSecondaryMotion).GetMethod("Start", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.Invoke(dyn,null);
+ var shield=go.GetComponentInChildren<HaldShield>();if(shield)shield.gameObject.SetActive(false);
+ var cam=new GameObject().AddComponent<Camera>();cam.orthographic=true;cam.orthographicSize=1.18f;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.18f,.24f,.29f);
+ var sun=new GameObject().AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=1.5f;sun.transform.rotation=Quaternion.Euler(30,145,0);RenderSettings.sun=sun;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;RenderSettings.ambientLight=Color.gray;
+ var skins=go.GetComponentsInChildren<SkinnedMeshRenderer>();var draws=skins.Select(sk=>{var ob=new GameObject("sample");ob.transform.SetParent(sk.transform,false);ob.AddComponent<MeshRenderer>().sharedMaterials=sk.sharedMaterials;sk.enabled=false;return ob.AddComponent<MeshFilter>().sharedMesh=new Mesh();}).ToArray();
+ var rt=new RenderTexture(512,512,24);cam.targetTexture=rt;var tex=new Texture2D(512,512,TextureFormat.RGB24,false);
+ string dest=Path.GetFullPath("capture008");Directory.CreateDirectory(dest);
+ var bones=Enumerable.Range(0,(int)HumanBodyBones.LastBone).Select(i=>anim.GetBoneTransform((HumanBodyBones)i)).Where(b=>b).ToArray();
+ Transform B(HumanBodyBones b)=>anim.GetBoneTransform(b);
+ var lh=B(HumanBodyBones.LeftHand);var rh=B(HumanBodyBones.RightHand);
+ var lu=B(HumanBodyBones.LeftUpperArm);var ru=B(HumanBodyBones.RightUpperArm);
+ var ll=B(HumanBodyBones.LeftLowerArm);var rl=B(HumanBodyBones.RightLowerArm);
+ int id=0;
+ void Shot(Vector3 from,Vector3 target){
+ cam.transform.position=target+from;cam.transform.LookAt(target);
+ if(id==0)cam.Render();cam.Render();RenderTexture.active=rt;tex.ReadPixels(new Rect(0,0,512,512),0,0);tex.Apply();File.WriteAllBytes(Path.Combine(dest,$"f{id++:D4}.png"),tex.EncodeToPNG());RenderTexture.active=null;}
+ var curve=new GameObject("Preview").AddComponent<LineRenderer>();
+ curve.material=new Material(Shader.Find("MV/Toon"));curve.material.SetColor("_BaseColor",new Color(.75f,.39f,.1f));curve.widthMultiplier=.028f;curve.positionCount=17;
+ var light=new GameObject("Cue").AddComponent<LineRenderer>();light.material=new Material(Shader.Find("MV/Toon"));light.material.SetColor("_BaseColor",new Color(.15f,.85f,1));light.widthMultiplier=.009f;light.positionCount=3;
+ foreach(var clip in clips){
+ int count=Mathf.RoundToInt(clip.length*30);Vector3[] first=null;float low=100,peak=0,seam=0,minBend=180;
+ for(int i=0;i<=count;i++){
+ anim.Play(clip.name,0,Mathf.Min(.99999f,i/(float)count));anim.Update(.00001f);dyn.Step(1f/30);
+ var p=bones.Select(b=>b.position).ToArray();
+ if(i==0)first=p;
+ seam=p.Select((v,k)=>(v-first[k]).magnitude).Max();peak=Math.Max(peak,seam);
+ minBend=Mathf.Min(minBend,Vector3.Angle(lh.position-ll.position,ll.position-lu.position),Vector3.Angle(rh.position-rl.position,rl.position-ru.position));
+ for(int j=0;j<skins.Length;j++){skins[j].BakeMesh(draws[j]);var tr=skins[j].transform;
+ foreach(var v in draws[j].vertices)low=Mathf.Min(low,tr.TransformPoint(v).y);}
+ bool reset=clip.name.Contains("Ballesta");
+ var center=lh.position+(lh.position-ll.position).normalized*.074f;
+ var hand=rh.position+(rh.position-rl.position).normalized*.074f;
+ for(int k=0;k<=16;k++){float x=(k-8)/8f;curve.SetPosition(k,center+(reset?Vector3.right*.39f:Vector3.up*.63f)*x-Vector3.forward*(.17f*x*x));}
+ light.SetPosition(0,curve.GetPosition(0));light.SetPosition(2,curve.GetPosition(16));light.SetPosition(1,reset||clip.name.Contains("Soltar")&&i>=4?center-Vector3.forward*.17f:hand);
+ if(i==0||i==count||clip.name.Contains("Soltar")&&i<=6)Debug.Log($"CUE {clip.name} {i} L {center:F3} R {hand:F3}");
+ if(i<count)Shot(new Vector3(3,.8f,5),new Vector3(0,1,0));
+ }
+ Debug.Log($"RESULT {clip.name} count {count} low {low:F4} peak {peak:F4} seam {seam:F5} bend {minBend:F2}");
+ }
+ 
+ }
+}

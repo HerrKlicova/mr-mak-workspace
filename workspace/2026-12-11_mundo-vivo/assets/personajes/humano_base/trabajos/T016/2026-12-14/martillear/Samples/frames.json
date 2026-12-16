@@ -1,0 +1,15 @@
+{
+  "input": "C:/Dev/mr-mak-workspace/workspace/2026-12-11_mundo-vivo/assets/personajes/humano_base/trabajos/T016/2026-12-14/martillear.mp4",
+  "entity": "2026-12-14_T016-martillear",
+  "threshold": 2.0,
+  "max_frames": 20,
+  "frame_count": 1,
+  "frames": [
+    {
+      "index": 1,
+      "frame": 0,
+      "timestamp": 0.0,
+      "path": "frames/0001.jpg"
+    }
+  ]
+}

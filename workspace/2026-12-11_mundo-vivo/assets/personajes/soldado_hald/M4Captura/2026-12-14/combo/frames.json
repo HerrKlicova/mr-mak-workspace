@@ -1,0 +1,21 @@
+{
+  "input": "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\personajes\\soldado_hald\\M4Captura\\2026-12-14\\combo.mp4",
+  "entity": "combo",
+  "threshold": 1.2,
+  "max_frames": 24,
+  "frame_count": 2,
+  "frames": [
+    {
+      "index": 1,
+      "frame": 0,
+      "timestamp": 0.0,
+      "path": "frames/0001.jpg"
+    },
+    {
+      "index": 2,
+      "frame": 96,
+      "timestamp": 4.0,
+      "path": "frames/0002.jpg"
+    }
+  ]
+}

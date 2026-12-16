@@ -1,0 +1,223 @@
+{
+  "passed": true,
+  "failures": [],
+  "uv_name": "MarsoUV",
+  "resolution": 2048,
+  "padding_px": 4.0,
+  "packed_for": {
+    "resolution": 2048,
+    "padding_px": 4.0
+  },
+  "worst_patch": {
+    "object": "Steel",
+    "polygon": 5,
+    "stretch": 4.023,
+    "centre": [
+      -0.00043,
+      0.00388,
+      0.45941
+    ],
+    "normal": [
+      -0.1806,
+      0.9814,
+      0.065
+    ]
+  },
+  "stretched_area_share": 0.0061,
+  "fill": 0.6966,
+  "density_spread": 1.0,
+  "outside_tile_triangles": 0,
+  "overlap": {
+    "validator": "bundled (stricter than the add-on)",
+    "conflict": null,
+    "mirrored_triangles": 0
+  },
+  "padding": {
+    "checked": true,
+    "passed": true,
+    "measured_on": "evaluated meshes",
+    "violation_pairs": 0,
+    "examples": [],
+    "tile_border_px_min": 4.171666145324707,
+    "islands": 50
+  },
+  "narrow_charts": {
+    "min_px": 16.0,
+    "count": 0,
+    "examples": [],
+    "whole_parts": []
+  },
+  "limits": {
+    "stretch_p95": 2.5,
+    "density_spread": 1.3,
+    "fill": 0.65,
+    "chart_width": 0.0078125
+  },
+  "parts": {
+    "Amber Back": {
+      "stretch_p95": 1.0387408532222866,
+      "stretch_max": 1.2555655298545807,
+      "worst_polygons": [
+        13,
+        13,
+        8
+      ],
+      "px_per_m": 3402.2014540537066,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 14
+    },
+    "Amber Front": {
+      "stretch_p95": 1.0195335884263887,
+      "stretch_max": 1.325735690981651,
+      "worst_polygons": [
+        13,
+        13,
+        11
+      ],
+      "px_per_m": 3402.200397333517,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 14
+    },
+    "Bezel Back": {
+      "stretch_p95": 1.0046051875234194,
+      "stretch_max": 1.015351829685447,
+      "worst_polygons": [
+        10,
+        8,
+        1
+      ],
+      "px_per_m": 3403.3201747281464,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 14
+    },
+    "Bezel Front": {
+      "stretch_p95": 1.0046181833823733,
+      "stretch_max": 1.0153416481277187,
+      "worst_polygons": [
+        8,
+        10,
+        3
+      ],
+      "px_per_m": 3403.319685805668,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 14
+    },
+    "Ember Crown": {
+      "stretch_p95": 1.1513187431145844,
+      "stretch_max": 1.3655962568308189,
+      "worst_polygons": [
+        74,
+        100,
+        178
+      ],
+      "px_per_m": 3403.5121196840114,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 184
+    },
+    "Leather": {
+      "stretch_p95": 1.1444471426935356,
+      "stretch_max": 1.1857205145091572,
+      "worst_polygons": [
+        90,
+        54,
+        18
+      ],
+      "px_per_m": 3403.536144766618,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 204
+    },
+    "Lower band": {
+      "stretch_p95": 1.1544798116632728,
+      "stretch_max": 1.2353759456137992,
+      "worst_polygons": [
+        5,
+        42,
+        41
+      ],
+      "px_per_m": 3403.536869528129,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 60
+    },
+    "Pommel": {
+      "stretch_p95": 1.4999827047132204,
+      "stretch_max": 1.9891118943114952,
+      "worst_polygons": [
+        43,
+        44,
+        43
+      ],
+      "px_per_m": 3403.5287722071084,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 56
+    },
+    "Steel": {
+      "stretch_p95": 1.0097191743981477,
+      "stretch_max": 4.022901784328739,
+      "worst_polygons": [
+        5,
+        1,
+        33
+      ],
+      "px_per_m": 3403.5388921673666,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 40
+    },
+    "Upper band": {
+      "stretch_p95": 1.1717488831187766,
+      "stretch_max": 1.2438220445616683,
+      "worst_polygons": [
+        5,
+        42,
+        6
+      ],
+      "px_per_m": 3403.5415100036603,
+      "invalid_triangles": 0,
+      "outside_tile_triangles": 0,
+      "faces": 60
+    }
+  },
+  "scope": "measured on evaluated meshes; visual review of checker and stretch images still required",
+  "timings": {
+    "measure": 0.0,
+    "prepare": 0.142,
+    "checker": 0.148,
+    "worst_patch": 0.063,
+    "stretch": 0.138,
+    "uv_layout": 0.203,
+    "total": 0.695
+  },
+  "pack": {
+    "v": 1,
+    "asset": "b11194e80fd0da856f67",
+    "parts": {
+      "Amber Back": "e8f01d59ecbc6c06f6ed",
+      "Amber Front": "8aecb1ed1a020fa678c4",
+      "Bezel Back": "a8c5bf14208e53e8a4dd",
+      "Bezel Front": "28053b13e5929fb0cc49",
+      "Ember Crown": "98cf0311f9b69c768a16",
+      "Leather": "455d0bde681d5e017cbd",
+      "Lower band": "fd918ed0c03cbcf39416",
+      "Pommel": "df6a59eb1ced29046c80",
+      "Steel": "af27f480dfdbaad2ca9b",
+      "Upper band": "bf81d29dfd1b94ca8e2a"
+    },
+    "size": 640,
+    "joints": [],
+    "files": [
+      "checker.png",
+      "uv.png",
+      "stretch.png",
+      "uv-metrics.json",
+      "worst-patch.png"
+    ]
+  }
+}

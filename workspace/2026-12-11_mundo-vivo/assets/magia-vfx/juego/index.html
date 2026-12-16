@@ -1,0 +1,43 @@
+<!doctype html><html lang="es" data-mak-report="document" data-mak-theme="custom"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VII.1 y Ascua 3 · En el juego</title>
+<link rel="stylesheet" href="../../../../_shared/report.css"><script defer src="../../../../_shared/report.js"></script>
+<style>
+*{box-sizing:border-box}html[data-mak-report] body{--mak-bg:#0d1217;--mak-surface:#141c23;--mak-text:#e5e6e3;--mak-muted:#afbfc6;--mak-accent:#e8c794;background:#0d1217;color:#e5e6e3;font:16px/1.53 system-ui;margin:0;padding:0}
+main{width:min(1150px,94%);margin:0 auto;padding:32px 0 70px}
+html[data-mak-report] main :is(h1,h2){font:normal clamp(30px,5vw,62px)/1.08 Georgia,serif;color:#f5eddf;margin:10px 0 15px}
+html[data-mak-report] main h2{font-size:clamp(27px,4vw,40px)}
+small{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#e8c794}
+a{color:#ebc995;text-underline-offset:4px}p,figcaption,li{color:#bccad2;max-width:79ch}p{margin:8px 0 17px}
+video,img{width:100%;height:auto;display:block;background:#080e12;border-radius:6px}
+figure{margin:0 0 18px}figcaption{font-size:14px;padding-top:6px}
+section{margin-top:34px;padding-top:26px;border-top:1px solid #303d47}
+table{border-collapse:collapse;font-size:14px;color:#d5e0e6}td,th{border-bottom:1px solid #303d47;padding:6px 10px;text-align:right}td:first-child,th:first-child{text-align:left}
+</style></head><body><main>
+<small>Mundo Vivo　 /　 Magia　 /　 En el juego · D-141</small>
+<h1>VII.1 y Ascua 3, dentro del juego</h1>
+<p>Capturas de Unity en P1 (el duelo fijo, cámara de lado a 12,5 m) con los efectos integrados el 15 de diciembre. Los estallidos de Ascua, Marea y Luto son los de VII.1 de Codex y la Bola de fuego vuela como la Ascua 3 de Bruma. V6 sigue disponible en <code>AjustesMagia ▸ Efectos</code>.</p>
+<section><h2>La Bola de fuego en vuelo</h2>
+<figure><img src="comparacion_vuelo.jpg" alt="Referencia, laboratorio de Bruma y juego"><figcaption>Referencia generada antes de integrar, laboratorio de Bruma y el juego. La estela sigue el recorrido real del proyectil.</figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" src="vuelo_impacto_lento.mp4"></video><figcaption>Primeros segundos del vuelo y el impacto, a un cuarto de velocidad.</figcaption></figure>
+</section>
+<section><h2>Los tres estallidos</h2>
+<figure><img src="comparacion_impactos.jpg" alt="Laboratorio VII.1 arriba, juego abajo"><figcaption>Arriba, el laboratorio VII.1; abajo, el juego con la luz de día de P1.</figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" src="v6_vii_duelo.mp4"></video><figcaption>El mismo duelo en V6 y en VII.1, fotograma a fotograma (mismos eventos y daño).</figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" src="duelo_vii.mp4"></video><figcaption>El duelo entero en VII.1, 30 fotogramas por segundo.</figcaption></figure>
+</section>
+<section><h2>Con 20 a la vez</h2>
+<figure><img src="banco_20.jpg" alt="20 efectos V6 y 20 VII.1"><figcaption>Banco de carga: 20 estallidos V6, y 20 estallidos VII.1 más 20 bolas de fuego en el aire.</figcaption></figure>
+<table><tr><th>Caso (PC de Eugenio, 1280×720)</th><th>ms por fotograma</th><th>ms de render</th></tr>
+<tr><td>Sin efectos</td><td>1,8</td><td>1,4</td></tr>
+<tr><td>V6, 1 estallido</td><td>2,3</td><td>1,5</td></tr>
+<tr><td>VII.1, 1 estallido y 1 vuelo</td><td>3,2</td><td>1,6</td></tr>
+<tr><td>V6, 20 estallidos</td><td>9,3</td><td>1,8</td></tr>
+<tr><td>VII.1, 20 estallidos</td><td>17,3</td><td>3,6</td></tr>
+<tr><td>VII.1, 20 vuelos</td><td>8,9</td><td>2,4</td></tr>
+<tr><td>VII.1, 20 estallidos y 20 vuelos</td><td>26,0</td><td>5,4</td></tr>
+<tr><td>VII.1, 20 y 20 a 42 m</td><td>17,2</td><td>4,9</td></tr></table>
+<p>Datos completos en <a href="banco_vfx.txt">banco_vfx.txt</a>. En la batalla de prueba (32 zonas a la vez) el p95 sube de 7,0 a 13,2 ms.</p>
+<figure><img src="batalla_vii.jpg" alt="Magia en el banco de batalla"><figcaption>Banco de batalla con VII.1.</figcaption></figure>
+</section>
+</main></body></html>

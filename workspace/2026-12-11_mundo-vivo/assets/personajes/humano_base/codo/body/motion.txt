@@ -1,0 +1,113 @@
+  foreach(var z in others)if(z.sk.name.EndsWith("_Head")){
+   var mr=GameObject.Find(z.sk.name+" sample").GetComponent<MeshRenderer>();
+   mr.sharedMaterials=mr.sharedMaterials.Select(mat=>{
+    Debug.Log("FACE "+mat.name);
+    var face=new Material(mat);face.shader=copy.shader;return face;
+   }).ToArray();
+  }
+  var initial=bones.ToDictionary(p=>p.Key,p=>p.Value.worldToLocalMatrix);
+  var neutral=bones.ToDictionary(p=>p.Key,p=>p.Value.rotation);
+  foreach(var kv in bones)Debug.Log($"REST {kv.Key} {kv.Value.position:F4}");
+  void Reset(){foreach(var kv in bind)kv.Key.localRotation=kv.Value;hips.position=center;}
+  float pulse(float k,int a,int b,int c,int d)=>S(a,b,k)-S(c,d,k);
+  string End(int side)=>side==0?"_R":"_L";
+  var sole=new V[2,101];var roll=new Q[2,101];var bend=new float[101];
+  var projections=new V[2,101][];
+  const float stride=1.18f;
+  for(int side=0;side<2;side++){
+   var end=End(side);var foot=feet.Single(o=>o.sk.name.EndsWith(end));
+   var ankle=bones["Foot"+end];var toes=bones["Toes"+end];
+   for(int k=0;k<=100;k++){
+    Reset();
+    float pitch=-raw[k][8]*(1-pulse(k,7,13,32,43))*(.90f-.15f*pulse(k,61,73,79,89));
+    bend[k]=Min(36,Max(0,pitch))*pulse(k,33,51,60,74);
+    roll[side,k]=Q.Euler(0,side==0?4:-4,0)*Q.Euler(pitch,0,0)*neutral["Foot"+end];
+    ankle.rotation=roll[side,k];toes.rotation=Q.AngleAxis(-bend[k],ankle.rotation*Q.Inverse(neutral["Foot"+end])*V.right)*toes.rotation;
+    foot.sk.BakeMesh(foot.geo);
+    var pts=foot.geo.vertices.Select(v=>foot.sk.transform.TransformPoint(v)-ankle.position).ToArray();
+    projections[side,k]=pts;
+    V pos=new V(side==0?.096f:-.096f,-pts.Min(v=>v.y),.254f);
+    if(k>0 && k<=62){
+     var prev=projections[side,k-1];int ix=Array.IndexOf(prev,prev.OrderBy(v=>v.y).First());
+     pos.x=sole[side,k-1].x+prev[ix].x-pts[ix].x;
+     pos.z=sole[side,k-1].z+prev[ix].z-pts[ix].z-stride*.01f;
+    }
+    sole[side,k]=pos;
+   }
+   for(int k=63;k<=100;k++){
+    float t=(k-62)/38f;
+    var target=V.Lerp(sole[side,62],sole[side,0]+stride*.38f*V.forward,S(0,1,t))-stride*.38f*t*V.forward;
+    target.y=sole[side,k].y+.035f*pulse(k,62,72,73,84)+.024f*pulse(k,72,82,91,100);
+    target.z-=.062f*pulse(k,76,86,89,100)+.012f*pulse(k,92,96,96,100);
+    sole[side,k]=target;
+   }
+  }
+  // Residual after toe skinning, measured in the first contact pass.
+  var offsetY=new[]{new float[]{-0.00000011f,0.00000016f,0.00000006f,0.00000019f,0.00000008f,-0.00000003f,0.00091701f,0.00108180f,0.00081245f,0.00000022f,0.00000018f,0.00000014f,0.00000022f,0.00000018f,0.00000016f,0.00000018f,0.00000008f,0.00000024f,0.00000012f,-0.00000002f,0.00000036f,0.00000003f,0.00000012f,0.00000035f,0.00000018f,-0.00000002f,0.00000017f,0.00000017f,-0.00000002f,0.00000011f,0.00000018f,0.00000000f,0.00000012f,0.00000023f,0.00000025f,0.00000024f,0.00000028f,0.00000006f,0.00000023f,0.00000006f,-0.00000013f,0.00000004f,0.00000034f,0.00000009f,0.00000015f,-0.00000001f,0.00000008f,0.00000010f,-0.00000026f,-0.00000004f,0.00000002f,0.00000002f,0.00000021f,0.00000017f,0.00000001f,-0.00000011f,-0.00000007f,0.00000009f,0.00000015f,0.00000011f,0.00000018f,0.00055390f,0.00122011f},new float[]{0.00000014f,0.00000008f,0.00000039f,0.00000012f,-0.00000013f,0.00000016f,0.00091701f,0.00102393f,0.00081230f,0.00000012f,0.00000013f,0.00000034f,0.00000013f,0.00000009f,-0.00000005f,0.00000013f,0.00000011f,0.00000019f,-0.00000008f,-0.00000010f,0.00000024f,0.00000008f,0.00000024f,0.00000008f,0.00000009f,0.00000021f,0.00000025f,0.00000001f,0.00000001f,0.00000001f,0.00000025f,0.00000023f,0.00000018f,0.00000005f,0.00000022f,0.00000006f,0.00000015f,0.00000024f,0.00000009f,0.00000016f,0.00000033f,0.00000016f,0.00000021f,0.00000010f,0.00000005f,-0.00000028f,-0.00000008f,0.00000024f,-0.00000016f,-0.00000006f,-0.00000005f,0.00000030f,0.00000004f,0.00000006f,0.00000023f,-0.00000001f,-0.00000008f,0.00000003f,0.00000009f,0.00000016f,-0.00000008f,0.00029617f,0.00134926f}};
+  for(int side=0;side<2;side++)for(int k=0;k<=62;k++)sole[side,k].y-=offsetY[side][k];
+  void Legs(int f){
+   float t=f*.02f*PI;
+   hips.position=center+new V(.029f*Sin(t-.06f),0,0);
+   Spin("Hips",Q.Euler(raw[f][3]-15,-4.8f*Cos(t),-2.2f*Sin(t)));
+   Spin("Spine",Q.Euler(1,3.7f*Cos(t-.10f),1.1f*Sin(t)));
+   Spin("Chest",Q.Euler(1,5.3f*Cos(t-.19f),1.6f*Sin(t)));
+   Spin("Neck",Q.Euler(-2,-3.6f*Cos(t-.17f),-.45f*Sin(t)));
+   float dy=-.0245f-.0265f*Cos(2*t-.12f)+.0065f*pulse(f%50,21,32,36,45);
+   for(int side=0;side<2;side++){
+    var end=End(side);int k=(f+50*side)%100;
+    var a=bones["UpperLeg"+end];var b=bones["LowerLeg"+end];var c=bones["Foot"+end];
+    float l=V.Distance(a.position,b.position),m=V.Distance(b.position,c.position);
+    float flex=Max(5,raw[k][6]);
+    var d=a.position-sole[side,k];
+    float reach=l*l+m*m+2*l*m*Cos(flex*Deg2Rad)-d.x*d.x-d.z*d.z;
+    if(k<=62)dy=Min(dy,Sqrt(Max(0,reach))-d.y+.012f);
+    dy=Min(dy,Sqrt(Max(0,(l+m-.001f)*(l+m-.001f)-d.x*d.x-d.z*d.z))-d.y);
+   }
+   hips.position+=V.up*dy;
+   for(int side=0;side<2;side++){
+    var end=End(side);int k=(f+50*side)%100;
+    var a=bones["UpperLeg"+end];var b=bones["LowerLeg"+end];var c=bones["Foot"+end];
+    var target=sole[side,k];var line=target-a.position;
+    float l=V.Distance(a.position,b.position),m=V.Distance(b.position,c.position);
+    float d=(l*l-m*m+line.sqrMagnitude)/(2*line.magnitude);
+    var pole=V.ProjectOnPlane(new V((side==0?1:-1)*.085f,0,1),line).normalized;
+    var knee=a.position+line.normalized*d+pole*Sqrt(Max(0,l*l-d*d));
+    a.rotation=Q.FromToRotation(b.position-a.position,knee-a.position)*a.rotation;
+    b.rotation=Q.FromToRotation(c.position-b.position,target-b.position)*b.rotation;
+    c.rotation=roll[side,k];
+    Spin("Toes"+end,Q.AngleAxis(-bend[k],c.rotation*Q.Inverse(neutral["Foot"+end])*V.right));
+   }
+  }
+  bool preview=Environment.GetEnvironmentVariable("MV_PREVIEW")=="yes";
+  for(int mode=0;mode<3;mode++)for(int f=0;f<(mode==0?180:mode==1?100:156);f+=preview&&mode!=1?10:1){
+   if(preview&&mode!=1&&f!=0&&f!=70)continue;
+   Reset();
+   float look(float k)=>pulse(k,4,22,32,55)-pulse(k,43,65,75,97);
+   float nod(float k)=>pulse(k,95,108,112,124)-.72f*pulse(k,121,132,137,148);
+   float tilt(float k)=>pulse(k,142,155,162,177);
+   float twist(float k)=>pulse(k,3,22,30,51)-pulse(k,44,63,70,89);
+   float bow(float k)=>pulse(k,87,105,110,128);
+   float lean(float k)=>pulse(k,123,136,140,154);
+   if(mode==0){
+    Spin("Spine",Q.Euler(1.4f*nod(f-5),4*look(f-6),2*tilt(f-3)));
+    Spin("Chest",Q.Euler(2*nod(f-4),9*look(f-4),1.6f*tilt(f-2)));
+    Spin("Neck",Q.Euler(9*nod(f-2),20*look(f-2),-3*look(f-2)+9*tilt(f-1)));
+    Spin("Head",Q.Euler(15*nod(f),24*look(f),3.7f*look(f)+6*tilt(f)));
+   }else if(mode==1)Legs(f);
+   else{
+    Spin("Spine",Q.Euler(12*bow(f),11*twist(f),9*lean(f)));
+    Spin("Chest",Q.Euler(13*bow(f-1),17*twist(f+1),8*lean(f-1)));
+    Spin("Neck",Q.Euler(-6*bow(f),9*twist(f+3),-5*lean(f)));
+    Spin("Head",Q.Euler(-5*bow(f),12*twist(f+3),-3*lean(f)));
+   }
+   foreach(int side in new[]{1,-1}){
+    var a=side==1?hands.right:hands.left;
+    float swing=mode==1?15*Cos(f*.02f*PI-.16f)*side:mode==2?-18*bow(f):0;
+    var restUpper=a.upper.rotation;
+    a.upper.parent.rotation=Q.AngleAxis(-side*13,V.forward)*a.upper.parent.rotation;
+    a.upper.rotation=Q.AngleAxis(swing,V.right)*Q.AngleAxis(-side*79,V.forward)*restUpper;
+    a.lower.rotation=Q.AngleAxis(-14+(mode==1?4*side*Cos(f*.02f*PI):0),V.right)*a.lower.rotation;
+   }
+   hands.Apply();
+   Matrix4x4 Delta(string key)=>bones[key].localToWorldMatrix*initial[key];
+   trunk=Delta("Chest");cervical=Delta("Neck");skull=Delta("Head");
