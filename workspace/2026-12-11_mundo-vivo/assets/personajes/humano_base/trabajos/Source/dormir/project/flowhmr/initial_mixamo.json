@@ -1,0 +1,523 @@
+{
+  "version": 10,
+  "kind": "initial",
+  "frames": 155,
+  "fps": 30.0,
+  "names": [
+    "Hips",
+    "LeftUpLeg",
+    "RightUpLeg",
+    "Spine",
+    "LeftLeg",
+    "RightLeg",
+    "Spine1",
+    "LeftFoot",
+    "RightFoot",
+    "Spine2",
+    "LeftToeBase",
+    "RightToeBase",
+    "Neck",
+    "LeftShoulder",
+    "RightShoulder",
+    "Head",
+    "LeftArm",
+    "RightArm",
+    "LeftForeArm",
+    "RightForeArm",
+    "LeftHand",
+    "RightHand",
+    "LeftHandThumb1",
+    "LeftHandThumb2",
+    "LeftHandThumb3",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandMiddle1",
+    "LeftHandMiddle2",
+    "LeftHandMiddle3",
+    "LeftHandRing1",
+    "LeftHandRing2",
+    "LeftHandRing3",
+    "LeftHandPinky1",
+    "LeftHandPinky2",
+    "LeftHandPinky3",
+    "RightHandThumb1",
+    "RightHandThumb2",
+    "RightHandThumb3",
+    "RightHandIndex1",
+    "RightHandIndex2",
+    "RightHandIndex3",
+    "RightHandMiddle1",
+    "RightHandMiddle2",
+    "RightHandMiddle3",
+    "RightHandRing1",
+    "RightHandRing2",
+    "RightHandRing3",
+    "RightHandPinky1",
+    "RightHandPinky2",
+    "RightHandPinky3"
+  ],
+  "sources": {
+    "hmr4d_results.pt": [
+      201319,
+      1797243439474874500
+    ],
+    "D:\\RGBMoCap\\models\\body_models\\smplh\\neutral\\model.npz": [
+      87259106,
+      1797189179983746100
+    ],
+    "initial_joints.npz": [
+      150493,
+      1797243446565730600
+    ]
+  },
+  "frames_file": "initial_flow-4f44caeddf2e-rig.npy",
+  "joints_file": "initial_flow-4f44caeddf2e-rig-joints.npy",
+  "reference_joints_file": "initial_flow-4f44caeddf2e-reference.npy",
+  "asset_file": "initial_flow-4f44caeddf2e-rig-asset.npz",
+  "bvh_file": "initial_flow-4f44caeddf2e.bvh",
+  "raw_file": "initial_flow-4f44caeddf2e-surface.npy",
+  "raw_asset": "initial_flow-4f44caeddf2e-surface-asset.npz",
+  "raw_vertex_count": 6890,
+  "representation": "smplh",
+  "source_model": "flowhmr",
+  "model_key": "smplh",
+  "model_path": "D:\\RGBMoCap\\models\\body_models\\smplh\\neutral\\model.npz",
+  "model_stat": [
+    87259106,
+    1797189179983746100
+  ],
+  "code": {
+    "mixamo_rig.py": "fc3031524d76e4057003315cc46a209d5f71ad1d8e08b2bef78d49a41db09656",
+    "mixamo_data.py": "73cd3c7178d0c1cf514d0f4d10d9a4325095689646df4e404f4a9c79aa931735",
+    "bvh_bind.py": "3b49fc6c5425998b6b6598f2fadfdaca79bf7624cf46dfd8ce72566a157e7a0c",
+    "source_pose_fit.py": "31f63d28f34909ea7c8e45d524fd4722d6c0726fe484dd2201b0b18d816906c5",
+    "rig_mesh.py": "24e15ec4c9ce11ed27712497eff53ed911f7310ef6452198affe6ea41242aeac",
+    "correction.py": "13d191648a5bbe7a8f2098d31728fa96fe1a2f29c45f1f0e7c8500cff88adf30",
+    "correction_settings.py": "11e4f3b25391a661dc50411f50d509548d08019b39b000a03930ca52834c2a8d",
+    "anatomical_ik.py": "960fa6f0b59f70ceeaeceae1fe9fde4a05c20fa22a169f01a68b7f6f9c6c50a9",
+    "hand_pose.py": "1c0519415a0de47babac11e006151aa4526d601d13de16bfca6b4d4578bf4572",
+    "source_animation.py": "2bb60cdca53b671a76d3fb752c24298f259e26c7b274115d3c2a4fbb018a1c19",
+    "source_bvh.py": "32b4a9e017196efe67d538aa38670921d134d5a088ce4a0f7af5e2c3ec7afc21",
+    "surface_roll.py": "c0decfcbf0f471332ed3769911c6195c24aba0bf9522bedcc88ddf1d13cfb4a2",
+    "surface_landmarks.py": "7869bdf2743082ce242244430bc93da599d572d43d0ae1ee2de1a291084f6a6f",
+    "source_surface.py": "fbe6b1dd944e63b337d683a738e9a5a5be7e14a4c48718dde0820f1d37e7dfbb",
+    "fbx_bind.py": "d1826c8e8b6e9bc007b6b93fa392e36973dea5a9b210d82db1adf80133cc74ec",
+    "flow_export.py": "c45358ee2277c2eadd8effea503a6b12d47fa14ed93ca12a3561ef003316c128"
+  },
+  "code_stats": {
+    "mixamo_rig.py": [
+      26826,
+      1797184573165722500
+    ],
+    "mixamo_data.py": [
+      30676,
+      1797184573165222400
+    ],
+    "bvh_bind.py": [
+      5425,
+      1797184573136196800
+    ],
+    "source_pose_fit.py": [
+      18801,
+      1797184573181747400
+    ],
+    "rig_mesh.py": [
+      5912,
+      1797184573179247500
+    ],
+    "correction.py": [
+      52118,
+      1797184573142705100
+    ],
+    "correction_settings.py": [
+      3852,
+      1797184573142705100
+    ],
+    "anatomical_ik.py": [
+      4652,
+      1797184573132194800
+    ],
+    "hand_pose.py": [
+      2193,
+      1797184573160217800
+    ],
+    "source_animation.py": [
+      8891,
+      1797184573181247500
+    ],
+    "source_bvh.py": [
+      4674,
+      1797184573181247500
+    ],
+    "surface_roll.py": [
+      10804,
+      1797184573182247400
+    ],
+    "surface_landmarks.py": [
+      2916,
+      1797184573182247400
+    ],
+    "source_surface.py": [
+      3525,
+      1797184573181747400
+    ],
+    "fbx_bind.py": [
+      2175,
+      1797184573147209500
+    ],
+    "flow_export.py": [
+      16088,
+      1797184573152214200
+    ]
+  },
+  "selected_source_fit": {
+    "mean_m": 8.847357946027967e-08,
+    "p95_m": 1.8081586609182246e-07,
+    "max_m": 2.691881670532355e-07,
+    "joints": {
+      "Hips": {
+        "mean_m": 0.0,
+        "max_m": 0.0
+      },
+      "LeftUpLeg": {
+        "mean_m": 7.081470194803278e-08,
+        "max_m": 1.7457762781260676e-07
+      },
+      "RightUpLeg": {
+        "mean_m": 8.081380015763699e-08,
+        "max_m": 1.799673432749134e-07
+      },
+      "Spine": {
+        "mean_m": 8.067858725715621e-08,
+        "max_m": 1.8086632343822264e-07
+      },
+      "LeftLeg": {
+        "mean_m": 9.473048822872408e-08,
+        "max_m": 2.0585516479462358e-07
+      },
+      "RightLeg": {
+        "mean_m": 9.218178693331572e-08,
+        "max_m": 2.0305880216786752e-07
+      },
+      "Spine1": {
+        "mean_m": 8.676210469263046e-08,
+        "max_m": 1.8339977130989347e-07
+      },
+      "LeftFoot": {
+        "mean_m": 9.691694896533955e-08,
+        "max_m": 2.559806716479034e-07
+      },
+      "RightFoot": {
+        "mean_m": 9.576299111603176e-08,
+        "max_m": 2.4995074873462426e-07
+      },
+      "Spine2": {
+        "mean_m": 8.261838911669238e-08,
+        "max_m": 1.9423856769002818e-07
+      },
+      "LeftToeBase": {
+        "mean_m": 9.753480116553594e-08,
+        "max_m": 2.6117540338403385e-07
+      },
+      "RightToeBase": {
+        "mean_m": 1.0202444470258918e-07,
+        "max_m": 2.4294881343675763e-07
+      },
+      "Neck": {
+        "mean_m": 9.393583202899938e-08,
+        "max_m": 2.2009299546891148e-07
+      },
+      "LeftShoulder": {
+        "mean_m": 8.527538630784686e-08,
+        "max_m": 1.8996997978696945e-07
+      },
+      "RightShoulder": {
+        "mean_m": 8.933300953649979e-08,
+        "max_m": 2.1561755254239356e-07
+      },
+      "Head": {
+        "mean_m": 1.0679408228236741e-07,
+        "max_m": 2.483067398807763e-07
+      },
+      "LeftArm": {
+        "mean_m": 8.732251219367847e-08,
+        "max_m": 1.9698429650986804e-07
+      },
+      "RightArm": {
+        "mean_m": 8.793450226641784e-08,
+        "max_m": 2.1622070249497857e-07
+      },
+      "LeftForeArm": {
+        "mean_m": 1.03191855267503e-07,
+        "max_m": 2.691881670532355e-07
+      },
+      "RightForeArm": {
+        "mean_m": 9.35526047946097e-08,
+        "max_m": 2.384396999794301e-07
+      },
+      "LeftHand": {
+        "mean_m": 1.1168570054446065e-07,
+        "max_m": 2.6320029651914e-07
+      },
+      "RightHand": {
+        "mean_m": 1.065542186200844e-07,
+        "max_m": 2.54379723558846e-07
+      }
+    },
+    "anatomical_facing_deg": {
+      "LeftLeg": {
+        "mean": 5.277497224587727,
+        "p95": 5.316899102424715,
+        "max": 5.327540826223391
+      },
+      "RightLeg": {
+        "mean": 20.871520620882155,
+        "p95": 21.454090617618878,
+        "max": 21.49103016846124
+      },
+      "LeftForeArm": {
+        "mean": 29.388807815405368,
+        "p95": 29.820364340450723,
+        "max": 29.9121929687565
+      },
+      "RightForeArm": {
+        "mean": 7.176623911276704,
+        "p95": 7.622648502877304,
+        "max": 7.64339441067007
+      }
+    }
+  },
+  "source_fit": {
+    "mean_m": 8.847357946027967e-08,
+    "p95_m": 1.8081586609182246e-07,
+    "max_m": 2.691881670532355e-07,
+    "joints": {
+      "Hips": {
+        "mean_m": 0.0,
+        "max_m": 0.0
+      },
+      "LeftUpLeg": {
+        "mean_m": 7.081470194803278e-08,
+        "max_m": 1.7457762781260676e-07
+      },
+      "RightUpLeg": {
+        "mean_m": 8.081380015763699e-08,
+        "max_m": 1.799673432749134e-07
+      },
+      "Spine": {
+        "mean_m": 8.067858725715621e-08,
+        "max_m": 1.8086632343822264e-07
+      },
+      "LeftLeg": {
+        "mean_m": 9.473048822872408e-08,
+        "max_m": 2.0585516479462358e-07
+      },
+      "RightLeg": {
+        "mean_m": 9.218178693331572e-08,
+        "max_m": 2.0305880216786752e-07
+      },
+      "Spine1": {
+        "mean_m": 8.676210469263046e-08,
+        "max_m": 1.8339977130989347e-07
+      },
+      "LeftFoot": {
+        "mean_m": 9.691694896533955e-08,
+        "max_m": 2.559806716479034e-07
+      },
+      "RightFoot": {
+        "mean_m": 9.576299111603176e-08,
+        "max_m": 2.4995074873462426e-07
+      },
+      "Spine2": {
+        "mean_m": 8.261838911669238e-08,
+        "max_m": 1.9423856769002818e-07
+      },
+      "LeftToeBase": {
+        "mean_m": 9.753480116553594e-08,
+        "max_m": 2.6117540338403385e-07
+      },
+      "RightToeBase": {
+        "mean_m": 1.0202444470258918e-07,
+        "max_m": 2.4294881343675763e-07
+      },
+      "Neck": {
+        "mean_m": 9.393583202899938e-08,
+        "max_m": 2.2009299546891148e-07
+      },
+      "LeftShoulder": {
+        "mean_m": 8.527538630784686e-08,
+        "max_m": 1.8996997978696945e-07
+      },
+      "RightShoulder": {
+        "mean_m": 8.933300953649979e-08,
+        "max_m": 2.1561755254239356e-07
+      },
+      "Head": {
+        "mean_m": 1.0679408228236741e-07,
+        "max_m": 2.483067398807763e-07
+      },
+      "LeftArm": {
+        "mean_m": 8.732251219367847e-08,
+        "max_m": 1.9698429650986804e-07
+      },
+      "RightArm": {
+        "mean_m": 8.793450226641784e-08,
+        "max_m": 2.1622070249497857e-07
+      },
+      "LeftForeArm": {
+        "mean_m": 1.03191855267503e-07,
+        "max_m": 2.691881670532355e-07
+      },
+      "RightForeArm": {
+        "mean_m": 9.35526047946097e-08,
+        "max_m": 2.384396999794301e-07
+      },
+      "LeftHand": {
+        "mean_m": 1.1168570054446065e-07,
+        "max_m": 2.6320029651914e-07
+      },
+      "RightHand": {
+        "mean_m": 1.065542186200844e-07,
+        "max_m": 2.54379723558846e-07
+      }
+    },
+    "anatomical_facing_deg": {
+      "LeftLeg": {
+        "mean": 5.277497224587727,
+        "p95": 5.316899102424715,
+        "max": 5.327540826223391
+      },
+      "RightLeg": {
+        "mean": 20.871520620882155,
+        "p95": 21.454090617618878,
+        "max": 21.49103016846124
+      },
+      "LeftForeArm": {
+        "mean": 29.388807815405368,
+        "p95": 29.820364340450723,
+        "max": 29.9121929687565
+      },
+      "RightForeArm": {
+        "mean": 7.176623911276704,
+        "p95": 7.622648502877304,
+        "max": 7.64339441067007
+      }
+    }
+  },
+  "finger_fit_max_m": 3.9466986226551254e-07,
+  "finger_fit_mean_m": 1.3283906018133458e-07,
+  "hinge_axis_max_error": 1.894409308947509,
+  "fit_version": 17,
+  "method": "Paired joint front/side surface roll with proximal confidence fallback",
+  "hinge_reference": "Surface-aligned bind and animation; multi-axis residuals retained to preserve source positions",
+  "anatomical_limits_deg": null,
+  "temporal_fit": {
+    "halo_frames": 95,
+    "source_rotation_filtering": false,
+    "roll_filter_seconds": 0.1,
+    "paired_trust_region_deg": 5.0,
+    "paired_iterations": 12,
+    "joint_position_budget_m": 0.00025
+  },
+  "terminal_anatomy": "Registered SMPL-H fingertips/toes and shaped head envelope; no generic third-phalanx lengths",
+  "distal_rotation_max_error": 2.042810365310288e-14,
+  "correction": {},
+  "geometry": "Native SMPL-H / anatomical Humanoid52",
+  "export_bind": {
+    "version": 6,
+    "length_unit": "meter",
+    "up_axis": "Y",
+    "root_offset": [
+      -0.000711478991433985,
+      0.9084050581141533,
+      0.004749351181089889
+    ],
+    "rotation_order_default": "Per joint",
+    "joint_rotation_orders": {
+      "Hips": "YXZ",
+      "LeftUpLeg": "ZYX",
+      "RightUpLeg": "XZY",
+      "Spine": "ZYX",
+      "LeftLeg": "XYZ",
+      "RightLeg": "ZYX",
+      "Spine1": "YXZ",
+      "LeftFoot": "YZX",
+      "RightFoot": "XYZ",
+      "Spine2": "ZXY",
+      "LeftToeBase": "XZY",
+      "RightToeBase": "YXZ",
+      "Neck": "ZXY",
+      "LeftShoulder": "YZX",
+      "RightShoulder": "YZX",
+      "Head": "ZYX",
+      "LeftArm": "YZX",
+      "RightArm": "YXZ",
+      "LeftForeArm": "XZY",
+      "RightForeArm": "YZX",
+      "LeftHand": "YZX",
+      "RightHand": "ZYX",
+      "LeftHandThumb1": "YXZ",
+      "LeftHandThumb2": "ZXY",
+      "LeftHandThumb3": "YXZ",
+      "LeftHandIndex1": "XYZ",
+      "LeftHandIndex2": "YXZ",
+      "LeftHandIndex3": "XYZ",
+      "LeftHandMiddle1": "YZX",
+      "LeftHandMiddle2": "YXZ",
+      "LeftHandMiddle3": "YXZ",
+      "LeftHandRing1": "YZX",
+      "LeftHandRing2": "ZXY",
+      "LeftHandRing3": "YXZ",
+      "LeftHandPinky1": "YZX",
+      "LeftHandPinky2": "XZY",
+      "LeftHandPinky3": "YXZ",
+      "RightHandThumb1": "YXZ",
+      "RightHandThumb2": "ZXY",
+      "RightHandThumb3": "YXZ",
+      "RightHandIndex1": "XYZ",
+      "RightHandIndex2": "XYZ",
+      "RightHandIndex3": "XYZ",
+      "RightHandMiddle1": "YZX",
+      "RightHandMiddle2": "YXZ",
+      "RightHandMiddle3": "YXZ",
+      "RightHandRing1": "YZX",
+      "RightHandRing2": "XYZ",
+      "RightHandRing3": "YXZ",
+      "RightHandPinky1": "XZY",
+      "RightHandPinky2": "YXZ",
+      "RightHandPinky3": "XZY"
+    },
+    "minimum_singularity_margin": 0.6925520673851104
+  },
+  "outputs": {
+    "initial_flow-4f44caeddf2e-rig.npy": [
+      515968,
+      1797243445986299500
+    ],
+    "initial_flow-4f44caeddf2e-rig-joints.npy": [
+      41048,
+      1797243445987798800
+    ],
+    "initial_flow-4f44caeddf2e-reference.npy": [
+      41048,
+      1797243445989298800
+    ],
+    "initial_flow-4f44caeddf2e-rig-asset.npz": [
+      580662,
+      1797243446191462000
+    ],
+    "initial_flow-4f44caeddf2e.bvh": [
+      327654,
+      1797243446555717800
+    ],
+    "initial_flow-4f44caeddf2e-surface.npy": [
+      12815528,
+      1797243445984792000
+    ],
+    "initial_flow-4f44caeddf2e-surface-asset.npz": [
+      524520,
+      1797243446188454400
+    ]
+  }
+}

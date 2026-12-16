@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es" data-mak-report="document">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUNDO VIVO</title>
+<link rel="stylesheet" href="../_shared/report.css">
+<link rel="stylesheet" href="../_shared/examples.css">
+<style>
+main>section{padding:20px 24px}
+main>section>h2:first-child{margin-top:0}
+@media(max-width:650px){main>section{padding:16px}}
+.kv{list-style:none;padding:0;margin:0}
+.kv li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--mak-border,#ffffff10)}
+.kv li:last-child{border-bottom:0}
+.kv b{flex:0 0 11em;font-weight:600}
+.kv span{flex:1 1 16em;min-width:0}
+@media(max-width:650px){.kv b{flex-basis:100%}}
+</style>
+<script defer src="../_shared/report.js"></script>
+</head>
+<body>
+<main class="container">
+<div class="eyebrow">Proyecto · sandbox de mundo vivo · nombre de trabajo</div>
+<h1>MUNDO VIVO</h1>
+<p class="subtitle">Un sandbox de fantasía medieval en Unity donde el mundo vive solo y cuenta una historia distinta a cada jugador. Referentes: Dwarf Fortress, RimWorld, Kenshi y Mount &amp; Blade.</p>
+
+<section id="hald"><h2>Soldado de Hald · T-003</h2>
+<p>Rig Humanoid validado en Unity. 38 huesos, 15 dinámicos y 46.177 triángulos. La prueba de articulaciones permite revisar los pesos. Falta validar la marcha y las colisiones en P1.</p>
+<h3 id="hald-p1">Hald en Unity · Prueba jugable P1</h3>
+<img src="assets/personajes/soldado_hald/Hald_P1.png" width="720" style="max-width:100%;height:auto" alt="Hald caminando por el campamento de P1 en Unity">
+<p>Abre <code>C:/Dev/mundo-vivo-codex/Builds/HaldReview/Hald.exe</code>. Camina con WASD, gira la cámara con el ratón y acerca la vista con la rueda. Pulsa Esc para liberar el ratón. Alt + F4 cierra la prueba.</p>
+<p><a href="assets/personajes/soldado_hald/Hald_Tabard_P1.png">Interior del tabardo en Unity · antes y después</a></p>
+<p>Ciclo FlowHMR de 1,33 s con 15 huesos dinámicos. Prueba local de marcha sin equipo de combate visible. El reposo es provisional y el cristal del farol está oculto.</p>
+<h3 id="hald-flow">Hald · Marcha con FlowHMR</h3>
+<video controls muted loop playsinline preload="metadata" width="368" height="368" style="max-width:100%;height:auto" src="assets/personajes/soldado_hald/Hald_FlowHMR.mp4"></video>
+<p>Vista previa en Blender. <a href="wiki/visor-3d.html">Ver la marcha FlowHMR en 3D</a> · <a download href="assets/personajes/soldado_hald/Hald_FlowHMR.glb">Descargar GLB</a> · <a download href="assets/personajes/soldado_hald/Hald_flowhmr.blend">Abrir en Blender</a>. La toma completa se reinicia al terminar. La prueba de Unity usa un ciclo recortado de esta toma.</p>
+<h3 id="hald-tripo">Marcha de Hald · Tripo, GVHMR y FlowHMR</h3>
+<video controls muted loop playsinline preload="metadata" style="width:100%;max-width:1104px" src="assets/personajes/soldado_hald/Hald_Tripo_compare.mp4"></video>
+<p>Ambas capturas siguen el mismo ritmo. FlowHMR es el modelo principal de captura de movimiento en RGBMoCap para Mundo Vivo. GVHMR queda como alternativa si una toma da problemas. En GVHMR la punta de la bota izquierda queda levantada durante el apoyo. Prueba en Blender sin físicas secundarias, pendiente de ajustar el ciclo en Unity.</p>
+<p><a download href="assets/personajes/soldado_hald/Hald_Tripo_compare.mp4">Descargar comparación</a> · <a href="assets/unity-ready/soldado_hald/LEEME.md">Mediciones</a></p>
+<h3>MiniMax H3 · Referencia de marcha</h3><a download href="assets/personajes/soldado_hald/Hald_H3_walk.png"><img src="assets/personajes/soldado_hald/Hald_H3_thumb.png" width="320" style="max-width:100%" alt="Soldado de Hald en posición de paso"></a><p>Prueba manual · 6 s · 1:1 · <a download href="assets/personajes/soldado_hald/Hald_H3_prompt.txt">Descargar prompt</a></p><h3>Marcha de prueba · GVHMR</h3>
+<video controls muted loop playsinline preload="metadata" style="width:100%;max-width:800px" src="assets/personajes/soldado_hald/Hald_Walk_QA.mp4"></video>
+<p>Pasos reconstruidos a partir del vídeo de perfil de la hechicera. Ciclo de 1,4 s a 0,45 m/s. Las vistas reproducen las físicas medidas en Unity.</p>
+<p><a download href="assets/personajes/soldado_hald/Hald_Walk_QA.mp4">Vídeo</a> · <a download href="assets/personajes/soldado_hald/Hald_Walk_QA.glb">Marcha 3D</a> · <a download href="assets/personajes/soldado_hald/Hald_Walk_QA.blend">Marcha editable</a></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px"><figure style="margin:0"><a download href="assets/personajes/soldado_hald/rig16.png"><img style="width:100%" src="assets/personajes/soldado_hald/rig16.png" alt="Armadura y farol"></a><figcaption>Armadura y farol</figcaption></figure><figure style="margin:0"><a download href="assets/personajes/soldado_hald/rig31.png"><img style="width:100%" src="assets/personajes/soldado_hald/rig31.png" alt="Prueba de flexión"></a><figcaption>Prueba de flexión</figcaption></figure><figure style="margin:0"><a download href="assets/personajes/soldado_hald/rig46.png"><img style="width:100%" src="assets/personajes/soldado_hald/rig46.png" alt="Vista posterior"></a><figcaption>Vista posterior</figcaption></figure></div>
+<p><a href="wiki/visor-3d.html">Visor 3D</a> · <a download href="assets/personajes/soldado_hald/Hald_Rig_QA.glb">GLB de prueba</a> · <a download href="assets/personajes/soldado_hald/Hald_Rig.blend">Blender</a> · <a download href="assets/personajes/soldado_hald/Hald_Physics.unitypackage">Unity con físicas</a> · <a download href="assets/unity-ready/soldado_hald/SK_Hald_TPose.fbx">FBX en T</a></p>
+<p>Animaciones personalizadas desde vídeo con RGBMoCap. El movimiento de la tela, las bolsas y el farol se simula en Unity. Marso en pausa para nueve piezas.</p></section>
+
+<section id="resumen">
+<h2>Resumen</h2>
+<ul class="kv">
+<li><b>Mundo</b><span>La península de <strong>Vareth</strong>: Hald al norte (Corona de Ceniza), Marenza al sur (Liga de las Mil Velas) y <strong>Pasoferro</strong> en el estrecho. Bajo la tierra corre la <strong>Veta</strong>, la magia, que cristaliza como vetalita y deforma a quien la explota: los <strong>Marchitos</strong>. <a href="LORE.md">Lore completo</a>.</span></li>
+<li><b>Simulación</b><span>Estilo Dwarf Fortress: facciones y reglas fijas, todo lo demás aleatorio con semilla y coherencia causal. El mundo avanza sin ti y escribe su crónica. <a href="MECANICAS.md">Mecánicas</a>.</span></li>
+<li><b>Inicios</b><span>Estilo Kenshi: soldado, mercenario, fundador o superviviente sin bando. Libertad de bando, deserción y contratos.</span></li>
+<li><b>Personajes</b><span>Con personalidad, motivaciones, pasado, ética y código moral. Tú, tus colonos y tus seguidores.</span></li>
+<li><b>Juego</b><span>Tercera persona, combate en tiempo real, vista superior para viajar y gestionar. Partida indefinida; si te derrotan, normalmente te capturan.</span></li>
+<li><b>Arte</b><span>Cel-shaded con contornos suaves, cobre y tierra con magia ámbar y cian. Mallas de Tripo Studio, ensamblado en Blender y materiales PBR con Marso. <a href="ARTE.md">Dirección de arte</a>.</span></li>
+<li><b>Audio</b><span>100 % ElevenLabs. <a href="AUDIO.md">Audio</a>.</span></li>
+<li><b>Técnica</b><span>Unity con un núcleo de simulación en C# puro probado sin abrir Unity; equipo ligero de agentes (jefe, simulación, juego, datos-qa). <a href="TECNICA.md">Técnica y herramientas</a>.</span></li>
+<li><b>Decisiones</b><span>13 decididas y 7 preguntas abiertas. <a href="DECISIONES.md">Ver decisiones</a>.</span></li>
+<li><b>Colaboración</b><span>Claude dirige el proyecto y Codex apoya la producción 3D. <a href="COLLABORATION.md">Guía de trabajo y firmas</a>.</span></li>
+<li><b>Investigación</b><span>Qué sacar de RimWorld y Dwarf Fortress: narrador, eventos, personalidad, historia generada. <a href="INVESTIGACION-RIMWORLD-DF.md">Ver investigación</a>.</span></li>
+</ul>
+</section>
+
+<section id="estado">
+<h2>Estado</h2>
+<div class="stats">
+<div><strong>13</strong><small>decisiones tomadas por Eugenio</small></div>
+<div><strong>15</strong><small>imágenes de referencia seleccionadas</small></div>
+<div><strong>13-dic</strong><small>inicio del trabajo real</small></div>
+</div>
+</section>
+
+<section id="estilo">
+<h2>Base de estilo</h2>
+<div class="grid">
+<figure><a href="assets/estilo/estilo5_escena_ciudad.png" download><img src="assets/estilo/estilo5_escena_ciudad.png" alt="Escena de estilo: ciudad con muralla, torre de vetalita y mercado" loading="lazy"></a><figcaption class="meta">Estilo 5 · escena</figcaption></figure>
+<figure><a href="assets/estilo/estilo5_personaje_comandante.png" download><img src="assets/estilo/estilo5_personaje_comandante.png" alt="Comandante con bastón de cristal y pistola de chispa en un campamento al atardecer" loading="lazy"></a><figcaption class="meta">Estilo 5 · personaje</figcaption></figure>
+</div>
+</section>
+
+<section id="personajes">
+<h2>Personajes y criaturas</h2>
+<div class="grid">
+<figure><a href="assets/personajes/soldados_infanteria.png" download><img src="assets/personajes/soldados_infanteria.png" alt="Cuatro soldados de infantería con armadura abollada y símbolos ámbar" loading="lazy"></a><figcaption class="meta">Soldados de infantería</figcaption></figure>
+<figure><a href="assets/personajes/heroes_y_companeros.png" download><img src="assets/personajes/heroes_y_companeros.png" alt="Guerrero, maga, exploradora y sanadora, héroes y compañeros" loading="lazy"></a><figcaption class="meta">Héroes y compañeros</figcaption></figure>
+<figure><a href="assets/criaturas/enemigos_y_criaturas.png" download><img src="assets/criaturas/enemigos_y_criaturas.png" alt="Lobo de cristal cian, bruto con maza, sacerdote hechicero y gólem de vetalita" loading="lazy"></a><figcaption class="meta">Enemigos y criaturas</figcaption></figure>
+</div>
+</section>
+
+<section id="mundo-arte">
+<h2>Edificios, equipo y entornos</h2>
+<div class="grid">
+<figure><a href="assets/edificios/edificios.png" download><img src="assets/edificios/edificios.png" alt="Atalaya, herrería, torre de magos y cuartel" loading="lazy"></a><figcaption class="meta">Edificios</figcaption></figure>
+<figure><a href="assets/equipo/armas_y_equipo.png" download><img src="assets/equipo/armas_y_equipo.png" alt="Espada rúnica, mosquete de chispa, escudo, bastón, ballesta y maza" loading="lazy"></a><figcaption class="meta">Armas y equipo</figcaption></figure>
+<figure><a href="assets/entornos/entornos.png" download><img src="assets/entornos/entornos.png" alt="Cuatro entornos: ruinas con veta cian, bosque en llamas, muralla de montaña y marisma" loading="lazy"></a><figcaption class="meta">Entornos</figcaption></figure>
+<figure><a href="assets/batalla/batalla_de_ejercitos.png" download><img src="assets/batalla/batalla_de_ejercitos.png" alt="Batalla entre dos ejércitos con mosquetes, estandartes y magia" loading="lazy"></a><figcaption class="meta">Batalla de ejércitos</figcaption></figure>
+</div>
+</section>
+
+<section id="lore">
+<h2>Lore: la península de Vareth</h2>
+<div class="grid">
+<figure><a href="assets/lore/mapa_peninsula_vareth.png" download><img src="assets/lore/mapa_peninsula_vareth.png" alt="Mapa de la península de Vareth con Hald, Pasoferro y Marenza" loading="lazy"></a><figcaption class="meta">Mapa de Vareth</figcaption></figure>
+<figure><a href="assets/lore/hald_corona_de_ceniza.png" download><img src="assets/lore/hald_corona_de_ceniza.png" alt="Hald: fortaleza de piedra, infantería pesada y Sellados con báculos de ámbar" loading="lazy"></a><figcaption class="meta">Hald · Corona de Ceniza</figcaption></figure>
+<figure><a href="assets/lore/marenza_liga_mil_velas.png" download><img src="assets/lore/marenza_liga_mil_velas.png" alt="Marenza: puerto con velas, mosqueteros y mercaderes" loading="lazy"></a><figcaption class="meta">Marenza · Liga de las Mil Velas</figcaption></figure>
+<figure><a href="assets/lore/pasoferro.png" download><img src="assets/lore/pasoferro.png" alt="Pasoferro: puente-fortaleza sobre la garganta con la Veta brillando" loading="lazy"></a><figcaption class="meta">Pasoferro</figcaption></figure>
+<figure><a href="assets/lore/heraldica.png" download><img src="assets/lore/heraldica.png" alt="Heráldica de Hald, Marenza, los Marchitos y el Culto del Pulso" loading="lazy"></a><figcaption class="meta">Heráldica</figcaption></figure>
+<figure><a href="assets/lore/los_marchitos.png" download><img src="assets/lore/los_marchitos.png" alt="Los Marchitos: gente y bestias deformadas por la Veta en un campo seco" loading="lazy"></a><figcaption class="meta">Los Marchitos</figcaption></figure>
+</div>
+</section>
+
+<p class="meta">Creado 2026-12-11 · Imágenes: flujo de ElevenLabs (gpt-image-2.5-sunburst) · Fuentes: LORE v0 y documento de arranque</p>
+</main>
+</body>
+</html>

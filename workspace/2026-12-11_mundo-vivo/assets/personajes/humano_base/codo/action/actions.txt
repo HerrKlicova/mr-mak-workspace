@@ -1,0 +1,51 @@
+  var clips=gear.clips.ToList();
+  foreach(var path in AssetDatabase.GetAllAssetPaths().Where(path=>path.StartsWith("Assets/")&&(Path.GetFileName(path).StartsWith("A_Humano_")&&path.EndsWith(".fbx")||Path.GetFileName(path).StartsWith("A_Hald_")&&path.EndsWith(".anim"))).OrderBy(x=>x)){
+   foreach(var c in AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().Where(c=>!c.name.StartsWith("__preview__")&&c.isHumanMotion))clips.Add(c);
+  }
+  var start=int.Parse(Environment.GetEnvironmentVariable("MV_FIRST")??"0");
+  var last=int.Parse(Environment.GetEnvironmentVariable("MV_LAST")??"999");
+  var info=new List<string>();
+  for(int j=0;j<clips.Count;j++){
+   var c=clips[j];info.Add(FormattableString.Invariant($"{j}|{c.name}|{c.length:F6}|{c.frameRate}|{c.isLooping}|{Max(2,RoundToInt(c.length*30))}|{AssetDatabase.GetAssetPath(c)}|{string.Join(",",c.events.Select(e=>e.functionName+"@"+e.time.ToString(System.Globalization.CultureInfo.InvariantCulture)))}"));
+  }
+  File.WriteAllLines(Path.Combine(folder,"clips.txt"),info);
+  var neckOnly=Environment.GetEnvironmentVariable("MV_NECK")=="1";
+  var qa=new StreamWriter(Path.Combine(folder,"measure"+start+".txt"));
+  qa.AutoFlush=true;
+  if(AnimationMode.InAnimationMode())throw new Exception("Animation preview active");
+  AnimationMode.StartAnimationMode();
+  try{
+  for(int idx=start;idx<=clips.Count&&idx<=last;idx++){
+   if(idx!=clips.Count)continue;
+   neckOnly=idx==clips.Count;
+   int j=neckOnly?0:idx;
+   var clip=clips[j];var total=Max(2,RoundToInt(clip.length*30));
+   if(neckOnly)total=180;
+   Debug.Log("PLAY "+idx+" "+clip.name);
+   V[] prevR=null,prevL=null;Q prevQ=Q.identity,prevB=Q.identity;
+   foreach(int f in (quick?new[]{0,total/2,total-1}:Enumerable.Range(0,total))){
+    float phase=(float)f/total;
+    if(!neckOnly){
+     AnimationMode.BeginSampling();
+     try{AnimationMode.SampleAnimationClip(root,clip,phase*clip.length);}finally{AnimationMode.EndSampling();}
+     gear.Apply(j<7?j:-1,phase);
+    }else{
+     foreach(var kv in bind)kv.Key.localRotation=kv.Value;
+     hips.position=center;
+     gear.Apply(-1,0);
+     float pulse(float k,int a,int b,int c,int d)=>S(a,b,k)-S(c,d,k);
+     float look(float k)=>pulse(k,4,22,32,55)-pulse(k,43,65,75,97);
+     float nod(float k)=>pulse(k,95,108,112,124)-.72f*pulse(k,121,132,137,148);
+     float tilt(float k)=>pulse(k,142,155,162,177);
+     Spin("Spine",Q.Euler(1.4f*nod(f-5),4*look(f-6),2*tilt(f-3)));
+     Spin("Chest",Q.Euler(2*nod(f-4),9*look(f-4),1.6f*tilt(f-2)));
+     Spin("Neck",Q.Euler(9*nod(f-2),20*look(f-2),-3*look(f-2)+9*tilt(f-1)));
+     Spin("Head",Q.Euler(15*nod(f),24*look(f),3.7f*look(f)+6*tilt(f)));
+     foreach(int side in new[]{1,-1}){
+      var a=side==1?hands.right:hands.left;var restUpper=a.upper.rotation;
+      a.upper.parent.rotation=Q.AngleAxis(-side*13,V.forward)*a.upper.parent.rotation;
+      a.upper.rotation=Q.AngleAxis(-side*79,V.forward)*restUpper;
+      a.lower.rotation=Q.AngleAxis(-14,V.right)*a.lower.rotation;
+     }
+    }
+    hands.Apply();

@@ -1,0 +1,27 @@
+{
+  "input": "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\personajes\\soldado_hald\\M4Captura\\2026-12-14\\finalc.mp4",
+  "entity": "finalc",
+  "threshold": 1.2,
+  "max_frames": 24,
+  "frame_count": 3,
+  "frames": [
+    {
+      "index": 1,
+      "frame": 0,
+      "timestamp": 0.0,
+      "path": "frames/0001.jpg"
+    },
+    {
+      "index": 2,
+      "frame": 17,
+      "timestamp": 0.71,
+      "path": "frames/0002.jpg"
+    },
+    {
+      "index": 3,
+      "frame": 56,
+      "timestamp": 2.33,
+      "path": "frames/0003.jpg"
+    }
+  ]
+}

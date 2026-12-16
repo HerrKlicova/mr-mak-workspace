@@ -1,0 +1,54 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.Animations;
+using Object=UnityEngine.Object;
+public static class Posture {
+ const string root="Assets/unity-ready/soldado_hald/";
+ static readonly string[] names={"ArcoTensar","ArcoApuntar","ArcoSoltar","BallestaRecargar","FilaA","FilaB","FilaC","MuroEntrar","MuroMantener","Vitorear","Huir"};
+ public static void Run(){
+ var ctrl=AnimatorController.CreateAnimatorControllerAtPath(AssetDatabase.GenerateUniqueAssetPath("Assets/Hald008.controller"));
+ var state=ctrl.layers[0].stateMachine;
+ var clips=names.Select(n=>AssetDatabase.LoadAllAssetsAtPath(root+"Animaciones/A_Humano_"+n+".fbx").OfType<AnimationClip>().Single(c=>!c.name.StartsWith("__"))).ToArray();
+ foreach(var clip in clips){if(!clip.humanMotion)throw new Exception("Avatar");var st=state.AddState(clip.name);st.motion=clip;
+ Debug.Log("TAKE "+clip.name+" "+clip.length+" "+clip.frameRate+" "+clip.isLooping+" events "+string.Join(",",clip.events.Select(e=>e.functionName+"@"+e.time)));}
+ AssetDatabase.SaveAssets();
+ var go=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(root+"Hald_Physics.prefab"));
+ var anim=go.GetComponent<Animator>();anim.runtimeAnimatorController=ctrl;anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;anim.applyRootMotion=false;anim.Rebind();anim.Update(0);
+ var dyn=go.GetComponent<HaldSecondaryMotion>();dyn.Bind();typeof(HaldSecondaryMotion).GetMethod("Start", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.Invoke(dyn,null);
+ var shield=go.GetComponentInChildren<HaldShield>();if(shield)shield.gameObject.SetActive(false);
+ var cam=new GameObject().AddComponent<Camera>();cam.orthographic=true;cam.orthographicSize=1.18f;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.18f,.24f,.29f);
+ var sun=new GameObject().AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=1.5f;sun.transform.rotation=Quaternion.Euler(30,145,0);RenderSettings.sun=sun;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;RenderSettings.ambientLight=Color.gray;
+ var skins=go.GetComponentsInChildren<SkinnedMeshRenderer>();var draws=skins.Select(sk=>{var ob=new GameObject("sample");ob.transform.SetParent(sk.transform,false);ob.AddComponent<MeshRenderer>().sharedMaterials=sk.sharedMaterials;sk.enabled=false;return ob.AddComponent<MeshFilter>().sharedMesh=new Mesh();}).ToArray();
+ var rt=new RenderTexture(400,400,24);cam.targetTexture=rt;var tex=new Texture2D(400,400,TextureFormat.RGB24,false);
+ string dest=Path.GetFullPath(Environment.GetEnvironmentVariable("PASS"));Directory.CreateDirectory(dest);
+ var bones=Enumerable.Range(0,(int)HumanBodyBones.LastBone).Select(i=>anim.GetBoneTransform((HumanBodyBones)i)).Where(b=>b).ToArray();
+ Transform B(HumanBodyBones b)=>anim.GetBoneTransform(b);
+ var lh=B(HumanBodyBones.LeftHand);var rh=B(HumanBodyBones.RightHand);
+ var lu=B(HumanBodyBones.LeftUpperArm);var ru=B(HumanBodyBones.RightUpperArm);
+ var ll=B(HumanBodyBones.LeftLowerArm);var rl=B(HumanBodyBones.RightLowerArm);
+ int id=0;
+ void Shot(Vector3 from,Vector3 target){
+ cam.transform.position=target+from;cam.transform.LookAt(target);
+ if(id==0)cam.Render();cam.Render();RenderTexture.active=rt;tex.ReadPixels(new Rect(0,0,400,400),0,0);tex.Apply();File.WriteAllBytes(Path.Combine(dest,$"f{id++:D4}.png"),tex.EncodeToPNG());RenderTexture.active=null;}
+ var sleeve=go.GetComponentInChildren<HaldSleeves>();
+ if(!sleeve)throw new Exception("Sleeves");
+ var head=B(HumanBodyBones.Head);var pelvis=B(HumanBodyBones.Hips);var neck=B(HumanBodyBones.Neck);
+ var rest=AssetDatabase.LoadAssetAtPath<GameObject>(root+"Hald_Physics.prefab").GetComponentsInChildren<Transform>(true).Single(t=>t.name==head.name);
+ var forward=rest.InverseTransformDirection(Vector3.forward);
+ float Pitch(Vector3 v)=>Mathf.Atan2(v.z,v.y)*Mathf.Rad2Deg;
+ foreach(var clip in clips){
+ int count=Mathf.RoundToInt(clip.length*30);
+ for(int i=0;i<=count;i++){
+ anim.Play(clip.name,0,Mathf.Min(.99999f,i/(float)count));anim.Update(.00001f);dyn.Step(1f/30);sleeve.Fit();
+ var f=head.TransformDirection(forward);
+ var spine=B(HumanBodyBones.Spine);
+ Debug.Log($"POSE {clip.name} {i} {Pitch(neck.position-pelvis.position):F2} {Pitch(spine.position-pelvis.position):F2} {Pitch(neck.position-spine.position):F2} {Mathf.Atan2(f.x,f.z)*Mathf.Rad2Deg:F2} {Mathf.Asin(f.y)*Mathf.Rad2Deg:F2} {(lu.position.y+ru.position.y)*.5f-pelvis.position.y:F3} {lh.position} {rh.position}");
+ if(i%2!=0||i==count)continue;
+ for(int j=0;j<skins.Length;j++)skins[j].BakeMesh(draws[j]);
+ Shot(new Vector3(0,0,5),new Vector3(0,1,0));
+ Shot(new Vector3(-5,0,0),new Vector3(0,1,0));
+ }}Debug.Log("DONE "+id);
+ }}

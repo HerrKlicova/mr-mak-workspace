@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" data-mak-report="document"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mundo Vivo · Diez años en Vareth</title><style>@layer system{/*SHARED*/}</style>
+<style>
+@media(prefers-color-scheme:light){html[data-mak-report]{--mak-bg:#fcfaf5;--mak-surface:white;--mak-muted:#536570;--mak-border:#ccd9d8;--mak-text:#193842;--mak-accent:#a24a29;color-scheme:light;background:var(--mak-bg)}}h1,h2,h3,th{color:inherit}*{box-sizing:border-box}html[data-mak-report=document] body{padding:0;margin:0;font:16px/1.53 'Segoe UI',sans-serif}
+main{width:min(980px,100%);margin:auto}article{padding:38px 5%;border-bottom:1px solid var(--mak-border)}
+.k,footer{font:bold 12px/1.5 'Segoe UI';text-transform:uppercase;letter-spacing:1.6px;color:var(--mak-muted);display:flex;justify-content:space-between;gap:12px}
+h1,h2{font:normal clamp(33px,5vw,56px)/1.07 Georgia;letter-spacing:-.03em;margin:19px 0}
+h2{font-size:clamp(29px,4vw,40px)}h3{margin:18px 0 5px;font-size:18px}p{margin:8px 0 14px}
+.lead{font:21px/1.42 Georgia}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.metrics div,.call{border-top:3px solid var(--mak-accent);padding:11px 0}.metrics b{display:block;font:39px Georgia}
+small,.note,footer{color:var(--mak-muted)}.note,small{font-size:14px}footer{margin-top:24px}
+.chart{margin:10px 0 20px;break-inside:avoid}.chart svg{display:block;width:100%;overflow:visible}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;font-weight:600}.legend i{display:inline-block;width:10px;height:10px;border-radius:100%;margin-right:5px}
+.scroll{overflow:auto}table{display:table;width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:6px 7px;text-align:right;border-bottom:1px solid var(--mak-border);white-space:nowrap}td:first-child,th:first-child{text-align:left}
+a{color:var(--mak-accent)}select,input,button{accent-color:var(--mak-accent);font:inherit;padding:5px}input{width:100%}select,button{background:var(--mak-surface);color:inherit;border:1px solid var(--mak-muted);border-radius:4px}nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
+@media(max-width:680px){.row,.metrics{grid-template-columns:1fr;gap:5px}.metrics b{display:inline;margin-right:10px;font-size:26px}.lead{font-size:19px}.k,footer{font-size:10px}article{padding:26px 5%}}
+@page{size:A4;margin:0}
+@media print{.metrics{margin:14px 0}.chart{margin:4px 0 10px}h3{margin:10px 0 4px}p{margin:6px 0 9px}td,th{padding:5px 6px;line-height:1.45}html[data-mak-report],html[data-mak-report=document] body{--mak-bg:#fff!important;--mak-text:#182f38!important;--mak-muted:#485f69!important;--mak-border:#ccd9d8!important;--mak-accent:#9b4a2d!important;background:white!important;color:#182f38!important;font-size:14px;line-height:1.43;color-scheme:light!important}
+article{break-before:page;border:0;padding:12mm 15mm 5mm}article:first-child{break-before:auto}nav,.online{display:none!important}.scroll{overflow:visible}h1{font-size:49px}h2{font-size:36px}table{font-size:13px}a{text-decoration:none}*{print-color-adjust:exact}footer{margin-top:20px}}
+</style></head><body><main>
+<article><div class="k">Mundo Vivo · Cuaderno de campaña <span>16 dic 2026 &nbsp; / &nbsp; 01</span></div>
+<h1>Diez años en Vareth</h1>
+<p class="lead">Un pueblo empieza con cinco personas. El fundador levanta casas y campos, pero deja pasar las peticiones de entrada. Al cabo de diez años, solo uno de veinte pueblos sigue habitado. ¿Qué pasa si abre la puerta?</p>
+<div class="metrics"><div><b>14 de 20</b>pueblos habitados al acoger</div><div><b>0 de 20</b>grupos mixtos con dinero al final</div><div><b>12 de 20</b>soldados sin un solo combate</div></div>
+<div id="home"></div>
+<h3>Qué probaría mañana</h3><p>Al volver a casa, enseñar a quién puedes acoger y cuánta comida queda. Antes de contratar, enseñar para cuántos meses alcanzan el sueldo y las provisiones. Después, comprobar si el jugador entiende las consecuencias sin ayuda.</p>
+<p class="call"><b>Lectura rápida.</b> El comercio permite prosperar. El servicio militar paga con regularidad, incluso en campañas muy tranquilas. La combinación de viajes y nóminas exige más atención que cualquiera de las dos por separado.</p>
+<p class="note">20 semillas × 4 perfiles y 2 variantes · 120 campañas nuevas · 1.200 años simulados. Las pruebas usan el núcleo de campaña, sin abrir Unity. Las decisiones de cada perfil son deliberadamente sencillas.</p>
+<nav><a href="#visor">Explorar una partida</a><a href="#tabla">Ver las 20 semillas</a><a href="#mercado">Mercado</a><button onclick="window.print()">Imprimir o guardar PDF</button></nav>
+<footer>M7 · T-022 <span>Base 33ee343 · Codex</span></footer></article>
+<article><div class="k">Población y vivienda <span>02</span></div><h2>Una casa vacía puede volver a llenarse</h2>
+<p>Los dos fundadores encargan las mismas obras y dejan que el juego resuelva los asaltos. Solo uno acepta a los recién llegados cuando caben. Ambos terminan con seis edificios en cada semilla, incluido el inicial.</p>
+<div class="row"><div id="pop"></div><div id="food"></div></div>
+<p class="note">Medianas mensuales de 20 partidas. La comida se mide en meses al ritmo de consumo del pueblo. Cuando quedan pocos habitantes, la misma despensa dura más.</p>
+<h3>De los 20 que abrieron la puerta</h3>
+<div class="metrics"><div><b>8</b>siempre tuvieron habitantes al cierre mensual</div><div><b>6</b>llegaron a cero y se recuperaron</div><div><b>6</b>acabaron vacíos</div></div>
+<p>En la semilla 10, la acogida dejó 19 habitantes. En la 4 no llegó a aceptarse ningún grupo y ambos pueblos acabaron vacíos. Al cierre del año diez, la mediana pasó de cero a dos habitantes.</p>
+<h3>Qué sabemos de las pérdidas</h3><p>En el grupo sin acogida salieron los 100 colonos iniciales del registro de adultos. En 66 salidas constaba una muerte en ese momento. Las otras 34 quedan sin clasificar. Hubo 245 avisos de asalto, pero los contadores no atribuyen cada salida a un ataque o al hambre.</p>
+<p class="call"><b>Siguiente medición.</b> Registrar cada baja con fecha, motivo y reservas. Probar defensa y acogida por separado. Los seis pueblos que se recuperaron se perderían si cortásemos la prueba en el primer mes vacío.</p>
+<footer>Asentamientos <span>20 pares · misma semilla de partida</span></footer></article>
+<article><div class="k">Economía personal <span>03</span></div><h2>El primer sueldo cambia el viaje</h2>
+<p>El mercader y el aventurero empiezan con 40 monedas. Uno busca un margen comercial. El otro también contrata, compra provisiones y paga a la banda. En la mitad de las campañas mixtas el primer cierre sin dinero llega hacia el mes 19 o antes.</p>
+<div id="cash"></div>
+<div class="row"><div id="mix"></div><div id="crew"></div></div>
+<h3>El mismo viaje con un colchón de 150 monedas</h3>
+<p>Al exigir 150 monedas antes de cada contratación, 11 de 20 partidas terminan con efectivo y 10 conservan banda. Dos nunca contrataron. En la variante inicial todas contratan y las veinte terminan sin dinero ni acompañantes. El umbral es experimental.</p>
+<p class="note">Las curvas de saldo son medianas. La última gráfica cuenta partidas con acompañantes. El saldo excluye mercancía, equipo y arcas del pueblo. Los mercaderes consultan precios de destino y solo intentan una ruta al mes. El perfil mixto reserva los alimentos para su gente.</p>
+<footer>Economía <span>Unidad monetaria del juego</span></footer></article>
+<article><div class="k">Servicio y mundo <span>04</span></div><h2>Diez años de servicio sin combatir</h2>
+<p>Ocurrió en 12 de 20 campañas de soldado. Los ocho restantes concentraron 31 combates. En la semilla más activa el soldado participó en diez. Conviene comprobar qué decisiones puede tomar el jugador mientras espera órdenes.</p>
+<div id="fight"></div>
+<div class="row"><div id="wars"></div><div id="dead"></div></div>
+<p>Los cuatro perfiles principales acabaron con el protagonista vivo en las 80 partidas. Eso incluye derrotas y caídas. La prueba usa resolución automática y puede dejar fuera riesgos del control directo.</p>
+<p class="call"><b>Por qué se cuentan por separado.</b> Una guerra mundial puede empezar y terminar sin que intervenga el jugador. El contador de muertes refleja personajes con ficha, incluidos los que aparecen durante la partida. Más personajes registrados también pueden elevar ese total.</p>
+<p class="note">Guerras y muertes son acumuladas desde el inicio de la campaña. Cada línea representa la mediana mensual del perfil. Las cronologías pueden divergir aunque se use la misma semilla.</p>
+<footer>Campaña <span>Combates personales y sucesos mundiales</span></footer></article>
+<article id="tabla"><div class="k">Resultados al cerrar el año diez <span>05</span></div><h2>Las veinte semillas</h2><p>Lee cada fila de izquierda a derecha. Las cuatro primeras cantidades son monedas disponibles, redondeadas. Las dos siguientes cuentan habitantes. La última indica los combates del soldado.</p>
+<div class="scroll"><table><thead><tr><th>Semilla</th><th>Mercader</th><th>Soldado</th><th>Mixto</th><th>Reserva</th><th>Pueblo</th><th>Acogida</th><th>Luchas</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="note">Pueblo deja caducar las peticiones. Acogida acepta cuando puede. Reserva aplica el umbral de 150 al perfil mixto. La columna Soldado mide su bolsillo personal, no el tesoro del ejército.</p>
+<footer>Semillas 01–20 <span>Fin del mes 120</span></footer></article>
+<article id="visor" class="online"><div class="k">Explorador · datos locales</div><h2>Vuelve a cualquier mes</h2>
+<nav><label>Semilla <select id="seed"></select></label><label>Perfil <select id="role"></select></label><label>Medida <select id="field"></select></label></nav>
+<div id="detail"></div><label for="time" id="when"></label><input id="time" type="range" min="0" max="120" value="120"><div id="snap" class="scroll"></div>
+<p class="note">La línea vertical marca el mes elegido. Cada serie conserva sus 121 observaciones, incluido el estado inicial. El fichero funciona sin conexión.</p></article>
+<article id="mercado"><div class="k">Estudio exploratorio · Steam España <span>06</span></div><h2>Lo que merece una demostración</h2>
+<p class="lead">Regresas de comerciar. Una familia pide refugio. Miras las reservas, decides si abrir y vuelves una estación después para ver quién trabaja, qué ha cambiado y por qué.</p>
+<p>Bellwright combina acción y aldea, Bannerlord enlaza personaje y guerra, y Kenshi permite pasar de una banda a una base. Probaría si el jugador de Mundo Vivo puede seguir la historia de una familia desde el mapa hasta su mesa y explicar su decisión.</p>
+<div class="scroll"><table><thead><tr><th>Juego y tienda</th><th>Precio base</th><th>Una crítica de un jugador</th></tr></thead><tbody>MARKETROWS</tbody></table></div>
+<p class="note">Precios base antes de descuentos. Mediana de la selección, 29,99 €. Cada crítica resume una reseña entre diez negativas recientes en inglés por juego. Los enlaces llevan a las fuentes. La selección sirve para diseñar pruebas y no estima cuántos compradores comparten esa opinión.</p>
+<h3>Prueba de diez minutos</h3><p>Pedir a jugadores de gestión, aventura y combate que tomen la decisión sin instrucciones. Medir dónde dudan, cuándo ven la consecuencia y qué harían distinto al repetir. Reservaría la decisión de precio hasta probar esa experiencia.</p>
+<footer>11 referentes <span>Consulta del 16 de diciembre</span></footer></article>
+<article><div class="k">Método y límites <span>07</span></div><h2>Cómo se hizo la prueba</h2>
+<p>Partidas nuevas en memoria, continente pequeño y 60 años de historia previa. Cada mes dura 30 días. El jugador decide una vez al mes, viaja día a día y responde a encuentros. El mundo avanza con las reglas de la versión 33ee343.</p>
+<h3>Cuatro maneras de empezar</h3>
+<p><b>Mercader.</b> Rota entre seis mercados cercanos, consulta precios, arriesga hasta el 80 % del efectivo en un producto y vende al llegar. Hizo 1.731 compras y 1.731 ventas en 2.397 viajes completados.</p>
+<p><b>Soldado.</b> Empieza alistado y sigue al ejército. Si queda libre, busca otro alistamiento. Su mediana final es de 730 monedas, frente a 365 del mercader. Parten de 10 y 40 respectivamente.</p>
+<p><b>Fundador.</b> Arranca con cinco personas. Encarga campo, casa, almacén, taller y ampliaciones con un máximo de dos obras a la vez. La variante de acogida responde a las llegadas a diario.</p>
+<p><b>Mixto.</b> Intenta reunir hasta cinco acompañantes. Contrata si el coste inicial más tres nóminas cabe en media bolsa. Compra comida para dos meses si puede. La variante de reserva añade el mínimo de 150 monedas.</p>
+<h3>Controles</h3>
+<p>Las 120 campañas se repitieron desde cero y produjeron archivos idénticos byte a byte. Son 14.520 filas únicas por combinación de perfil, semilla y mes. Las 491 pruebas del núcleo pasaron. El piloto descartado intentó comprar ya en marcha. Corregí el orden antes de medir.</p>
+<p class="call"><b>Alcance.</b> Solo se ha probado una configuración de mapa. Los perfiles comparten semillas. Las comparaciones miden políticas concretas y no predicen el comportamiento humano. No se midieron FPS, animación ni manejo en Unity. No cambié la economía ni las partidas guardadas.</p>
+<p class="note">Reproducción y datos en la ficha de Mundo Vivo y en Tools/m7 de la rama codex/m7-jugador. D-159 · Pendiente de revisión de Claude.</p>
+<footer>Mundo Vivo <span>Informe M7 · Fin</span></footer></article>
+</main><script>/*CHARTS*/</script><script>/*SYSTEM*/</script></body></html>

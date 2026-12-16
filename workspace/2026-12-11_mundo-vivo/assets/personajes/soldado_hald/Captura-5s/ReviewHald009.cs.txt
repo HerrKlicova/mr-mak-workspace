@@ -1,0 +1,78 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.Animations;
+using Object=UnityEngine.Object;
+public static class ReviewHald009 {
+ const string root="Assets/unity-ready/soldado_hald/";
+ static readonly string[] names={"FilaA","FilaB","FilaC","MuroEntrar","MuroMantener","Vitorear","Huir"};
+ public static void Run(){
+ var ctrl=AnimatorController.CreateAnimatorControllerAtPath(AssetDatabase.GenerateUniqueAssetPath("Assets/Hald009.controller"));
+ var state=ctrl.layers[0].stateMachine;
+ var clips=names.Select(n=>AssetDatabase.LoadAllAssetsAtPath(root+"Animaciones/A_Humano_"+n+".fbx").OfType<AnimationClip>().Single(c=>!c.name.StartsWith("__"))).ToArray();
+ foreach(var clip in clips){if(!clip.humanMotion)throw new Exception("Avatar");var st=state.AddState(clip.name);st.motion=clip;if(clip.name.Contains("Muro"))st.tag="HaldMuro";
+ Debug.Log("TAKE "+clip.name+" "+clip.length+" "+clip.frameRate+" "+clip.isLooping+" events "+string.Join(",",clip.events.Select(e=>e.functionName+"@"+e.time)));}
+ AssetDatabase.SaveAssets();
+ var go=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(root+"Hald_Physics.prefab"));
+ var anim=go.GetComponent<Animator>();anim.runtimeAnimatorController=ctrl;anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;anim.applyRootMotion=false;anim.Rebind();anim.Update(0);
+ var dyn=go.GetComponent<HaldSecondaryMotion>();dyn.Bind();typeof(HaldSecondaryMotion).GetMethod("Start", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.Invoke(dyn,null);
+ var shield=go.GetComponentInChildren<HaldShield>();if(shield)shield.gameObject.SetActive(false);
+ var cam=new GameObject().AddComponent<Camera>();cam.orthographic=true;cam.orthographicSize=1.18f;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.18f,.24f,.29f);
+ var sun=new GameObject().AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=1.5f;sun.transform.rotation=Quaternion.Euler(30,145,0);RenderSettings.sun=sun;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;RenderSettings.ambientLight=Color.gray;
+ var skins=go.GetComponentsInChildren<SkinnedMeshRenderer>();var draws=skins.Select(sk=>{var ob=new GameObject("sample");ob.transform.SetParent(sk.transform,false);ob.AddComponent<MeshRenderer>().sharedMaterials=sk.sharedMaterials;sk.enabled=false;return ob.AddComponent<MeshFilter>().sharedMesh=new Mesh();}).ToArray();
+ var rt=new RenderTexture(512,512,24);cam.targetTexture=rt;var tex=new Texture2D(512,512,TextureFormat.RGB24,false);
+ string dest=Path.GetFullPath("capture009");Directory.CreateDirectory(dest);
+ var bones=Enumerable.Range(0,(int)HumanBodyBones.LastBone).Select(i=>anim.GetBoneTransform((HumanBodyBones)i)).Where(b=>b).ToArray();
+ Transform B(HumanBodyBones b)=>anim.GetBoneTransform(b);
+ var lh=B(HumanBodyBones.LeftHand);var rh=B(HumanBodyBones.RightHand);
+ var lu=B(HumanBodyBones.LeftUpperArm);var ru=B(HumanBodyBones.RightUpperArm);
+ var ll=B(HumanBodyBones.LeftLowerArm);var rl=B(HumanBodyBones.RightLowerArm);
+ int id=0;
+ void Shot(Vector3 from,Vector3 target){
+ cam.transform.position=target+from;cam.transform.LookAt(target);
+ if(id==0)cam.Render();cam.Render();RenderTexture.active=rt;tex.ReadPixels(new Rect(0,0,512,512),0,0);tex.Apply();File.WriteAllBytes(Path.Combine(dest,$"f{id++:D4}.png"),tex.EncodeToPNG());RenderTexture.active=null;}
+ shield=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(root+"Escudo/PF_Escudo_Hald.prefab"),go.transform,false).GetComponent<HaldShield>();shield.Bind();
+ foreach(var clip in clips){
+ int count=Mathf.RoundToInt(clip.length*30);Vector3[] first=null;float low=100,peak=0,seam=0,minBend=180;
+ for(int i=0;i<=count;i++){
+ anim.Play(clip.name,0,Mathf.Min(.99999f,i/(float)count));anim.Update(.00001f);dyn.Step(1f/30);shield.gameObject.SetActive(clip.name.Contains("Muro"));if(shield.gameObject.activeSelf)typeof(HaldShield).GetMethod("LateUpdate", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(shield,null);
+ float ground=100;var p=bones.Select(b=>b.position).ToArray();
+ if(i==0)first=p;
+ seam=p.Select((v,k)=>(v-first[k]).magnitude).Max();peak=Math.Max(peak,seam);
+ minBend=Mathf.Min(minBend,Vector3.Angle(lh.position-ll.position,ll.position-lu.position),Vector3.Angle(rh.position-rl.position,rl.position-ru.position));
+ for(int j=0;j<skins.Length;j++){skins[j].BakeMesh(draws[j]);var tr=skins[j].transform;
+ foreach(var v in draws[j].vertices)ground=Mathf.Min(ground,tr.TransformPoint(v).y);}
+ 
+ low=Mathf.Min(low,ground);if(clip.name.Contains("Huir"))Debug.Log($"STEP {i} {ground:F4}");
+ if(i<count)Shot(new Vector3(3,.8f,5),new Vector3(0,1,0));
+ }
+ Debug.Log($"RESULT {clip.name} count {count} low {low:F4} peak {peak:F4} seam {seam:F5} bend {minBend:F2}");
+ }
+ go.SetActive(false);
+ var actors=new Animator[20];var heads=new Transform[20];
+ var source=AssetDatabase.LoadAssetAtPath<GameObject>(root+"Hald_Physics.prefab");
+ var surfaces=new SkinnedMeshRenderer[20][];var baked=new Mesh[20][];
+ var poses=new float[20];var phase=new float[20];
+ for(int j=0;j<20;j++){
+ var unit=Object.Instantiate(source);unit.transform.position=new Vector3((j-9.5f)*1.05f,0,0);
+ var a=actors[j]=unit.GetComponent<Animator>();a.runtimeAnimatorController=ctrl;a.applyRootMotion=false;a.cullingMode=AnimatorCullingMode.AlwaysAnimate;a.Rebind();
+ heads[j]=a.GetBoneTransform(HumanBodyBones.Head);
+ surfaces[j]=unit.GetComponentsInChildren<SkinnedMeshRenderer>();baked[j]=surfaces[j].Select(sk=>{var ob=new GameObject("pose");ob.transform.SetParent(sk.transform,false);ob.AddComponent<MeshRenderer>().sharedMaterials=sk.sharedMaterials;sk.enabled=false;return ob.AddComponent<MeshFilter>().sharedMesh=new Mesh();}).ToArray();
+ phase[j]=HaldFormation.Phase(j);
+ }
+ rt=new RenderTexture(1600,320,24);cam.targetTexture=rt;tex=new Texture2D(1600,320,TextureFormat.RGB24,false);cam.orthographicSize=2.19f;
+ cam.transform.position=new Vector3(0,3.8f,10);cam.transform.LookAt(new Vector3(0,1,0));
+ for(int f=0;f<90;f++){
+ for(int j=0;j<20;j++){
+ var a=actors[j];var clip=clips[HaldFormation.Variant(j)];
+ a.Play(clip.name,0,Mathf.Repeat(phase[j]+f/(15f*clip.length),1));a.Update(.00001f);
+ poses[j]=heads[j].rotation.eulerAngles.y;
+ for(int k=0;k<surfaces[j].Length;k++)surfaces[j][k].BakeMesh(baked[j][k]);
+ }
+ if(f%15==0)Debug.Log($"ROW {f} actors {actors.Length} phases {phase.Distinct().Count()} distinct head yaw {poses.Select(x=>Mathf.RoundToInt(x)).Distinct().Count()}");
+ cam.Render();RenderTexture.active=rt;tex.ReadPixels(new Rect(0,0,1600,320),0,0);tex.Apply();File.WriteAllBytes(Path.Combine(dest,$"row{f:D3}.png"),tex.EncodeToPNG());RenderTexture.active=null;
+ }
+ }
+}

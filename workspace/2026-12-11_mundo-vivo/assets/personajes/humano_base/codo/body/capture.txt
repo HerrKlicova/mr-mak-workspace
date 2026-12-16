@@ -1,0 +1,32 @@
+   if(mode==1){
+    using var file=new BinaryWriter(File.Create(Path.Combine(folder,$"gait{f}.bin")));
+    foreach(int side in new[]{0,1}){
+     var end=End(side);var part=feet.Single(o=>o.sk.name.EndsWith(end));
+     void Put(V v){file.Write(v.x);file.Write(v.y);file.Write(v.z);}
+     foreach(var n in new[]{"UpperLeg","LowerLeg","Foot","Toes"})Put(bones[n+end].position);
+     file.Write(part.geo.vertexCount);foreach(var v in part.geo.vertices)Put(part.sk.transform.TransformPoint(v));
+    }
+   }
+   if(mode==0 && (f==70||f==0)){
+    using var file=new BinaryWriter(File.Create(Path.Combine(folder,$"neck{f}.bin")));
+    foreach(int m in new[]{3,Array.FindIndex(others,v=>v.sk.name.EndsWith("_Head"))+4}){
+     var mesh=m==3?all[m].mesh:others[m-4].geo;
+     file.Write(mesh.vertexCount);
+     foreach(var a in new[]{bindAll[m],mesh.vertices,mesh.normals})foreach(var v in a){file.Write(v.x);file.Write(v.y);file.Write(v.z);}
+     file.Write(mesh.triangles.Length);foreach(int i in mesh.triangles)file.Write(i);
+    }
+   }
+   if(preview&&f%10!=0)continue;
+   for(int view=0;view<(mode==1?3:2);view++){
+    V target=mode==0?new V(0,1.52f,0):mode==1?new V(0,view==0?.91f:view==1?.55f:.345f,0):new V(0,1.22f,.06f);
+    cam.orthographicSize=mode==0?.386f:mode==1?(view==0?1.02f:view==1?.64f:.555f):.69f;
+    var eye=view==0?new V(.35f,.2f,3):new V(3,.23f,.58f);
+    if(mode==2&&view==1)eye=new V(2,.62f,-2.8f);
+    if(mode==1&&view==2)eye=new V(3,0,0);
+    cam.transform.position=target+eye;cam.transform.LookAt(target);
+    if(f==0)cam.Render();cam.Render();RenderTexture.active=rt;img.ReadPixels(new Rect(0,0,size,size),0,0);img.Apply();
+    File.WriteAllBytes(Path.Combine(folder,$"anat{mode}{view}_{f:000}.png"),img.EncodeToPNG());
+   }
+  }
+ }
+}

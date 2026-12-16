@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "representation": "smplh",
+  "frames_file": "corrected_initial_flow-f03932823127-surface.npy",
+  "asset": "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\personajes\\humano_base\\trabajos\\Source\\recoger\\project\\flowhmr\\corrected_initial_flow-f03932823127-surface-asset.npz",
+  "source_size": 201555,
+  "source_mtime_ns": 1797243297599851700,
+  "model_size": 87259106,
+  "model_mtime_ns": 1797189179983746100
+}

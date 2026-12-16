@@ -1,0 +1,6 @@
+file '01_Arco.png'
+file '02_Ballesta.png'
+file '03_Fila.png'
+file '04_Muro.png'
+file '05_Vitorear.png'
+file '06_Huir.png'

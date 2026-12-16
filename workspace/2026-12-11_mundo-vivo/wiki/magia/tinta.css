@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+html[data-mak-report] body{padding:0;background:#101918;color:#d9d9c9;--mak-accent:#edbc7f;--mak-surface:#182625;--mak-border:#354643;--mak-muted:#9cbbb6;--gold:#edbc7f;--sea:#87dbd4;font-size:17px}
+#folio{max-width:1460px;margin:auto}
+#folio nav,#folio footer{padding:18px 5%;font-size:15px}
+nav,.choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#folio nav{gap:clamp(12px,2.4vw,36px)}
+#folio a{color:var(--sea);text-underline-offset:5px}
+#folio nav a{text-decoration:none;color:#f1ddbd}
+nav a:first-child{margin-right:auto;font:22px Georgia}
+#folio header{position:relative;background:#0b100f;border-radius:0}
+#folio img{display:block;width:100%;border:0;border-radius:0;max-height:none;object-fit:cover}
+header div{position:absolute;left:6%;top:50%;transform:translateY(-50%);pointer-events:none;text-shadow:0 2px 12px #080f0e}
+#folio h1,#folio h2,#folio h3,#folio blockquote,.lead,#folio header p{font:normal clamp(35px,4.4vw,66px)/1.07 Georgia,serif;color:#fff0d6;letter-spacing:-.03em;margin:19px 0}
+#folio h1{font-size:clamp(44px,6.6vw,104px);line-height:.96}
+#folio h2{border:0}
+#folio h3,#folio header p,#folio .lead{font-size:clamp(23px,2.25vw,33px);line-height:1.28}
+#folio .lead{margin:28px 0}
+#folio small,#folio b,#folio legend,#folio summary{color:var(--gold)}
+#folio small{font-size:15px;letter-spacing:.065em}
+#folio article{margin:auto;padding:clamp(40px,6vw,90px) 5%;max-width:1250px;border-bottom:1px solid #48544a}
+#folio article>p,#folio details p{max-width:74ch}
+#folio p{line-height:1.66}
+.pair,.book,.cols{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;margin:32px 0}
+#folio .pair img{min-height:320px;height:100%;object-position:center}
+.cols{grid-template-columns:repeat(3,1fr);align-items:start}
+#folio .wide{margin:26px 0}
+#folio blockquote{border:0;padding:24px 0;color:var(--sea);font-size:clamp(26px,3vw,42px);max-width:44ch}
+#folio button,#folio select,#folio input[type=number],#folio textarea{font:inherit;font-size:16px;background:#172423;border:1px solid #56706a;padding:11px 15px;color:#e4ebdf;border-radius:4px;max-width:100%;cursor:pointer;text-align:left}
+#folio button:hover,#folio button:focus-visible,#folio button[aria-pressed=true]{color:#102321;background:var(--sea);border-color:var(--sea)}
+#folio .reply{padding:12px 20px;border-left:2px solid var(--sea);background:#142322;color:#d2ede6}
+#folio details{border:0;border-top:1px solid #394945;padding:18px 0;background:none}
+summary{cursor:pointer}
+#folio .book{grid-template-columns:30% 1fr;background:#192725;align-items:start;padding:4%;border-block:1px solid #846d4c}
+#indice{display:grid;gap:6px}
+#folio #indice button{background:none;border:0;border-bottom:1px solid #49554b;border-radius:0;font:21px Georgia;min-height:56px}
+#folio #indice button[aria-pressed=true],#folio #indice button:hover{color:var(--gold);border-left:3px solid}
+#folio #ficha h3{font-size:36px}
+.linea{color:var(--sea)}
+#enlaces{margin-top:12px}
+#folio .choices label{font-size:14px;color:var(--sea)}
+#folio select,#folio input[type=number]{display:block;width:148px}
+#folio .choices{align-items:end}
+fieldset{border:0;border-top:1px solid #4b5c53;padding:10px 0 25px;margin:0;min-width:0}
+legend{font:23px Georgia;padding:0 14px 0 0}
+fieldset label{display:inline-block;margin:5px 25px 5px 0;cursor:pointer}
+input{accent-color:var(--sea)}
+#folio textarea{display:block;margin:20px 0;width:100%;height:220px;cursor:text;line-height:1.55}
+@media(max-width:850px){.pair,.cols{grid-template-columns:1fr;gap:12px}#folio .pair img{height:auto;min-height:0}#folio nav a:first-child{width:100%}#folio .book{grid-template-columns:1fr;gap:26px}#indice{grid-template-columns:1fr 1fr}#folio #indice button{font-size:18px}#folio header img{height:430px;object-position:58%}header div{top:auto;bottom:0;left:0;padding:70px 6% 6px;transform:none;width:100%;background:linear-gradient(transparent,#081410ee)}#folio h1 br{display:block}#folio h1 br:after{content:" "}#folio h1{font-size:43px;margin:6px 0}#folio header p{margin:8px 0;font-size:21px}#folio textarea{height:365px}}
+#folio img.wide{height:auto} #folio .pair img{aspect-ratio:16/9}
+
+#folio button:disabled{opacity:.52;cursor:default}#folio #rama,#folio #momento{margin-bottom:14px}#folio .reply{max-width:74ch;margin:20px 0}#folio article{scroll-margin:20px}
+
+#folio input[type=text],#folio input[type=search],#folio input[type=file]{font:inherit;font-size:16px;display:block;padding:11px;color:#e4ebdf;background:#172423;border:1px solid #56706a;border-radius:4px;width:100%;max-width:100%}
+#folio #inventar .choices{margin:16px 0}
+#folio .choices label{max-width:100%;min-width:0}
+#folio #inventar label,#folio #siglos label,#folio #indiceTotal label{flex:1 1 230px}
+#folio #inventar select,#folio #siglos select,#folio #indiceTotal select{width:100%}
+#folio #nodos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#folio #nodos button:nth-child(1),#folio #nodos button:nth-child(6){grid-column:1/-1;text-align:center;border-color:#c39263}
+#folio #nodos button:nth-child(n+7){font-size:15px}
+#folio #coincidencias button{margin:3px}
+#folio .reply{overflow-wrap:anywhere}
+#folio #jugar .choices{gap:16px}
+#folio #nodos button{overflow-wrap:anywhere;padding:10px}
+#folio #cronica{max-width:78ch}
+#folio #estilo details img{aspect-ratio:16/9}
+@media(max-width:520px){#folio #nodos button{font-size:14px}#folio #nodos button:nth-child(n+7){grid-column:1/-1}}

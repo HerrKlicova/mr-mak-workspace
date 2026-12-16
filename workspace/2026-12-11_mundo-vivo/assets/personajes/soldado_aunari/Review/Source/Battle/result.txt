@@ -1,0 +1,22 @@
+GRIP 20 SK_Aunari_Guantes_01 L=100 R=100
+GRIP 20 SK_Hald_Brazos_color L=100 R=100
+GRIP 85 SK_Aunari_Guantes_01 L=100 R=100
+GRIP 85 SK_Hald_Brazos_color L=100 R=100
+SKIRMISH 150 4,950001 16/16 0 0
+GRIP 153 SK_Aunari_Guantes_01 L=100 R=100
+GRIP 153 SK_Hald_Brazos_color L=100 R=100
+SKIRMISH 300 9,95002 16/16 0 0
+SKIRMISH 450 14,95004 14/15 3 0
+SKIRMISH 600 19,94998 10/12 10 0
+SKIRMISH 750 24,74991 0/9 15 8
+RELEASE 15/15
+gana 1 en 25 s · bando 0: 16 (5 muertos, 3 heridos, 8 huidos) · bando 1: 16 (1 muertos, 6 heridos, 0 huidos)
+RESULT Aunari=16 Hald=16 down=15 routed=8 winner=1 frames=802
+FINGERS soldado_aunari/PF_Aunari_TPose 0 travel=0,1369202
+FINGERS soldado_aunari/PF_Aunari_TPose 1 travel=0,1368301
+HAND PASS soldado_aunari/PF_Aunari_TPose
+FINGERS soldado_hald/Hald_Physics 0 travel=0,1387305
+FINGERS soldado_hald/Hald_Physics 1 travel=0,1387305
+HAND PASS soldado_hald/Hald_Physics
+HAND PASS humano_base/PF_Humano
+HAND PASS humano_base/PF_Humana

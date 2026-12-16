@@ -1,0 +1,9 @@
+# Ascua de Hald
+
+Open the two .blend files directly in Blender 5.2.1 or later. Compare the pairs in manual/comparison.png. Tripo is on the left. Both use a one-metre review height, Z up, a front camera on negative Y and a central origin. The rear and depth are interpretations of a single image. No rig, engine attachment or final PBR material is included.
+
+- tripo/Ascua_P2.fbx is the untouched Smart Mesh P2.0 export. The source request specified 1,200 quad faces, standard 2K color and no PBR. The Blender copy is reoriented for review and has the image packed. Its 1,309 vertices form 1,118 quads and 266 triangles. Across seven shells 114 edges have one adjacent face. Keep the original intact.
+- manual/Ascua_Manual.blend contains ten independently authored parts with a shared MarsoUV atlas. It has 680 vertices, 660 quads and no open edges. Use a joined working copy for Marso after approval. Keep the original parts for edits.
+- The front outline was visually checked against ascua.png. A manually traced exterior separates dark leather and reflections from the gradient background for the overlay. Clay, wire, gloss and joint views show the intended contacts. The wrap is deliberately slanted. The two amber and two bezel pieces were reviewed by eye for density. The checker and stretch views show localized tip distortion. No atlas conflicts were detected.
+
+The PNG and prompt are the approved source. The build scripts use Blender's Python in background mode. Run them on a copy because they replace generated outputs. Run tripo/inspect_p2.py, then manual/build.py, then manual/compare.py. The manual builder requires the installed marso-blender-asset, marso-blender-uv and marso-blender-reference helper scripts under the user's .agents/skills folder. Opening the saved assets requires none of those helpers.

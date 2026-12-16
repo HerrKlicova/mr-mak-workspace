@@ -1,0 +1,42 @@
+{
+  "albedo": [
+    [
+      4096,
+      4096
+    ],
+    "sRGB",
+    "5535a842230c45bd70dd081fbb0ddf4a7ee3f610aa16af7e120c900c209dc960"
+  ],
+  "ior": [
+    [
+      4096,
+      4096
+    ],
+    "Non-Color",
+    "19336547b0d5af9f8133b641f8df84874b9cebc1d5185ed67963c96357e77006"
+  ],
+  "metallic": [
+    [
+      4096,
+      4096
+    ],
+    "Non-Color",
+    "2ba078aff288880ec76a529132b8042da8dfdada9275005ab88742f68b42f4e3"
+  ],
+  "normal": [
+    [
+      4096,
+      4096
+    ],
+    "Non-Color",
+    "8c4d655cb29b0801c299e10041658b28f0d864a44d891079c4371d7360d0474a"
+  ],
+  "roughness": [
+    [
+      4096,
+      4096
+    ],
+    "Non-Color",
+    "1e445985797e6d5d06454e9615caf5d20b259e59d5c3ac46c3289cf81b7b9995"
+  ]
+}

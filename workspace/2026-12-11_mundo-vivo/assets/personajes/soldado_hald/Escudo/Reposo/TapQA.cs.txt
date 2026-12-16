@@ -1,0 +1,74 @@
+using UnityEngine;
+using UnityEditor;
+using MV.Juego;
+using System.Linq;
+using System.IO;
+using Object=UnityEngine.Object;
+public static class TapQA {
+ public static void Run(){
+ 
+ var floor=GameObject.CreatePrimitive(PrimitiveType.Cube);
+ floor.transform.position=Vector3.down*.5f;floor.transform.localScale=new Vector3(30,1,30);
+ floor.GetComponent<Renderer>().sharedMaterial=new Material(Shader.Find("Standard")){color=new Color(.18f,.17f,.155f)};
+ var parent=new GameObject("player");parent.transform.position=Vector3.up*.04f;
+ Physics.SyncTransforms();
+ var mov=parent.AddComponent<MovimientoJugador>();
+ var go=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Models/Hald_Physics.prefab"),parent.transform,false);
+ var anim=go.GetComponent<Animator>();
+ anim.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animacion/Hald_Locomocion.controller");
+ anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;anim.applyRootMotion=false; anim.Rebind();anim.Update(0);
+ var dyn=go.GetComponent<HaldSecondaryMotion>();
+ var socket=System.Array.Find(go.GetComponentsInChildren<Transform>(true),x=>x.name=="Socket_Arma_R");
+ var item=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Ascua/PF_Ascua_Hald.prefab"),socket,false);
+ item.transform.localRotation=new Quaternion(0,-.7071068f,-.7071068f,0);
+ var mat=new Material(Shader.Find("Standard")){mainTexture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Ascua/T_Ascua_Albedo.png")};
+ foreach(var r in item.GetComponentsInChildren<Renderer>()) r.sharedMaterial=mat;
+ var mf=item.GetComponentInChildren<MeshFilter>();
+ var impItem=(ModelImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(mf.sharedMesh));
+ if(!impItem.isReadable){impItem.isReadable=true;impItem.SaveAndReimport();}
+ var itemVerts=mf.sharedMesh.vertices;
+ var right=anim.GetBoneTransform(HumanBodyBones.RightHand);
+ Debug.Log("ITEM socket "+socket.parent.name+" right "+right.name+" "+right.InverseTransformPoint(socket.position).ToString("F4")+" local pose "+right.InverseTransformDirection(socket.forward)+" mesh "+item.GetComponentInChildren<MeshFilter>().sharedMesh.bounds);
+ dyn.Bind();dyn.SendMessage("Start");var prop=go.GetComponentInChildren<HaldShield>();prop.Bind();dyn.Bind();
+ var ah=go.AddComponent<AnimacionHald>();ah.movimiento=mov;ah.ajustes=ScriptableObject.CreateInstance<AjustesP1>();
+ ah.ajustes.suavizadoAnimacion=.08f;
+ ah.clips=anim.runtimeAnimatorController.animationClips;
+ ah.alturas=ah.clips.Select(c=>c.name=="A_Humano_Andar"?.0555f:c.name=="A_Hald_Reposo"?-.004f:(c.name=="A_Humano_Correr"||c.name=="A_Humano_Esprint"?.002f:0f)).ToArray();
+ ah.SendMessage("Awake");
+ var cam=new GameObject("QA").AddComponent<Camera>();cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.36f,.42f,.44f);cam.orthographic=true;
+ var sun=new GameObject("Key").AddComponent<Light>();sun.type=LightType.Directional;sun.transform.rotation=Quaternion.Euler(38,150,0);
+ RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;RenderSettings.ambientLight=Color.gray;
+ var skins=go.GetComponentsInChildren<SkinnedMeshRenderer>();
+ var draws=skins.Select(r=>{var ob=new GameObject("sample");ob.transform.SetParent(r.transform,false);ob.AddComponent<MeshRenderer>().sharedMaterials=r.sharedMaterials;r.enabled=false;return ob.AddComponent<MeshFilter>().sharedMesh=new Mesh();}).ToArray();
+ int boot=System.Array.FindIndex(skins,r=>r.name.Contains("Botas"));
+ for(int warm=0;warm<45;warm++){ah.SendMessage("Update");anim.Update(1f/60);ah.SendMessage("LateUpdate");dyn.Step(1f/60);prop.SendMessage("LateUpdate");}
+ var head=anim.GetBoneTransform(HumanBodyBones.Head);
+ var ankle=anim.GetBoneTransform(HumanBodyBones.LeftFoot);
+ var neck=anim.GetBoneTransform(HumanBodyBones.Neck);
+ var hips=anim.GetBoneTransform(HumanBodyBones.Hips);
+ foreach(int fps in new[]{30,60,120}){
+ float dt=1f/fps;
+ AnimacionHald.testDelta=dt;
+ foreach(var moves in new[]{new[]{.83f,0f},new[]{3.05f,0f},new[]{.83f,3.05f,.83f,0f},new[]{3.05f,0f,3.05f,0f},new[]{4.35f,0f}}){
+ float maxAngle=0,maxDelta=0,maxStep=0;bool shortTap=moves.Length==4&&moves[1]==0;
+ for(int i=0;i<moves.Length;i++){
+ float speed=moves[i];float duration=i==moves.Length-1?.8f:shortTap&&i<2?.085f:.73f;
+ for(int f=0;f<Mathf.RoundToInt(duration*fps);f++){
+ var last=head.position;var prev=ankle.position;var facing=socket.rotation;
+ mov.VelocidadPlano=Vector3.MoveTowards(mov.VelocidadPlano,Vector3.forward*speed,(speed>0?30:40)*dt);
+ ah.SendMessage("Update");anim.Update(dt);ah.SendMessage("LateUpdate");dyn.Step(dt);prop.SendMessage("LateUpdate");
+ if(i==0 && f==0)continue;
+ maxDelta=Mathf.Max(maxDelta,(last-head.position).magnitude);
+ maxStep=Mathf.Max(maxStep,(prev-ankle.position).magnitude);
+ maxAngle=Mathf.Max(maxAngle,Quaternion.Angle(facing,socket.rotation));
+ }
+ }
+ var d=neck.position-hips.position;
+ float tilt=Mathf.Atan2(d.z,d.y)*Mathf.Rad2Deg;
+ Debug.Log($"TAP {fps} {string.Join("/",moves)} head {maxDelta} ankle {maxStep} prop {maxAngle} tilt {tilt} {ah.Estado}");
+ if(!float.IsFinite(maxDelta)||Mathf.Abs(tilt)>1||!anim.GetCurrentAnimatorStateInfo(0).IsName("Reposo")||anim.IsInTransition(0))throw new System.Exception("return");
+ }
+ }
+ Debug.Log("TAP PASS");
+ }
+}

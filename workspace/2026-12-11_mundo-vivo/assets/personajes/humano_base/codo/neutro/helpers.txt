@@ -1,0 +1,141 @@
+ static int selected=190;
+ static Transform otherElbow; static float sideSign=1;
+ static Piece[] leftParts;
+ static Q leftLower,leftPalm;
+ static V ls,le,lw;
+ static MeshRenderer Create(out Mesh mesh){
+  var g=new GameObject("Integrated");mesh=new Mesh();g.AddComponent<MeshFilter>().sharedMesh=mesh;return g.AddComponent<MeshRenderer>();
+ }
+ static Mesh[] xr=new Mesh[3]; static MeshRenderer[] vis=new MeshRenderer[3];
+ static void Left(HumanWorkPose hands,(SkinnedMeshRenderer sk,Mesh geo)[] others){
+  var A=all;var P=pieces;var right=arm;var l0=lower0;var h0=hand0;var s0=shoulder0;var e0=elbow0;var w0=wrist0;
+  arm=hands.left;sideSign=-1;all=leftParts;pieces=all.Take(2).ToArray();
+  shoulder0=ls;elbow0=le;wrist0=lw;lower0=leftLower;hand0=leftPalm;
+  var torso=A[3].mesh.vertices;var tn=A[3].mesh.normals;
+  foreach(var p in all){p.Bake();p.mesh.vertices=p.pos;p.rend.enabled=false;}
+  Apply();Refine(true);
+  for(int j=0;j<3;j++){
+   var g=others.First(z=>z.sk==all[j].skin);
+   var tr=g.sk.transform;
+   g.geo.vertices=all[j].mesh.vertices.Select(v=>tr.InverseTransformPoint(v)).ToArray();
+   g.geo.normals=all[j].mesh.normals.Select(v=>tr.InverseTransformDirection(v)).ToArray();
+  }
+  var u=all[3].mesh.vertices;var n=all[3].mesh.normals;
+  for(int j=0;j<u.Length;j++)if(all[3].rest[j].x<-.061f){torso[j]=u[j];tn[j]=n[j];}
+  A[3].mesh.vertices=torso;A[3].mesh.normals=tn;
+  arm=right;all=A;pieces=P;lower0=l0;hand0=h0;shoulder0=s0;elbow0=e0;wrist0=w0;sideSign=1;
+ }
+ static V LoadOffset(int f){switch(f){case 2:return new V(0.37440002f,-0.72000003f,0.00000000f);case 4:return new V(0.37440002f,-0.72000003f,0.00000000f);case 6:return new V(0.37440002f,-0.72000003f,0.00000000f);case 8:return new V(0.37440002f,-0.72000003f,0.00000000f);case 10:return new V(0.37440002f,-0.72000003f,0.00000000f);case 12:return new V(0.37440002f,-0.72000003f,0.00000000f);case 14:return new V(0.37440002f,-0.72000003f,0.00000000f);case 16:return new V(0.37440002f,-0.72000003f,0.00000000f);case 18:return new V(0.37440002f,-0.72000003f,0.00000000f);case 20:return new V(0.37440002f,-0.72000003f,0.00000000f);case 22:return new V(0.37440002f,-0.72000003f,0.00000000f);case 24:return new V(0.37440002f,-0.72000003f,0.00000000f);case 26:return new V(0.37440002f,-0.72000003f,0.00000000f);case 28:return new V(0.37440002f,-0.72000003f,0.00000000f);case 30:return new V(0.37440002f,-0.72000003f,0.00000000f);case 32:return new V(0.37440002f,-0.72000003f,0.00000000f);case 34:return new V(0.37440002f,-0.72000003f,0.00000000f);case 36:return new V(0.37440002f,-0.72000003f,0.00000000f);case 38:return new V(0.37440002f,-0.72000003f,0.00000000f);case 40:return new V(0.37440002f,-0.72000003f,0.00000000f);case 42:return new V(0.37440002f,-0.72000003f,0.00000000f);case 44:return new V(0.37440002f,-0.72000003f,0.00000000f);case 46:return new V(0.37440002f,-0.72000003f,0.00000000f);case 48:return new V(0.37440002f,-0.72000003f,0.00000000f);case 50:return new V(0.37440002f,-0.72000003f,0.00000000f);case 52:return new V(0.37440002f,-0.72000003f,0.00000000f);case 54:return new V(0.37440002f,-0.72000003f,0.00000000f);case 56:return new V(0.37440002f,-0.72000003f,0.00000000f);case 58:return new V(0.37440002f,-0.72000003f,0.00000000f);case 60:return new V(0.37440002f,-0.72000003f,0.00000000f);case 62:return new V(0.37440002f,-0.72000003f,0.00000000f);case 64:return new V(0.37440002f,-0.72000003f,0.00000000f);case 66:return new V(0.37440002f,-0.72000003f,0.00000000f);case 68:return new V(0.37440002f,-0.72000003f,0.00000000f);case 70:return new V(0.37440002f,-0.72000003f,0.00000000f);case 72:return new V(0.37440002f,-0.72000003f,0.00000000f);case 74:return new V(0.37440002f,-0.72000003f,0.00000000f);case 76:return new V(0.37440002f,-0.72000003f,0.00000000f);case 78:return new V(0.37440002f,-0.72000003f,0.00000000f);case 80:return new V(0.37440002f,-0.72000003f,0.00000000f);case 82:return new V(0.37440002f,-0.72000003f,0.00000000f);case 84:return new V(0.37440002f,-0.72000003f,0.00000000f);case 86:return new V(0.37440002f,-0.72000003f,0.00000000f);case 88:return new V(0.37440002f,-0.72000003f,0.00000000f);case 90:return new V(0.37440002f,-0.72000003f,0.00000000f);case 92:return new V(0.37440002f,-0.72000003f,0.00000000f);case 94:return new V(0.37440002f,-0.72000003f,0.00000000f);case 96:return new V(0.37440002f,-0.72000003f,0.00000000f);case 98:return new V(0.37440002f,-0.72000003f,0.00000000f);case 100:return new V(0.37440002f,-0.72000003f,0.00000000f);case 102:return new V(0.37265086f,-0.71663618f,0.00000000f);case 104:return new V(0.36759496f,-0.70691335f,0.00000000f);case 106:return new V(0.35951984f,-0.69138432f,0.00000000f);case 108:return new V(0.34871328f,-0.67060226f,0.00000000f);case 110:return new V(0.33546233f,-0.64512002f,0.00000000f);case 112:return new V(0.32005513f,-0.61549056f,0.00000000f);case 114:return new V(0.30277872f,-0.58226687f,0.00000000f);case 116:return new V(0.28392100f,-0.54600191f,0.00000000f);case 118:return new V(0.26376939f,-0.50724864f,0.00000000f);case 120:return new V(0.24261117f,-0.46655995f,0.00000000f);case 122:return new V(0.22073424f,-0.42448896f,0.00000000f);case 124:return new V(0.19842601f,-0.38158846f,0.00000000f);case 126:return new V(0.17597401f,-0.33841145f,0.00000000f);case 128:return new V(0.15366566f,-0.29551101f,0.00000000f);case 130:return new V(0.13178873f,-0.25344002f,0.00000000f);case 132:return new V(0.11063075f,-0.21275127f,0.00000000f);case 134:return new V(0.09047902f,-0.17399800f,0.00000000f);case 136:return new V(0.07162118f,-0.13773310f,0.00000000f);case 138:return new V(0.05434489f,-0.10450947f,0.00000000f);case 140:return new V(0.03893757f,-0.07488012f,0.00000000f);case 142:return new V(0.02568686f,-0.04939783f,0.00000000f);case 144:return new V(0.01488012f,-0.02861559f,0.00000000f);case 146:return new V(0.00680506f,-0.01308680f,0.00000000f);case 148:return new V(0.00174916f,-0.00336397f,0.00000000f);default:return V.zero;}}
+ static void Fit(int id,Mesh fore,V[] bind,Transform local,V wrist,Q rot,Material skin,Material[] materials,int frame){
+  bool tool=id==2;
+  if(!vis[id])vis[id]=Create(out xr[id]);
+  var m=xr[id];m.Clear();int sign=id==1?-1:1;
+  using var reader=new BinaryReader(File.OpenRead(Path.Combine(folder,(id==0?"right"+selected:id==1?"left":"tool"+selected)+"xr.bin")));
+  int count=reader.ReadInt32();
+  var points=new List<V>();var cols=new List<Vector4>();var texcoords=new List<Vector2>();
+  var tint=new Vector4(.665f,.354f,.183f,1);
+  V Map(V v)=>wrist+rot*new V(sign*(v.x-.012f),v.y,v.z);
+  for(int i=0;i<count;i++){
+   V q=new V(reader.ReadSingle(),reader.ReadSingle(),reader.ReadSingle());
+   float a=1-S(.021f,.06f,q.x);
+   if(!tool){q.z*=1+.12f*a;q.y*=1+.125f*a;}
+   if(tool){
+     var axis=new V(.14145f,.06782f,1).normalized;
+     var origin=new V(.026f+.97f*.07293f,-.97f*.028625f,0);
+     if(selected<150){var dt=LoadOffset(selected);origin+=dt;}
+     var delta=q-origin;
+     if(V.Dot(delta,axis)>.20f && V.ProjectOnPlane(delta,axis).magnitude>.024f)q=origin+Q.AngleAxis(66.3f,axis)*delta;
+   }
+   points.Add(Map(q));cols.Add(tint);
+  }
+  int[] Read(int k=1)=>Enumerable.Range(0,k*reader.ReadInt32()).Select(i=>reader.ReadInt32()).ToArray();
+  var tri=Read(3);var group=Read();var loop=Read();
+  int uvn=reader.ReadInt32();for(int i=0;i<uvn;i++)texcoords.Add(new Vector2(reader.ReadSingle(),reader.ReadSingle()));
+  var faces=new List<int>();var iron=new List<int>();
+  for(int i=0;i<group.Length;i++){
+   var list=tool && group[i]==1?iron:faces;
+   for(int j=0;j<3;j++){
+    int k=tri[i*3+(sign==1?j:2-j)];list.Add(k);
+    if(!tool && group[i]==1)cols[k]=new Vector4(.80f,.475f,.32f,1);
+   }
+  }
+  if(tool){
+   m.vertices=points.ToArray();m.uv=texcoords.ToArray();m.subMeshCount=2;m.SetTriangles(faces,0);m.SetTriangles(iron,1);m.RecalculateNormals();m.RecalculateBounds();vis[id].sharedMaterials=materials;return;
+  }
+  var fv=fore.vertices;var fn=fore.normals;
+  var fc=new List<Vector4>();fore.GetUVs(1,fc);
+  var ring=new Dictionary<Vector3Int,List<int>>();
+  for(int i=0;i<fv.Length;i++){
+   var x=sign*bind[i].x-.824f;if(x<-.164f)continue;
+   V world=local?local.TransformPoint(fv[i]):fv[i];
+   V q=Q.Inverse(rot)*(world-wrist);
+   var t=S(-.062f,0,x);
+   {
+    V axis=(wrist-(id==0?arm.lower.position:otherElbow.position)).normalized;
+    V outer=rot*V.up,thumb=sign*V.Cross(axis,outer).normalized;
+    V offset=world-wrist;
+    float along=V.Dot(offset,axis);
+    float amount=S(-.164f,-.062f,x);
+    float taper=S(-.169f,0,x);
+    float yc=.010f*S(-.19f,-.09f,x)*(1-S(-.07f,0,x));
+    float zc=-.012f*S(-.175f,-.08f,x)*(1-S(-.070f,0,x));
+    float y=V.Dot(offset,outer)-yc,z=V.Dot(offset,thumb)-zc;
+    float ang=Atan2(z/.041f,y/.032f);
+    float axial=Lerp(along,x,amount*.94f)-.008f*taper;
+    float ry=Lerp(.042f,.026f,taper);
+    float rz=Lerp(.048f,.037f,taper);
+    float fade=1-S(-.155f,0,x);
+    float u=Lerp(V.Dot(offset,outer),ry*Cos(ang)+.006f*fade,amount);
+    float v1=Lerp(V.Dot(offset,thumb),rz*Sin(ang)-.006f*fade,amount);
+    V shaped=wrist+axis*axial+outer*u+thumb*v1;
+    q=Q.Inverse(rot)*(shaped-wrist);
+   }
+   var k=S(-.062f,-.003f,x);
+   fc[i]=Vector4.Lerp(fc[i],tint,k);
+   fc[i]=new Vector4(fc[i].x,fc[i].y,fc[i].z,Max(fc[i].w,k));
+   V v=wrist+rot*q;
+   fv[i]=local?local.InverseTransformPoint(v):v;
+   if(Abs(x)<.0001f){
+    var key=Vector3Int.RoundToInt(bind[i]*100000);
+    if(!ring.ContainsKey(key))ring[key]=new List<int>();ring[key].Add(i);
+   }
+  }
+  var seam=new Dictionary<int,List<int>>();
+  foreach(var pair in ring){
+   var i=pair.Value.First();seam.Add(points.Count,pair.Value);
+   points.Add(local?local.TransformPoint(fv[i]):fv[i]);cols.Add(tint);texcoords.Add(fore.uv[i]);
+  }
+  float Angle(int k){var v=Q.Inverse(rot)*(points[k]-wrist);return Atan2(v.z,v.y);}
+  var a1=seam.Keys.OrderBy(Angle).ToArray();var b1=loop.OrderBy(Angle).ToArray();
+  int aidx=0,bidx=0;
+  while(aidx<a1.Length||bidx<b1.Length){
+   int i=a1[aidx%a1.Length],j=b1[bidx%b1.Length];
+   float Next(int[] z,int at)=>at>=z.Length?100:at+1==z.Length?Angle(z[0])+2*PI:Angle(z[at+1]);
+   int k=Next(a1,aidx)<Next(b1,bidx)?a1[++aidx%a1.Length]:b1[++bidx%b1.Length];
+   var outward=V.ProjectOnPlane(points[i]-wrist,rot*V.right);
+   if(V.Dot(V.Cross(points[j]-points[i],points[k]-points[i]),outward)<0)(j,k)=(k,j);
+   faces.AddRange(new[]{i,j,k});
+  }
+  m.vertices=points.ToArray();m.uv=texcoords.ToArray();m.triangles=faces.ToArray();m.RecalculateNormals();
+  fore.vertices=fv;fore.RecalculateNormals();var fn2=fore.normals;
+  var ns=m.normals;float gap=0;
+  foreach(var kv in seam){
+   V normal=ns[kv.Key];
+   foreach(int i in kv.Value)normal+=local?local.TransformDirection(fn2[i]):fn2[i];
+   V direct=Q.Inverse(rot)*(points[kv.Key]-wrist);
+   ns[kv.Key]=V.Lerp(normal.normalized,rot*new V(.11f*sign,direct.y/.000729f,direct.z/.001681f).normalized,.72f).normalized;
+   foreach(int i in kv.Value){
+    fn[i]=local?local.InverseTransformDirection(ns[kv.Key]):ns[kv.Key];
+    gap=Max(gap,V.Distance(points[kv.Key],local?local.TransformPoint(fv[i]):fv[i]));
+   }
+  }
+  foreach(int i in loop){
+   var direct=Q.Inverse(rot)*(points[i]-wrist);
+   ns[i]=V.Lerp(ns[i],rot*new V(0,direct.y/.000625f,direct.z/.001521f).normalized,.70f).normalized;
+  }
+  for(int i=0;i<fn.Length;i++)if(Abs(bind[i].x)<.8239f)fn[i]=V.Slerp(fn[i],fn2[i],S(.66f,.80f,Abs(bind[i].x))*.82f);
+  fore.SetUVs(1,fc);fore.normals=fn;fore.RecalculateBounds();m.normals=ns;m.SetUVs(1,cols);m.RecalculateBounds();vis[id].sharedMaterial=skin;
+  Debug.Log(FormattableString.Invariant($"XRJOIN {id} {frame} {ring.Count} {gap*1000:F6}"));
+ }
+
+

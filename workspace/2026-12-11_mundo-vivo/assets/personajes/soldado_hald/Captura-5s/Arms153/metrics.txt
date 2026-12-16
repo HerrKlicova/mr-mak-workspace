@@ -1,0 +1,15 @@
+poses (860, 6) max delta [0. 0. 0. 0. 0. 0.]
+ArcoTensar peak step 0.124 24 seam 0.6323
+ArcoApuntar peak step 0.003 24 seam 0.0
+ArcoSoltar peak step 0.05 42 seam 0.6173
+BallestaRecargar peak step 0.061 57 seam 0.0471
+FilaA peak step 0.014 65 seam 0.0
+FilaB peak step 0.013 75 seam 0.0
+FilaC peak step 0.006 92 seam 0.0
+MuroEntrar peak step 0.031 19 seam 0.3864
+MuroMantener peak step 0.002 3 seam 0.0009
+Vitorear peak step 0.13 72 seam 0.0404
+Huir peak step 0.182 7 seam 0.0
+ArcoTensar ArcoApuntar 0.0
+ArcoApuntar ArcoSoltar 0.0
+MuroEntrar MuroMantener 0.0

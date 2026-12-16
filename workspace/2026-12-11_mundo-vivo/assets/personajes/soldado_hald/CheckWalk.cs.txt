@@ -1,0 +1,56 @@
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
+using System.Linq;
+using System.Collections.Generic;
+using System.IO;
+public static class CheckWalk {
+ public static void Run(){
+ var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Hald/Hald_Physics.prefab"));
+ var anim=go.GetComponent<Animator>();
+ var path="Assets/Hald/A_Humano_Andar_GVHMR_QA.fbx";
+ var imp=(ModelImporter)AssetImporter.GetAtPath(path);
+ imp.preserveHierarchy=true;imp.animationType=ModelImporterAnimationType.Human;imp.avatarSetup=ModelImporterAvatarSetup.CopyFromOther;imp.sourceAvatar=anim.avatar;
+ imp.animationCompression=ModelImporterAnimationCompression.Off;
+ imp.SaveAndReimport();
+ var clips=imp.defaultClipAnimations;
+ foreach(var c in clips){c.loopTime=true;c.lockRootRotation=true;c.lockRootHeightY=true;c.lockRootPositionXZ=true;c.keepOriginalOrientation=true;c.keepOriginalPositionY=true;c.keepOriginalPositionXZ=true;}
+ imp.clipAnimations=clips;imp.SaveAndReimport();
+ var clip=AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().First(c=>!c.name.StartsWith("__"));
+ Debug.Log("WALK "+clip.length+" "+clip.humanMotion+" "+clip.frameRate+" "+clip.isLooping);
+ anim.applyRootMotion=false;anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+ var graph=PlayableGraph.Create("QA");
+ graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+ var pl=AnimationClipPlayable.Create(graph,clip);pl.SetApplyFootIK(false);
+ var output=AnimationPlayableOutput.Create(graph,"Pose",anim);output.SetSourcePlayable(pl);
+ graph.Play();
+ var motion=go.GetComponent<HaldSecondaryMotion>();motion.Bind();
+ var bones=go.GetComponentsInChildren<Transform>().Where(t=>t.name.StartsWith("DYN_")).ToArray();
+ var rest=bones.Select(b=>b.localRotation).ToArray();
+ var peak=new float[bones.Length];
+ var dyn=new List<string>();
+ var tracks=new List<string>();
+ var feet=new[]{anim.GetBoneTransform(HumanBodyBones.LeftFoot),anim.GetBoneTransform(HumanBodyBones.RightFoot)};
+ for(int i=0;i<127;i++){
+  pl.SetTime(i/30.0);graph.Evaluate(0);
+  go.transform.position=Vector3.forward*(i*.015f);
+  for(int j=0;j<bones.Length;j++) bones[j].localRotation=rest[j];
+  var initial=bones.Select((b,j)=>b.parent.rotation*rest[j]).ToArray();
+  motion.Step(1f/30);
+  for(int j=0;j<bones.Length;j++)peak[j]=Mathf.Max(peak[j],Quaternion.Angle(rest[j],bones[j].localRotation));
+  if(i>=84){
+   foreach(var b in bones){
+    var q=b.rotation*Quaternion.Inverse(initial[System.Array.IndexOf(bones,b)]);
+    dyn.Add(System.FormattableString.Invariant($"{i-84} {b.name} {q.x} {q.y} {q.z} {q.w}"));
+   }
+   tracks.Add((i-84)+" "+string.Join(" ",feet.Select(b=>b.position.ToString("F4"))));
+   if(i%10==0)Debug.Log("WALK "+tracks.Last());
+  }
+ }
+ Debug.Log("WALK "+string.Join(" ",bones.Select((b,j)=>b.name+"="+peak[j].ToString("F1"))));
+ File.WriteAllLines("walk.txt",tracks);
+ File.WriteAllLines("dynamic.txt",dyn);
+ graph.Destroy();
+ }
+}

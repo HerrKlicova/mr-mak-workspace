@@ -1,0 +1,7 @@
+A_Humano_Andar XYZ mm [69.2 50.6 12. ] roll yaw chest deg [ 6.3 17.6  8.6] knee/hand -0.99
+A_Humano_Correr XYZ mm [65.8 77.8 23.9] roll yaw chest deg [ 8.6 27.4 38.7] knee/hand -0.98
+A_Humano_Esprint XYZ mm [65.8 77.6 23.9] roll yaw chest deg [ 8.5 26.9 43.8] knee/hand -0.99
+A_Humano_GuardiaAdelante XYZ mm [100.   35.9  17.8] roll yaw chest deg [ 8.3 19.3 13.6] knee/hand -0.86
+A_Humano_GuardiaAtras XYZ mm [100.   35.9  17.8] roll yaw chest deg [ 8.3 20.9  8.2] knee/hand -0.97
+A_Humano_GuardiaDerecha XYZ mm [133.8  50.   24. ] roll yaw chest deg [ 9.4 13.2  5.9] knee/hand 0.01
+A_Humano_GuardiaIzquierda XYZ mm [133.8  50.   24. ] roll yaw chest deg [ 9.4 13.2  6.5] knee/hand -0.19

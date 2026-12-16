@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" data-mak-report="document" data-mak-theme="custom">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vareth V · Fuego y escarcha</title>
+<link rel="stylesheet" href="../../../_shared/report.css"><script defer src="../../../_shared/report.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a101b;color:#f7ecd5;font:15px/1.5 system-ui}
+#review{max-width:min(1240px,121vh);margin:auto;padding:16px}
+header,nav,.controls,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:12px}
+small{font:600 11px system-ui;letter-spacing:.13em;text-transform:uppercase;color:#daa970}
+button,a{color:#d7deea;background:#141d2a;border:1px solid #334053;border-radius:4px;padding:10px 14px;font:inherit;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],button:hover,a:hover{color:var(--tone,#ffd299);border-color:currentColor}
+nav button{flex:1;white-space:nowrap}nav button:nth-child(2){--tone:#ff9952}nav button:nth-child(3){--tone:#6eeaff}nav button:nth-child(4){--tone:#71ffcd}
+#review img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:zoom-in}
+input{flex:1;min-width:80px;accent-color:#e4b174}output{font-variant-numeric:tabular-nums;color:#c5cfdd}
+#review h1{font:normal clamp(24px,3vw,34px) Georgia;margin:18px 0 6px;color:#fae3c3}
+#review p{color:#c7cfdf;margin:0 0 12px;max-width:83ch}
+footer{padding:10px 0;font-size:13px;color:#b9c3cf}
+@media(max-width:650px){#review{padding:10px}button,a{padding:8px;font-size:13px}nav{gap:4px}small{font-size:10px}header{gap:4px}output{font-size:13px}}
+</style>
+<main id="review">
+<header><small>Mundo Vivo &nbsp; / &nbsp; Vareth</small><small>Unity 6.7 · Estudio 05</small></header>
+<nav><button>Las tres</button><button>Ascua</button><button>Marea</button><button>Luto</button><button>A distancia</button></nav>
+<img id="frame" width="1920" height="1080" style="height:auto" alt="Los tres impactos de magia en Unity" >
+<div class="controls"><button id="run">Reproducir</button><input id="line" aria-label="Fotograma" type="range" min="0" max="113" value="30"><output></output><button id="rate">× 1</button></div>
+<h1></h1><p id="desc"></p>
+<div class="controls"><button id="compare">Ver versión IV</button><button id="hit">Impacto</button><button id="peak">Volumen</button><button id="end">Disipación</button><a id="download" download>Guardar imagen</a></div>
+<section style="margin-top:16px"><small>Instantes de revisión</small><div class="controls" style="margin-top:8px">
+<button id="ignite">Ascua · 0,17 s</button><button id="embers">Ascua · 2,07 s</button><button id="frost">Marea · 0,43 s</button><button id="fog">Marea · 3,17 s</button></div>
+<p style="margin-top:12px">El botón de comparación conserva el instante elegido. La escena está aislada del combate. Las mediciones de rendimiento del estudio IV no se han repetido aquí.</p>
+</section>
+<footer>Arrastra la barra para comparar el mismo instante. Cada vista contiene 114 capturas reales de Unity a 30 muestras por segundo. La reproducción depende del navegador.</footer>
+<footer>Escena de prueba sin combate. Las formas se construyen en 3D con C# y un shader propio. Effekseer añade partículas locales y Visual Effect Graph simula una ráfaga de color para cada escuela.</footer>
+<footer><a id="earlier" href="ash.html">Estudio IV y mediciones</a></footer>
+</main>
+<script src="frost-frames.js"></script>
+<script>
+const $=s=>document.querySelector(s),buttons=[...document.querySelectorAll('nav button')],notes=[
+['Fuego y escarcha','Pulsa «Ver versión IV» para comparar el mismo instante. Las cámaras y los tiempos coinciden. Usa los accesos de abajo para revisar el fuego a 2,07 s y el nacimiento del hielo.'],
+['Ascua · Bola de fuego','Una llamarada más alta y breve. A los 2,07 s solo quedan ceniza, roca, grietas y brasas alargadas.'],
+['Marea · Aguja de sal','La escarcha aparece antes de cada cristal. La bruma gana altura y se extiende tras la rotura.'],
+['Luto · Coro de ausentes','Se conserva la versión IV mientras llega el modelo texturizado de Eugenio.'],
+['A distancia','El plano elevado reduce las figuras de cinco a tres y simplifica las partículas. Comprueba qué siluetas siguen siendo reconocibles.']]
+
+let prior=false
+$('#compare').onclick=async()=>{
+ play(false)
+ if(typeof ashFrames==='undefined'){
+ const script=document.createElement('script');script.src='ash-frames.js'
+ $('#compare').disabled=true
+ const ready=new Promise((ok,fail)=>{script.onload=ok;script.onerror=fail})
+ document.head.appendChild(script)
+ try{await ready}catch{$('#compare').textContent='No se pudo abrir IV';return}finally{$('#compare').disabled=false}
+ }
+ prior=!prior;$('#compare').textContent=prior?'Volver a V':'Ver versión IV'
+ $('header small:last-child').textContent='Unity 6.7 · Estudio '+(prior?'04':'05')
+ select(part)
+}
+let part=0,n=30,playing=false,slow=false,start=0,base=0
+function draw(){const file='data:image/webp;base64,'+(prior?ashFrames:frostFrames)[114*part+n];$('#frame').src=file;$('#download').href=file;$('#download').download=(prior?'IV-':'V-')+part+'-'+n+'.webp';$('#line').value=n;$('output').textContent=(n/30).toFixed(2)+' s'}
+function select(i){part=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('h1').textContent=notes[i][0];$('#desc').textContent=prior?'Estudio IV · Vuelve a V para comparar el mismo instante.':notes[i][1];$('#frame').alt=notes[i][0];draw()}
+function play(b){playing=b;$('#run').textContent=b?'Pausa':'Reproducir';base=n;start=performance.now()}
+function jump(v){play(false);n=v;draw()}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));$('#line').oninput=e=>jump(+e.target.value)
+$('#hit').onclick=()=>jump(12);$('#peak').onclick=()=>jump(part===3?49:29);$('#end').onclick=()=>jump(79)
+$('#run').onclick=()=>play(!playing);$('#rate').onclick=()=>{slow=!slow;$('#rate').textContent=slow?'× 0,25':'× 1';play(playing)}
+$('#frame').addEventListener('pointerdown',()=>play(false),true)
+function animate(now){if(playing){let next=(base+Math.floor(Math.max(0,now-start)*(slow?.0075:.03)))%114;if(next!==n){n=next;draw()}}requestAnimationFrame(animate)}
+for(const [id,p,f] of [['ignite',1,5],['embers',1,62],['frost',2,13],['fog',2,95]])$('#'+id).onclick=()=>{select(p);jump(f)}
+select(0);jump(15);requestAnimationFrame(animate)
+</script></html>

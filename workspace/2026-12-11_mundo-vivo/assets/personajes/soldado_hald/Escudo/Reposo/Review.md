@@ -1,0 +1,11 @@
+# Free idle and movement blend · [Codex] 14 Dec 2026
+
+[12-second video](Reposo.mp4) · [Front and profile](Reposo.jpg) · [Replay tests](Tests.txt) · [Game revision ee0e002](https://github.com/HerrKlicova/mundo-vivo/commit/ee0e002)
+
+The new 4.8 s Humanoid clip starts with the avatar bind pose. The editable source is CrearReposoLibre in ConstruirLocomocionHald.cs. It builds the stance, breathing, shoulders, gaze and arm curves, preserving the original clip GUID. The previous free idle combined lateral and walk poses and needed an extra runtime spine adjustment. Both dependencies were removed. The guard idle is unchanged. The free hand orientation follows Eugenio’s last profile reference.
+
+At 60 Hz with simulated P1 acceleration and braking, the old filter delayed the return blend by 16 frames from walk release and 24 from run release. The revised check began after one and four frames respectively, when horizontal speed reached the rest threshold. A direct start uses 0.20 s and a free stop 0.25 s at default settings. The outgoing step slows during the blend. An immediate reversal during a free blend waits for the current blend to finish before reevaluating the visual state. Physical movement is unchanged. No transition clips were added.
+
+The isolated Unity 6000.7.0f1 replay used both props, Standard materials, a movement stub and a flat collider. The first three idle seconds stayed within 0.12 degrees of vertical from hips to neck. The lower boot stayed within 1.1 mm of the floor. The higher sole reached 7.7 mm. The 15 tests cover walk, direct run, changing pace, rapid repeated input and sprint at 30, 60 and 120 Hz. A pass requires return to the idle state, completed blending, finite head displacement and a final tilt under one degree. The video shows sampled poses in place. Live input latency, slopes and P1 camera feel are outside this test.
+
+For reproduction the isolated test substitutes a public static float testDelta = 1f/60 for Time.deltaTime in the sandbox copy of AnimacionHald.Update. TapQA sets this for each rate. The game uses Time.deltaTime. In frames.txt the columns are frame, trunk degrees, left and right sole height, hip height, hip and head depth relative to the ankles, head height, left and right ankle depth, right and left wrist depth, physical speed, nominal speed, playback multiplier and transition flag.

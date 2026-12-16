@@ -1,0 +1,3 @@
+camino,por_bando,en_escena,fps,ms_media,ms_p95,ms_motor,ms_preparar,nota
+MotorYAnimator,250,500,878.4,1.14,1.48,0.01,0.14,"(0 con Animator, 500 horneados)"
+MotorYAnimator,1000,2000,257.2,3.89,4.24,0.07,0.53,"Figura corregida (0.0, -0.1, 0.0) m. (36 con Animator, 1964 horneados)"

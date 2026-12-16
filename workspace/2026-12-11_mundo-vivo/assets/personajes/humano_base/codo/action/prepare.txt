@@ -1,0 +1,21 @@
+  var head=samples.Single(x=>x.Key.EndsWith("_Head")).Value.sharedMaterial;
+  AssetDatabase.CreateAsset(tex,Output+"Skin.asset");
+  AssetDatabase.CreateAsset(copy,Output+"Body.mat");
+  AssetDatabase.CreateAsset(head,Output+"Head.mat");
+  var library=new List<JointSamples>();
+  AnimationMode.StartAnimationMode();
+  for(int j=0;j<(includeAll?clips.Count:gear.clips.Length);j++){
+   var clip=clips[j];
+   int total=Max(2,RoundToInt(clip.length*30))+(clip.isLooping?0:1);
+   var data=ScriptableObject.CreateInstance<JointSamples>();data.name=clip.name;
+   data.clip=clip;data.count=total;
+   if(j<3){data.tool=j;data.gripPositions=new V[total];data.gripRotations=new Q[total];}
+   var path=Output+clip.name+".asset";
+   AssetDatabase.CreateAsset(data,path);
+   Debug.Log("BAKE "+j+" "+clip.name+" "+total);
+   for(int f=0;f<total;f++){
+    if(!Application.isBatchMode&&f%10==0)EditorUtility.DisplayProgressBar("D-084",clip.name,(j+(float)f/total)/(includeAll?clips.Count:gear.clips.Length));
+    float phase=(float)f/(clip.isLooping?total:total-1);
+    AnimationMode.BeginSampling();
+    try{AnimationMode.SampleAnimationClip(root,clip,phase*clip.length);}finally{AnimationMode.EndSampling();}
+    gear.Apply(j<7?j:-1,phase);hands.Apply();

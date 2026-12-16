@@ -1,0 +1,62 @@
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Playables;
+using UnityEngine.Animations;
+using System.Linq;
+public static class HaldReadyQA {
+ static void Require(bool ok,string msg){if(!ok)throw new System.Exception(msg);}
+ public static void Run(){
+ const string root="Assets/Models/";
+ var go=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(root+"Hald_Physics.prefab"));
+ var anim=go.GetComponent<Animator>();
+ var dyn=go.GetComponent<HaldSecondaryMotion>();
+ Require(anim.isHuman&&anim.avatar.isValid&&dyn!=null,"prefab components");
+ dyn.Bind(); anim.applyRootMotion=false; anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+ var links=go.GetComponentsInChildren<Transform>().Where(t=>t.name.StartsWith("DYN_")).ToArray();
+ var bind=links.Select(t=>t.localRotation).ToArray();
+ var boots=go.GetComponentsInChildren<SkinnedMeshRenderer>().First(r=>r.name.Contains("Botas"));
+ var mesh=new Mesh();
+ var names=new[]{"Andar","Correr","Esprint","GuardiaAdelante","GuardiaAtras","GuardiaIzquierda","GuardiaDerecha"};
+ var speed=new[]{.83f,3.05f,4.35f,.7f,-.52f,-.4f,.4f};
+ var frames=new[]{40,23,19,44,44,39,39};
+ var graph=PlayableGraph.Create(); graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+ var mixer=AnimationMixerPlayable.Create(graph,7);
+ var clips=new AnimationClipPlayable[7];
+ for(int i=0;i<7;i++){
+ var key="A_Humano_"+names[i];
+ var clip=AssetDatabase.LoadAllAssetsAtPath(root+"Animaciones/"+key+".fbx").OfType<AnimationClip>().Single(c=>c.name==key);
+ Require(clip.humanMotion&&clip.isLooping&&Mathf.Abs(clip.length*30-frames[i])<.001f,key);
+ clips[i]=AnimationClipPlayable.Create(graph,clip);graph.Connect(clips[i],0,mixer,i);
+ }
+ AnimationPlayableOutput.Create(graph,"QA",anim).SetSourcePlayable(mixer);graph.Play();
+ var moved=new bool[links.Length];float phase=0;var pos=Vector3.zero;
+ int prev=0; int transitions=0;
+ foreach(int i in new[]{0,1,2,1,3,4,3,5,6,4,0}){
+ float low=100,high=-100,blendLow=100;
+ for(int f=0;f<frames[i]*4+12;f++){
+ float w=Mathf.SmoothStep(0,1,Mathf.Clamp01(f/12f));
+ for(int j=0;j<7;j++){
+ mixer.SetInputWeight(j,(j==i?w:0)+(j==prev?1-w:0));
+ clips[j].SetTime(phase*frames[j]/30.0);
+ }
+ Vector3 V(int k)=>speed[k]*(k>=5?Vector3.right:Vector3.forward);
+ float Offset(int k)=>k==0?.0555f:(k==1||k==2?.002f:0f);
+ go.transform.position=pos+Vector3.up*Mathf.Lerp(Offset(prev),Offset(i),w);
+ graph.Evaluate(0);dyn.Step(1f/60);
+ for(int j=0;j<links.Length;j++)if(Quaternion.Angle(bind[j],links[j].localRotation)>.05f)moved[j]=true;
+ boots.BakeMesh(mesh);
+ float floor=mesh.vertices.Min(v=>boots.transform.TransformPoint(v).y);
+ Require(float.IsFinite(floor)&&floor>=-.0001f&&floor<.15f,"floor "+floor);
+ if(f<12)blendLow=Mathf.Min(blendLow,floor);else {low=Mathf.Min(low,floor);high=Mathf.Max(high,floor);}
+ pos+=Vector3.Lerp(V(prev),V(i),w)/60;
+ phase=(phase+Mathf.Lerp(.5f/frames[prev],.5f/frames[i],w))%1;
+ }
+ Debug.Log(System.FormattableString.Invariant($"READY {names[prev]} -> {names[i]} floor {low:F4}..{high:F4} blendMin {blendLow:F4}"));
+ if(i!=prev)transitions++;prev=i;
+ }
+ Require(moved.Count(v=>v)==15,"dynamic links "+moved.Count(v=>v));
+ Debug.Log("READY PASS transitions "+transitions+" links "+links.Length);
+ graph.Destroy();Object.DestroyImmediate(go);Object.DestroyImmediate(mesh);
+ }
+}
+

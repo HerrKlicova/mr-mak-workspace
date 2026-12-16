@@ -1,0 +1,26 @@
+using System;
+using UnityEditor;
+using UnityEngine;
+using UnityEditor.Build.Reporting;
+using MV.EditorTools;
+using System.IO;
+public static class Trial {
+    public static void Build(){
+        PlayerSettings.productName="Hald Material Trial";
+        PlayerSettings.companyName="Mundo Vivo Lab";
+        PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
+        PlayerSettings.defaultScreenWidth=1600;PlayerSettings.defaultScreenHeight=900;
+        AssetDatabase.ImportAsset("Assets/unity-ready/soldado_hald/SK_Hald_TPose.fbx",ImportAssetOptions.ForceUpdate);
+        ConstruirEscenaP1.Construir();
+        Directory.CreateDirectory("Assets/Resources");
+        AssetDatabase.Refresh();
+        var m=new Material(Shader.Find("MV/Toon"));m.EnableKeyword("_NORMALMAP");m.EnableKeyword("_METALLICSPECGLOSSMAP");
+        m.SetFloat("_UsarMetal",1);m.SetFloat("_UsarNormal",1);
+        AssetDatabase.CreateAsset(m,"Assets/Resources/HaldTestVariant.mat");
+        AssetDatabase.SaveAssets();
+        string exe=Path.Combine(Environment.GetEnvironmentVariable("LOOK"),"Prueba","Hald2K.exe");
+        var r=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{ConstruirEscenaP1.RutaEscena},target=BuildTarget.StandaloneWindows64,locationPathName=exe,options=BuildOptions.None});
+        if(r.summary.result!=BuildResult.Succeeded)throw new Exception("Build "+r.summary.result);
+        Debug.Log("HALD PLAYER "+exe);
+    }
+}

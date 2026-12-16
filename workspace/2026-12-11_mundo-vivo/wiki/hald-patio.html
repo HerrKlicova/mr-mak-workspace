@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hald · The dyers’ court</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1240px,94%);background:#161614;color:#eee3cf;font:16px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin:24px 0 10px}a,b{color:#e4b475}header span{letter-spacing:.18em;font-size:12px}h1{font:normal clamp(30px,5vw,54px) Georgia;margin:0}nav{margin:16px 0}button{font:inherit;padding:8px 12px;border:1px solid #62543f;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{color:#1a1714;background:#e4b475}section{display:flex;gap:5px;flex-wrap:wrap}figure{position:relative;margin:0;aspect-ratio:16/9}img{position:absolute;width:100%;height:100%;inset:0}#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}figure:focus-within{outline:2px solid #8cc}i{position:absolute;height:100%;border-left:2px solid ivory;pointer-events:none}i:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:ivory;color:black;padding:5px 8px;border-radius:20px}footer{margin:12px 0}p{max-width:80ch;color:#c5bbaa}small{color:#acada3}main{padding-bottom:32px}
+figure.mono img{filter:grayscale(1)}figure.full i{display:none}figure.full #split{pointer-events:none}#row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}#row button{font-size:15px}#row small{margin-left:auto}nav{gap:10px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}#grid img{position:static;aspect-ratio:16/9;height:auto;display:block;margin-bottom:6px}#grid.mono img{filter:grayscale(1)}button:focus-visible{outline:2px solid ivory}button:hover{border-color:ivory}h2{font:32px Georgia;margin-bottom:0}a{text-underline-offset:4px}</style>
+<main><header><span>MUNDO VIVO / HALD &nbsp; · &nbsp; TEMPLE</span><a href="hald-v2.html">Earlier studies ↗</a></header>
+<h1>The dyers’ court</h1>
+<nav><section id="views"><button>Courtyard</button><button>Armour</button><button>Lining</button></section>
+<section id="looks"><button>Off</button><button>35%</button><button>68%</button><button>100%</button></section></nav>
+<div id="row"><button id="compare">Compare with off</button><button id="gray">Black &amp; white</button><small>Unity · 1920 × 1080</small></div>
+<figure><img id="after" alt="Hald with selected drawing strength"><img id="before" alt="Hald with drawing disabled"><i></i><input id="split" type="range" min="0" max="100" value="44" aria-label="Width of untreated image in percent"></figure>
+<footer><span id="label" aria-live="polite"></span><a id="open" target="_blank" rel="noopener">Full resolution ↗</a></footer>
+<p><b>Selected · 35% drawing, no pigment glaze.</b> Follow the light across the helmet, the scarf folds and the plaster. All four frames share the same sun, pose, palette and camera. The pigment tint is off. Only the drawing strength changes.</p>
+<p>In P1 at 35% &nbsp; <a href="../assets/v2/patio/front35.png">Portrait ↗</a> &nbsp; <a href="../assets/v2/patio/play35.png">Gameplay ↗</a> &nbsp; <a href="../assets/v2/patio/low35.png">Lining ↗</a></p><h2>All four strengths</h2><div id="grid"></div>
+<p><small>Captured in a separate Unity 6000.7.0f1 review build with the Hald rig. Black and white is a viewing filter. Full-resolution links open the original colour frames.</small></p></main>
+<script>
+const el=id=>document.getElementById(id),fig=document.querySelector('figure'),names=['Off','35%','68%','100%']
+let view=0,look=1,mono=false,compare=false
+function slider(){let x=el('split').value+'%';el('before').style.clipPath='inset(0 calc(100% - '+x+') 0 0)';document.querySelector('i').style.left=x}
+function draw(){
+ const base='../assets/v2/patio/'+['plaza','busto','forro'][view]
+ el('before').src=base+'0.png'
+ el('after').src=el('open').href=base+look+'.png'
+ el('label').textContent=(compare?'Off  /  ':'')+'Drawing · '+names[look]
+ el('before').hidden=el('split').hidden=!compare
+ fig.classList.toggle('full',!compare)
+ fig.classList.toggle('mono',mono)
+ el('gray').setAttribute('aria-pressed',mono)
+ el('compare').setAttribute('aria-pressed',compare)
+ el('compare').disabled=look===0
+ el('grid').classList.toggle('mono',mono)
+ el('grid').innerHTML=names.map((t,i)=>'<a target="_blank" rel="noopener" href="'+base+i+'.png"><img alt="" src="'+base+i+'.png">'+t+' ↗</a>').join('')
+ for(const [id,index] of [['views',view],['looks',look]])Array.from(el(id).children).forEach((b,j)=>{
+ b.setAttribute('aria-pressed',j===index)
+ b.onclick=()=>{if(id==='views')view=j;else{look=j;if(!j)compare=false}draw()}
+ })
+ slider()
+}
+el('gray').onclick=()=>{mono=!mono;draw()}
+el('compare').onclick=()=>{compare=!compare;draw()}
+el('split').oninput=slider
+draw()
+</script></html>

@@ -1,0 +1,13 @@
+Buffer (s) 0.15
+Hit 1 active [ 0.13 0.23 ) total 0.55
+ 30 Hz | samples 4..6 | recovery update 7 | earliest queued start 8
+ 60 Hz | samples 8..13 | recovery update 14 | earliest queued start 15
+ 120 Hz | samples 16..27 | recovery update 28 | earliest queued start 29
+Hit 2 active [ 0.13 0.23 ) total 0.55
+ 30 Hz | samples 4..6 | recovery update 7 | earliest queued start 8
+ 60 Hz | samples 8..13 | recovery update 14 | earliest queued start 15
+ 120 Hz | samples 16..27 | recovery update 28 | earliest queued start 29
+Hit 3 active [ 0.182 0.322 ) total 0.770
+ 30 Hz | samples 6..9 | recovery update 11 | earliest queued start None
+ 60 Hz | samples 11..19 | recovery update 20 | earliest queued start None
+ 120 Hz | samples 22..38 | recovery update 39 | earliest queued start None

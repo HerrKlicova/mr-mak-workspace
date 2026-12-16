@@ -1,0 +1,18 @@
+TAKE A_Humano_BloqueoEntrar 0,35 100 True False
+TAKE A_Humano_BloqueoMantener 2,4 100 True True
+TAKE A_Humano_BloqueoSalir 0,4 100 True False
+TAKE A_Humano_CaerHerido 1,08 100 True False
+TAKE A_Humano_Golpe1 0,55 100 True False
+TAKE A_Humano_Golpe2 0,55 100 True False
+TAKE A_Humano_Golpe3 0,77 100 True False
+TAKE A_Humano_HeridoSuelo 2 100 True True
+TAKE A_Humano_Levantarse 1,58 100 True False
+TAKE A_Humano_MuerteA 1,26 100 True False
+TAKE A_Humano_MuerteB 1,5 100 True False
+TAKE A_Humano_MuerteC 1,48 100 True False
+TAKE A_Humano_RecibirEspalda 0,63 100 True False
+TAKE A_Humano_RecibirFrente 0,58 100 True False
+RISE 30 True 0,00760 0,00580 0,00812 0,00853 0,09511 0,02049
+RISE 60 True 0,00381 0,00290 0,00406 0,00426 0,05039 0,01061
+RISE 120 True 0,00191 0,00145 0,00203 0,00213 0,02555 0,00533
+REVIEW DONE 14

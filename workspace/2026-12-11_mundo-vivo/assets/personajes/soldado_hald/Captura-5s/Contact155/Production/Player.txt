@@ -1,0 +1,19 @@
+QA155 0 A_Humano_ArcoTensar (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 65 A_Humano_ArcoApuntar (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 95 A_Humano_ArcoSoltar (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 159 Reposo (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 159 A_Humano_BallestaRecargar (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 314 Reposo (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 314 A_Humano_FilaA (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 388 Reposo (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 388 A_Humano_FilaB (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 473 Reposo (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 473 A_Humano_FilaC (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 628 Reposo (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 628 A_Humano_MuroEntrar (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 663 A_Humano_MuroMantener (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 741 Reposo (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 741 A_Humano_Vitorear (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 838 Reposo (22.00, 0.00, -26.00) Hald_Locomocion
+QA155 838 A_Humano_Huir (23.18, 0.04, -26.31) Hald_Locomocion
+QA155 DONE 888 errors 0 Reposo

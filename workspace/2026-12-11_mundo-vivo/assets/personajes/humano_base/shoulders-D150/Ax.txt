@@ -1,0 +1,43 @@
+using UnityEngine;
+using UnityEditor;
+using System.IO;
+using System.Linq;
+using MV.Personajes;
+class Ax{
+public static void Run(){
+var cam=new GameObject().AddComponent<Camera>();cam.orthographic=true;cam.orthographicSize=.63f;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.32f,.38f,.43f);
+var fill=new GameObject().AddComponent<Light>();fill.type=LightType.Directional;fill.transform.rotation=Quaternion.Euler(12,265,0);fill.intensity=.48f;var rt=new RenderTexture(720,840,24);cam.targetTexture=rt;
+var light=new GameObject().AddComponent<Light>();light.type=LightType.Directional;light.transform.rotation=Quaternion.Euler(30,155,0);light.intensity=1.35f;
+
+var settings=AssetDatabase.LoadAssetAtPath<MV.Mundo.AjustesPueblo>("Assets/_MV/Mundo/Pueblo/AjustesPueblo.asset");
+foreach(var prefab in new[]{settings.cuerpoHombreArticulado,settings.cuerpoMujer}){
+var g=Object.Instantiate(prefab); bool female=prefab==settings.cuerpoMujer;
+var jp=g.GetComponentInChildren<JointPlayback>();if(jp)jp.enabled=false;
+Debug.Log("MODEL "+AssetDatabase.GetAssetPath(prefab)+" clips="+(jp?jp.library.Length:0)+" skins="+string.Join(",",g.GetComponentsInChildren<SkinnedMeshRenderer>().Select(k=>k.name+"="+k.sharedMesh.vertexCount)));
+var an=g.GetComponentInChildren<Animator>();an.applyRootMotion=false;an.runtimeAnimatorController=settings.animacion;an.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+var id=female?"F":"M";
+var rest=g.GetComponentsInChildren<SkinnedMeshRenderer>().ToDictionary(sk=>sk.name,sk=>{var m=new Mesh();sk.BakeMesh(m,true);return m.vertices.Select(v=>sk.transform.rotation*v+sk.transform.position).ToArray();});foreach(int n in new[]{0,0,7,9,10,11,12}){
+an.Rebind();an.Play("Reposo",0,n==12?.5f:0);an.Update(0);Debug.Log("AX "+id+n+" "+an.GetCurrentAnimatorClipInfo(0)[0].clip.name);
+foreach(var b in new[]{HumanBodyBones.LeftUpperArm,HumanBodyBones.RightUpperArm}){
+var tr=an.GetBoneTransform(b);float s=Mathf.Sign(tr.position.x);
+if(n!=0){
+tr.Rotate(Vector3.forward,-s*(n>=9?(female?8f:7f):9f),Space.World);
+if(n>=9)tr.position+=Vector3.forward*(female?.029f:.012f);tr.position-=Vector3.right*s*(n>=9?(female?.064f:.05f):.045f);
+}}
+g.GetComponentInChildren<HumanWorkPose>()?.Apply();
+var temp=new GameObject();
+var skins=g.GetComponentsInChildren<SkinnedMeshRenderer>().Where(x=>x.enabled).ToArray();
+foreach(var sk in skins){
+var ob=new GameObject(sk.name);ob.transform.parent=temp.transform;ob.transform.SetPositionAndRotation(sk.transform.position,sk.transform.rotation);
+var mesh=new Mesh();sk.BakeMesh(mesh,true);ob.AddComponent<MeshFilter>().sharedMesh=mesh;ob.AddComponent<MeshRenderer>().sharedMaterials=sk.sharedMaterials;sk.enabled=false;
+}
+if(n>=9) Form.Shape(temp,female,n,rest);for(int j=0;j<3;j++){light.transform.rotation=Quaternion.Euler(30,j==0?155:j==1?245:190,0);var dir=j==0?Vector3.forward:j==1?Vector3.right:new Vector3(.65f,0,.76f);cam.transform.position=Vector3.up*1.215f+dir*3;cam.transform.forward=-dir;cam.Render();cam.Render();RenderTexture.active=rt;var tex=new Texture2D(720,840,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,720,840),0,0);tex.Apply();File.WriteAllBytes(id+n+"_"+j+".png",tex.EncodeToPNG());Object.DestroyImmediate(tex);RenderTexture.active=null;}Object.DestroyImmediate(temp);foreach(var sk in skins)sk.enabled=true;
+}
+Object.DestroyImmediate(g);
+}
+}}
+
+
+
+
+

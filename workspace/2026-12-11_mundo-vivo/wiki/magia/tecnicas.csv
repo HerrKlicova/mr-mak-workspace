@@ -1,0 +1,23 @@
+raiz,nombre,efecto,admite,op,valor,insumo
+d010,incendio,Inflige 6 de calor al objetivo al cabo de 2 s,dano/atraer/empujar/frenar,dano,6,-
+d020,escarcha,Frena un 15 % durante 2 s,dano/atraer/empujar,frenar,15,-
+d030,trueno,Interrumpe una orden vocal al impacto,dano/atraer/frenar,silencio,1,-
+d040,bruma,Cubre al receptor con niebla ligera durante 2 s,curar/cubrir/marcha,ocultar,15,agua
+d050,brisa,Aparta dos metros del punto de impacto,dano/frenar,empujar,2,-
+d060,pizarra,Afianza al aliado hasta el próximo empuje,cubrir/curar/moral,anclar,1,roca
+d070,brote,Detecta la primera pisada cerca del destino,ruta/marcha/paso,alarma,1,hierbas
+d080,alivio,Recupera cuatro puntos de salud de un aliado,cubrir/marcha/estabilizar,curar,4,hierbas
+d090,testimonio,Guarda la última voz existente del lugar,leer/revelar/identificar,leer,1,restos
+d100,sangre,Transfiere cinco puntos de vida a un aliado,curar/cubrir/estabilizar,curar,5,vida 8
+d110,reflejo,Deja un doble inmóvil durante 2 s en el origen,paso/marcha/ocultar,senuelo,1,-
+d120,valor,Suma cuatro de moral al aliado,curar/cubrir/estabilizar,moral,4,-
+d130,umbral,Alerta del primer cruce en el destino,ruta/bloquear/mover,alarma,1,-
+d140,demora,Frena un 10 % al objetivo durante 2 s,dano/empujar/atraer,frenar,10,reloj
+d150,amparo,Reduce un 10 % el siguiente impacto,curar/estabilizar/marcha,cubrir,10,-
+d160,farol,Proyecta una luz guía durante 4 s,paso/revelar/ruta,iluminar,1,-
+d170,esmaltado,Reduce en cinco puntos la merma del lote,tiempo/ahorro/merma,merma,5,sal
+d180,firma,Registra el autor en la pieza trabajada,tiempo/mover/copiar,leer,1,cobre
+d190,pesar,Resta cinco de moral al primer grupo afectado,dano/frenar/atraer,moral,-5,marca
+d200,rastreo,Lee la firma del origen si existe,disipar/revelar/leer/identificar,leer,1,-
+d210,peso,Atrae un metro hacia el centro,dano/frenar,atraer,1,-
+d220,resonancia,Lee la reserva del filón cercano sin extraer,leer/revelar/tiempo,leer,1,filón

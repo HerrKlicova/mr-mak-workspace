@@ -1,0 +1,24 @@
+  // Fair the collar as one surface across UV splits and both modular pieces.
+  var rim=nodes.Where(k=>{
+   var n=k.Value[0];var r=rest[n.m][n.i];
+   return (names[n.m].EndsWith("_Head")||names[n.m].EndsWith("_Torso"))&&Abs(r.y-1.539f)<.024f&&Abs(r.x)<.139f&&r.z<-.024f;
+  }).ToArray();
+  for(int step=0;step<5;step++){
+   var targets=new V[rim.Length];
+   for(int j=0;j<rim.Length;j++){
+    var group=rim[j].Value;var first=group[0];var r=rest[first.m][first.i];V p=points[first.m][first.i];
+    V sum=V.zero;float total=0;
+    var seen=new HashSet<Vector3Int>();
+    foreach(var n in group)if(adj.TryGetValue(n,out var list))foreach(var v in list){
+     var key=Vector3Int.RoundToInt(rest[v.Item1][v.Item2]*100000);
+     if(!seen.Add(key))continue;
+     var diff=points[v.Item1][v.Item2]-p;
+     if(diff.sqrMagnitude<1e-10f)continue;
+     float weight=1/Max(.004f,diff.magnitude);sum+=diff*weight;total+=weight;
+    }
+    float maskR=G(r.y-1.539f,.015f)*S(.028f,.065f,Abs(r.x))*(1-S(.106f,.139f,Abs(r.x)));
+    targets[j]=p+maskR*V.ClampMagnitude(.64f*sum/Max(.1f,total),.0035f);
+   }
+   for(int j=0;j<rim.Length;j++)foreach(var n in rim[j].Value)points[n.m][n.i]=targets[j];
+  }
+

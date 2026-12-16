@@ -1,0 +1,464 @@
+{
+  "totals": {
+    "base": {
+      "faces": 660,
+      "triangles": 1320,
+      "quads": 660,
+      "tris": 0,
+      "tip_tris": 0,
+      "ngons": 0,
+      "poles_5_6": 6,
+      "poles_7plus": 0,
+      "vertices": 680,
+      "max_ngon": 4,
+      "quad_fraction": 1.0
+    },
+    "evaluated": {
+      "faces": 660,
+      "triangles": 1320,
+      "quads": 660,
+      "tris": 0,
+      "tip_tris": 0,
+      "ngons": 0,
+      "poles_5_6": 6,
+      "poles_7plus": 0,
+      "vertices": 680,
+      "max_ngon": 4,
+      "quad_fraction": 1.0
+    },
+    "density": {
+      "path": "low",
+      "over_dense_parts": [],
+      "over_dense_triangle_share": 0.0
+    }
+  },
+  "parts": {
+    "Amber Back": {
+      "base": {
+        "faces": 14,
+        "triangles": 28,
+        "quads": 14,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 16
+      },
+      "evaluated": {
+        "faces": 14,
+        "triangles": 28,
+        "quads": 14,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 16
+      },
+      "modifiers": [],
+      "density": {
+        "judged": false,
+        "reason": "too few faces"
+      }
+    },
+    "Amber Front": {
+      "base": {
+        "faces": 14,
+        "triangles": 28,
+        "quads": 14,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 16
+      },
+      "evaluated": {
+        "faces": 14,
+        "triangles": 28,
+        "quads": 14,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 16
+      },
+      "modifiers": [],
+      "density": {
+        "judged": false,
+        "reason": "too few faces"
+      }
+    },
+    "Bezel Back": {
+      "base": {
+        "faces": 14,
+        "triangles": 28,
+        "quads": 14,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 16
+      },
+      "evaluated": {
+        "faces": 14,
+        "triangles": 28,
+        "quads": 14,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 16
+      },
+      "modifiers": [],
+      "density": {
+        "judged": false,
+        "reason": "too few faces"
+      }
+    },
+    "Bezel Front": {
+      "base": {
+        "faces": 14,
+        "triangles": 28,
+        "quads": 14,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 16
+      },
+      "evaluated": {
+        "faces": 14,
+        "triangles": 28,
+        "quads": 14,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 16
+      },
+      "modifiers": [],
+      "density": {
+        "judged": false,
+        "reason": "too few faces"
+      }
+    },
+    "Ember Crown": {
+      "base": {
+        "faces": 184,
+        "triangles": 368,
+        "quads": 184,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 186
+      },
+      "evaluated": {
+        "faces": 184,
+        "triangles": 368,
+        "quads": 184,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 186
+      },
+      "modifiers": [],
+      "density": {
+        "judged": true,
+        "over_dense": false,
+        "moved_p90_mm": 7.625,
+        "tolerance_mm": 1.47,
+        "faces": 184,
+        "faces_halved": 52
+      }
+    },
+    "Leather": {
+      "base": {
+        "faces": 204,
+        "triangles": 408,
+        "quads": 204,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 2,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 206
+      },
+      "evaluated": {
+        "faces": 204,
+        "triangles": 408,
+        "quads": 204,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 2,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 206
+      },
+      "modifiers": [],
+      "density": {
+        "judged": true,
+        "over_dense": false,
+        "moved_p90_mm": 3.574,
+        "tolerance_mm": 0.69,
+        "faces": 204,
+        "faces_halved": 78
+      }
+    },
+    "Lower band": {
+      "base": {
+        "faces": 60,
+        "triangles": 120,
+        "quads": 60,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 2,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 62
+      },
+      "evaluated": {
+        "faces": 60,
+        "triangles": 120,
+        "quads": 60,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 2,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 62
+      },
+      "modifiers": [],
+      "density": {
+        "judged": true,
+        "over_dense": false,
+        "moved_p90_mm": 2.875,
+        "tolerance_mm": 0.36,
+        "faces": 60,
+        "faces_halved": 42
+      }
+    },
+    "Pommel": {
+      "base": {
+        "faces": 56,
+        "triangles": 112,
+        "quads": 56,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 58
+      },
+      "evaluated": {
+        "faces": 56,
+        "triangles": 112,
+        "quads": 56,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 58
+      },
+      "modifiers": [],
+      "density": {
+        "judged": true,
+        "over_dense": false,
+        "moved_p90_mm": 12.127,
+        "tolerance_mm": 0.659,
+        "faces": 56,
+        "faces_halved": 20
+      }
+    },
+    "Steel": {
+      "base": {
+        "faces": 40,
+        "triangles": 80,
+        "quads": 40,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 42
+      },
+      "evaluated": {
+        "faces": 40,
+        "triangles": 80,
+        "quads": 40,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 0,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 42
+      },
+      "modifiers": [],
+      "density": {
+        "judged": true,
+        "over_dense": false,
+        "moved_p90_mm": 8.874,
+        "tolerance_mm": 3.529,
+        "faces": 40,
+        "faces_halved": 16
+      }
+    },
+    "Upper band": {
+      "base": {
+        "faces": 60,
+        "triangles": 120,
+        "quads": 60,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 2,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 62
+      },
+      "evaluated": {
+        "faces": 60,
+        "triangles": 120,
+        "quads": 60,
+        "tris": 0,
+        "tip_tris": 0,
+        "ngons": 0,
+        "max_ngon": 4,
+        "poles_5_6": 2,
+        "poles_7plus": 0,
+        "tip_vertices": 0,
+        "vertices": 62
+      },
+      "modifiers": [],
+      "density": {
+        "judged": true,
+        "over_dense": false,
+        "moved_p90_mm": 2.994,
+        "tolerance_mm": 0.355,
+        "faces": 60,
+        "faces_halved": 42
+      }
+    }
+  },
+  "rule": "all quads; triangles only around pointed tips; no n-gons; no 7+ poles off a tip; no part whose density can halve without moving its surface",
+  "timings": {
+    "measure": 0.0,
+    "clay": 0.136,
+    "gloss": 0.158,
+    "joints": 0.256,
+    "wire": 0.137,
+    "sheet": 0.051,
+    "total": 0.739
+  },
+  "pack": {
+    "v": 1,
+    "asset": "22411701b31bf4c3b8dd",
+    "parts": {
+      "Amber Back": "e61cc08ff5a36eea7881",
+      "Amber Front": "4e0db9ed89ad77876b8e",
+      "Bezel Back": "5ad4b3f8b857273928f0",
+      "Bezel Front": "9b8c2210b7924b3b4722",
+      "Ember Crown": "3e13e9deeed79b214e69",
+      "Leather": "607d40acd63c343b205b",
+      "Lower band": "a86a75c49b996d0e50f4",
+      "Pommel": "f29a91d12ad247c5a35f",
+      "Steel": "9e89a7e850133ddb536e",
+      "Upper band": "9a9815c79443edf3f0cb"
+    },
+    "size": 640,
+    "joints": [
+      [
+        "Steel",
+        "Ember Crown"
+      ],
+      [
+        "Ember Crown",
+        "Upper band"
+      ],
+      [
+        "Upper band",
+        "Leather"
+      ],
+      [
+        "Leather",
+        "Lower band"
+      ],
+      [
+        "Lower band",
+        "Pommel"
+      ],
+      [
+        "Ember Crown",
+        "Bezel Front"
+      ],
+      [
+        "Bezel Front",
+        "Amber Front"
+      ],
+      [
+        "Ember Crown",
+        "Bezel Back"
+      ],
+      [
+        "Bezel Back",
+        "Amber Back"
+      ]
+    ],
+    "files": [
+      "sheet.png",
+      "clay.png",
+      "wire.png",
+      "topology.json",
+      "gloss.png",
+      "joints.png"
+    ]
+  }
+}

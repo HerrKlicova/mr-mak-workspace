@@ -1,0 +1,13 @@
+banco de carga VFX (D-141) · NVIDIA GeForce RTX 5080 · Direct3D12 · 1280x720
+caso; ms fotograma medio; ms fotograma p95; ms render GPU medio; KB asignados/fotograma; MB lotes; triángulos recortados máx.
+V6 x0; 1,82; 3,03; 1,42; 0,0; 8,4; 0
+V6 x1; 2,33; 3,65; 1,45; 0,0; 10,1; 0
+V6 x20; 9,31; 11,89; 1,84; 0,0; 25,3; 0
+VII.1 x0; 1,80; 3,05; 1,40; 0,0; 25,3; 0
+VII.1 x1 + 1 vuelos; 3,16; 4,65; 1,57; 0,0; 25,3; 0
+VII.1 x20 + 20 vuelos; 25,97; 34,25; 5,40; 0,0; 68,6; 0
+VII.1 x20; 17,25; 23,09; 3,62; 0,0; 68,6; 0
+VII.1 solo + 20 vuelos; 8,85; 12,86; 2,39; 0,0; 68,6; 0
+V6 x20 (lejos, 42 m); 6,07; 8,06; 1,76; 0,0; 68,6; 0
+VII.1 x1 + 1 vuelos (lejos, 42 m); 2,26; 3,57; 1,48; 0,0; 68,6; 0
+VII.1 x20 + 20 vuelos (lejos, 42 m); 17,24; 22,06; 4,87; 0,0; 68,6; 0

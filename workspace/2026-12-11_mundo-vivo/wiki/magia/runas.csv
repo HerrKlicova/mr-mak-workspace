@@ -1,0 +1,13 @@
+id,nombre,rareza,admite,mana,ticks,regla,efecto,fuente
+eco,Multiplicación,Rara,dano,10,2,split,Divide el daño entre tres proyectiles y pierde el resto,Taller de Ysmar
+poso,Persistencia,Infrecuente,dano,5,0,dot,Reserva 10 del daño para quien siga en la zona dos segundos,Hornos de Hald
+doble,Rebote,Rara,dano,10,3,bounce,El segundo blanco recibe un tercio tomado del primero,Mercado de Marenza
+densa,Concentración,Común,dano/curar,5,4,power,Aumenta la magnitud un 20 % a cambio de preparación,Taller de cobre
+retardo,Retardo,Común,campo,0,0,delay,Activa dos segundos después con aviso en el suelo,Grabador rural
+savia,Absorción,Excepcional,dano,5,2,refund,Recupera 5 de maná una sola vez si alcanzas un rival real,Tratado de Brennoc
+corta,Prisa,Infrecuente,general,10,-2,fast,Acorta el trazo dos ticks hasta un mínimo de tres,Relojeros de Aunari
+lenta,Ahorro,Común,general,-5,5,cheap,Ahorra 5 de maná a cambio de medio segundo,Gremio local
+largo,Extensión,Rara,duracion,10,2,duration,Aumenta la duración un cuarto sin repetir la aplicación inicial,Archivo Perenne
+testigo,Testigo,Infrecuente,general,5,1,audit,Guarda una firma verificable adicional para el archivo,Notarios del puerto
+paz,Concordia,Excepcional,campo,15,4,ally,Excluye a los aliados identificados del área hostil,Consejo de Teodra
+ancla,Ancla,Rara,campo,5,3,anchor,Fija la zona a un hito inmóvil y añade dos metros de alcance,Canteros Hondos

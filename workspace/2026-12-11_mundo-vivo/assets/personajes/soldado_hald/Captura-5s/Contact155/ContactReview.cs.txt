@@ -1,0 +1,168 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.Animations;
+using Object=UnityEngine.Object;
+public static class ContactReview {
+ const string root="Assets/unity-ready/soldado_hald/";
+ static readonly string[] names={"ArcoTensar","ArcoApuntar","ArcoSoltar","BallestaRecargar","FilaA","FilaB","FilaC","MuroEntrar","MuroMantener","Vitorear","Huir"};
+ public static void Run(){
+ var ctrl=AnimatorController.CreateAnimatorControllerAtPath(AssetDatabase.GenerateUniqueAssetPath("Assets/Hald008.controller"));
+ var state=ctrl.layers[0].stateMachine;
+ var clips=names.Select(n=>AssetDatabase.LoadAllAssetsAtPath(root+"Animaciones/A_Humano_"+n+".fbx").OfType<AnimationClip>().Single(c=>!c.name.StartsWith("__"))).ToArray();
+ foreach(var clip in clips.Take(4)){if(!clip.humanMotion)throw new Exception("Avatar");var st=state.AddState(clip.name);st.motion=clip;if(clip.name.Contains("Muro"))st.tag="HaldMuro";
+ Debug.Log("TAKE "+clip.name+" "+clip.length+" "+clip.frameRate+" "+clip.isLooping+" events "+string.Join(",",clip.events.Select(e=>e.functionName+"@"+e.time)));}
+ AssetDatabase.SaveAssets();
+ var go=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(root+"Hald_Physics.prefab"));
+ var anim=go.GetComponent<Animator>();anim.runtimeAnimatorController=ctrl;anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;anim.applyRootMotion=false;anim.Rebind();anim.Update(0);
+ var dyn=go.GetComponent<HaldSecondaryMotion>();dyn.Bind();typeof(HaldSecondaryMotion).GetMethod("Start", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.Invoke(dyn,null);
+ var shield=go.GetComponentInChildren<HaldShield>();if(shield)shield.gameObject.SetActive(false);
+ var cam=new GameObject().AddComponent<Camera>();cam.orthographic=true;cam.orthographicSize=1.23f;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.18f,.24f,.29f);
+ var sun=new GameObject().AddComponent<Light>();sun.type=LightType.Directional;sun.intensity=1.5f;sun.transform.rotation=Quaternion.Euler(30,145,0);RenderSettings.sun=sun;RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;RenderSettings.ambientLight=Color.gray;
+ var skins=go.GetComponentsInChildren<SkinnedMeshRenderer>();var draws=skins.Select(sk=>{var ob=new GameObject("sample");ob.transform.SetParent(sk.transform,false);ob.AddComponent<MeshRenderer>().sharedMaterials=sk.sharedMaterials;sk.enabled=false;return ob.AddComponent<MeshFilter>().sharedMesh=new Mesh();}).ToArray();
+ var rt=new RenderTexture(400,400,24);cam.targetTexture=rt;var tex=new Texture2D(400,400,TextureFormat.RGB24,false);
+ string dest=Path.GetFullPath(Environment.GetEnvironmentVariable("PASS"));Directory.CreateDirectory(dest);
+ var bones=Enumerable.Range(0,(int)HumanBodyBones.LastBone).Select(i=>anim.GetBoneTransform((HumanBodyBones)i)).Where(b=>b).ToArray();
+ Transform B(HumanBodyBones b)=>anim.GetBoneTransform(b);
+ var lh=B(HumanBodyBones.LeftHand);var rh=B(HumanBodyBones.RightHand);
+ var lu=B(HumanBodyBones.LeftUpperArm);var ru=B(HumanBodyBones.RightUpperArm);
+ var ll=B(HumanBodyBones.LeftLowerArm);var rl=B(HumanBodyBones.RightLowerArm);
+ int id=0;
+ void Shot(Vector3 from,Vector3 target){
+ cam.transform.position=target+from;cam.transform.LookAt(target);
+ if(id==0)cam.Render();cam.Render();RenderTexture.active=rt;tex.ReadPixels(new Rect(0,0,400,400),0,0);tex.Apply();File.WriteAllBytes(Path.Combine(dest,$"f{id++:D4}.png"),tex.EncodeToPNG());RenderTexture.active=null;}
+ shield=Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(root+"Escudo/PF_Escudo_Hald.prefab"),go.transform,false).GetComponent<HaldShield>();shield.Bind();
+ var late=typeof(HaldShield).GetMethod("LateUpdate",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+ Transform Prop(string n)=>new GameObject(n).transform;
+ var bow=Prop("Preview A");var cross=Prop("Preview B");var pack=Prop("Back");
+ Color wood=new Color(.55f,.26f,.09f),gold=new Color(.9f,.62f,.26f),dark=new Color(.21f,.1f,.07f);
+ Transform Stroke(Transform p,Vector3 a,Vector3 b,float w,Color color){
+ var o=GameObject.CreatePrimitive(PrimitiveType.Cylinder);var t=o.transform;t.SetParent(p,false);
+ t.localPosition=(a+b)*.5f;t.localRotation=Quaternion.FromToRotation(Vector3.up,b-a);t.localScale=new Vector3(w,(a-b).magnitude*.51f,w);
+ var mat=new Material(Shader.Find("MV/Toon"));mat.SetColor("_BaseColor",color);o.GetComponent<Renderer>().sharedMaterial=mat;return t;}
+ var U=Vector3.up;var X=Vector3.right;var F=Vector3.forward;
+ bool revised=Environment.GetEnvironmentVariable("PASS")!="GloveBase"; foreach(var p in new[]{bow,cross}){
+ bool wide=p==cross;
+ Vector3 Point(float t)=>(wide?X*.41f:U*.64f)*t+(wide?F*.32f:Vector3.zero)-(wide?F:X)*(.16f*t*t);
+ for(int j=-12;j<12;j++)Stroke(p,Point(j/12f),Point((j+1)/12f),.032f-.012f*Mathf.Abs(j)/12f,Math.Abs(j)<2?dark:Math.Abs(j)==10?gold:wood);
+ if(wide || !revised) Stroke(p,Point(-1),Point(1),.005f,Color.gray);
+ }
+ Stroke(cross,-F*(revised?.47f:.31f),F*.39f,revised?.046f:.075f,dark);Stroke(cross,F*.30f,F*.33f,.081f,gold);
+ Stroke(pack,-U*.25f,U*.19f,.15f,dark);Stroke(pack,U*.16f,U*.19f,.16f,gold);
+ for(int j=-2;j<=2;j++)Stroke(pack,U*.18f+X*j*.024f,U*(.34f-.01f*j)+X*j*.032f,.018f,wood);
+ var chest=B(HumanBodyBones.Chest);
+ void Dress(string n){
+ bool a=n.Contains("Arco"),b=n.Contains("Ballesta"),m=n.Contains("Muro");
+ shield.gameObject.SetActive(m);if(m)late.Invoke(shield,null);
+ bow.gameObject.SetActive(a);pack.gameObject.SetActive(a);cross.gameObject.SetActive(b);
+ var palm=lh.position+(lh.position-ll.position).normalized*.074f;
+ bow.SetPositionAndRotation(palm,Quaternion.Euler(0,12,0));cross.SetPositionAndRotation(palm,Quaternion.Euler(8,-33,0));
+ pack.SetPositionAndRotation(chest.position+new Vector3(.14f,.12f,-.21f),Quaternion.Euler(0,0,-24));
+ }
+ var lines=new[]{Stroke(bow,U,U+X,.005f,new Color(.86f,.77f,.56f)),Stroke(bow,U,U+X,.005f,new Color(.86f,.77f,.56f))};
+ foreach(var t in lines)t.gameObject.SetActive(revised);
+ var mask=new int[skins.Length][];
+ float Ramp(float v,float a,float b)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,v));
+ Vector3 L,R;
+ void Fit(string n,int i){
+ bool a=n.Contains("Arco");
+ float t=n.Contains("Apuntar")?64:n.Contains("Soltar")?92+i:i;
+ float w=a?Ramp(t,18,32)*(1-Ramp(t,96,108)):Ramp(i,11,27)*(1-Ramp(i,43,58))+Ramp(i,85,97)*(1-Ramp(i,126,142));
+ Vector3 Flat(Vector3 v,Vector3 norm)=>Vector3.ProjectOnPlane(v,norm).normalized;
+ var lr=Quaternion.FromToRotation(-lh.right,Flat(U,lh.up));
+ var rr=Quaternion.FromToRotation(rh.right,Flat(U,rh.up));
+ var ql=a?lr:Quaternion.identity;
+ var qr=a?Quaternion.Slerp(Quaternion.identity,rr,w):Quaternion.identity;
+ L=lh.position+ql*lh.TransformDirection(new Vector3(0,.071f,-.056f));
+ R=rh.position+qr*rh.TransformDirection(new Vector3(0,.071f,-.056f));
+ var dir=Vector3.Slerp(new Vector3(-.96f,.04f,-.30f).normalized,(L-R).normalized,w);
+ if(!a){
+  // Orient the visual along the two glove anchors. Keep the approved bones unchanged.
+  for(int it=0;it<8;it++){
+   ql=Quaternion.FromToRotation(lh.right,-dir);
+   qr=Quaternion.Slerp(Quaternion.identity,Quaternion.FromToRotation(rh.right,dir),w);
+   L=lh.position+ql*lh.TransformDirection(new Vector3(0,.071f,-.062f));
+   R=rh.position+qr*rh.TransformDirection(new Vector3(0,.071f,-.062f));
+   dir=Vector3.Slerp(new Vector3(-.96f,.04f,-.30f).normalized,(L-R).normalized,w);
+  }
+ }
+ if(!revised)return;
+ if(a){
+ var axis=ql*(-lh.right);
+ bow.SetPositionAndRotation(L,Quaternion.LookRotation(Vector3.Cross(Flat(-lh.up,axis),axis),axis));
+ var v=Vector3.Lerp(-X*.16f,bow.InverseTransformPoint(R),Ramp(t,22,32)*(1-Ramp(t,96,101)));
+ for(int j=0;j<2;j++){
+ var tip=U*(j==0?.64f:-.64f)-X*.16f;var h=lines[j];
+ h.localPosition=(tip+v)*.5f;h.localRotation=Quaternion.FromToRotation(U,tip-v);h.localScale=new Vector3(.005f,(tip-v).magnitude*.5f,.005f);
+ }
+ }else cross.SetPositionAndRotation(L,Quaternion.LookRotation(dir,U));
+ for(int j=0;j<skins.Length;j++){
+ bool inner=skins[j].name.Contains("Cuerpo");if(!inner&&!skins[j].name.Contains("Brazos"))continue;
+ var tr=skins[j].transform;var vs=draws[j].vertices;
+ bool first=mask[j]==null;if(first)mask[j]=new int[vs.Length];
+ for(int k=0;k<vs.Length;k++){
+ var wp=tr.TransformPoint(vs[k]);
+  if(first){
+ bool IsHand(Transform t){
+ var pt=t.InverseTransformPoint(wp);
+ return pt.y>-.11f && pt.y<.19f && Mathf.Abs(pt.x)<.11f && Mathf.Abs(pt.z)<.105f;
+ }
+ mask[j][k]=IsHand(lh)?1:IsHand(rh)?2:0;
+ }
+ if(mask[j][k]==0)continue;
+ bool left=mask[j][k]==1;
+ var hand=left?lh:rh;var q=left?ql:qr;float amount=left?1:w;
+ var p=hand.InverseTransformPoint(wp);float x=left?p.x:-p.x;
+ float z=a?.056f:.062f;
+ float r=a?.016f:.023f;
+ float roll=Ramp(p.y,-.087f,.022f);
+ if(inner)p=Vector3.Lerp(p,new Vector3(p.x*.61f,p.y*.67f,-.020f),Ramp(p.y,-.034f,.028f));var orig=p;
+ float thumb=1-Ramp(x,-.065f,-.046f);
+ float s=p.y-.071f;
+ if(s>0){
+ float theta=Mathf.Min(3.12f,s/(r+.012f));
+ float radius=Mathf.Max(r+.0004f,z+p.z+.33f*s);
+ p.y=.071f+radius*Mathf.Sin(theta);
+ p.z=-z+radius*Mathf.Cos(theta);
+ }
+ if(thumb>0){
+ var v=orig;v.y-=.024f*Ramp(v.y,.005f,.076f);v.z-=.022f*Ramp(v.y,.002f,.049f);
+ v.x*=1-.29f*Ramp(v.y,0,.052f);p=Vector3.Lerp(p,v,thumb);
+ }
+ var radial=new Vector2(p.y-.071f,p.z+z);
+ if(radial.magnitude<r&&p.y>.033f){radial=radial.normalized*r;p.y=.071f+radial.x;p.z=radial.y-z;}
+ var final=Quaternion.Slerp(Quaternion.identity,q,roll)*hand.TransformDirection(Vector3.Lerp(orig,p,amount));
+ vs[k]=tr.InverseTransformPoint(hand.position+final);
+ }
+ draws[j].vertices=vs;draws[j].RecalculateNormals();draws[j].RecalculateBounds();
+ }
+ Debug.Log($"TRACE {n} {i} {L:F5} {R:F5} {ql:F5} {qr:F5} {w:F4}");if(w>.999f)Debug.Log($"CONTACT {n} {i} {Vector3.Distance(L,R):F4} {Vector3.Distance(R,a?lines[0].position*2-bow.TransformPoint(U*.64f-X*.16f):L-dir*Mathf.Clamp(Vector3.Dot(L-R,dir),0,.47f)):F4}");
+ }
+
+
+
+
+ var sleeve=go.GetComponentInChildren<HaldSleeves>();
+ if(!sleeve)throw new Exception("Sleeves");
+ var head=B(HumanBodyBones.Head);var pelvis=B(HumanBodyBones.Hips);var neck=B(HumanBodyBones.Neck);
+ var rest=AssetDatabase.LoadAssetAtPath<GameObject>(root+"Hald_Physics.prefab").GetComponentsInChildren<Transform>(true).Single(t=>t.name==head.name);
+ var forward=rest.InverseTransformDirection(Vector3.forward);
+ float Pitch(Vector3 v)=>Mathf.Atan2(v.z,v.y)*Mathf.Rad2Deg;
+ foreach(var clip in clips.Take(4)){
+ int count=Mathf.RoundToInt(clip.length*30);
+ for(int i=0;i<=count;i++){
+ anim.Play(clip.name,0,Mathf.Min(.99999f,i/(float)count));anim.Update(.00001f);dyn.Step(1f/30);Dress(clip.name);sleeve.Fit();
+ var f=head.TransformDirection(forward);
+ var spine=B(HumanBodyBones.Spine);
+ Debug.Log($"POSE {clip.name} {i} {Pitch(neck.position-pelvis.position):F2} {Pitch(spine.position-pelvis.position):F2} {Pitch(neck.position-spine.position):F2} {Mathf.Atan2(f.x,f.z)*Mathf.Rad2Deg:F2} {Mathf.Asin(f.y)*Mathf.Rad2Deg:F2} {(lu.position.y+ru.position.y)*.5f-pelvis.position.y:F3} {lh.position} {rh.position}");
+ Debug.Log($"ARM {clip.name} {i} {ll.position:F4} {lh.position:F4} {rl.position:F4} {rh.position:F4}"); for(int j=0;j<skins.Length;j++)skins[j].BakeMesh(draws[j]);
+ Fit(clip.name,i);if(i==count)continue;
+ cam.orthographicSize=1.23f;Shot(new Vector3(0,0,5),new Vector3(0,1,0));
+ cam.orthographicSize=.21f;Shot(new Vector3(-2,1,5),lh.position+lh.up*.07f);
+ Shot(new Vector3(2,1,5),rh.position+rh.up*.07f);
+ cam.orthographicSize=.72f;Shot(new Vector3(-4,1,3),new Vector3(-.2f,1.22f,.13f));
+ }}Debug.Log("DONE "+id);
+ }}
+

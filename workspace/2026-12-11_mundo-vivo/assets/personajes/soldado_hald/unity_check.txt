@@ -1,0 +1,4 @@
+HALD avatar True scale (1.00, 1.00, 1.00) rot (0.00, 0.00, 0.00)
+HALD forward (-0.18, 0.05, 0.11) L (-0.82, 1.41, 0.00) H (0.00, 1.59, 0.00)
+HALD skin 16 peak/end DYN_Bolsa_L=9,8/0,0 DYN_Faldon_L=9,9/0,0 DYN_Bolsa_R=9,8/0,0 DYN_Faldon_R=9,7/0,0 DYN_Farol=19,1/0,0 DYN_Tabardo_F_01=20,9/0,0 DYN_Tabardo_F_02=21,2/0,0 DYN_Tabardo_F_03=22,0/0,0 DYN_Tabardo_L_01=20,4/0,0 DYN_Tabardo_L_02=21,0/0,0 DYN_Tabardo_L_03=21,7/0,0 DYN_Tabardo_R_01=20,4/0,0 DYN_Tabardo_R_02=21,0/0,0 DYN_Tabardo_R_03=21,9/0,0 DYN_Bufanda=6,6/0,0
+HALD left Hand_L foot Foot_R

@@ -1,0 +1,95 @@
+#if UNITY_EDITOR
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.IO;
+using MV.Visual;
+using MV.Juego;
+
+[DefaultExecutionOrder(9000)]
+public class AunariFilm : MonoBehaviour {
+ const string dir="C:/Dev/MV-T010/BenchFinal/";
+ [InitializeOnLoadMethod] static void Hook(){
+  EditorApplication.playModeStateChanged += state=>{
+   if(!SessionState.GetBool("FilmAunari",false))return;
+   if(state==PlayModeStateChange.EnteredPlayMode)new GameObject("Review").AddComponent<AunariFilm>();
+   if(state==PlayModeStateChange.EnteredEditMode){SessionState.SetBool("FilmAunari",false);EditorApplication.Exit(0);}
+  };
+ }
+ public static void Run(){
+  EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+  SessionState.SetBool("FilmAunari",true);EditorApplication.EnterPlaymode();
+ }
+ Camera cam; Animator anim; AunariAmber vial; Quaternion rest;
+ RenderTexture left,right; Texture2D output;
+ Vector3[] baseline; SkinnedMeshRenderer belt;Mesh sample;
+ int n=-45; float z; Transform hips;
+ void Start(){
+  Directory.CreateDirectory(dir);Time.captureFramerate=30;
+  cam=new GameObject("Studio").AddComponent<Camera>();cam.enabled=false;
+  cam.orthographic=true;cam.clearFlags=CameraClearFlags.SolidColor;
+  cam.backgroundColor=new Color(.32f,.39f,.46f);
+  var sun=new GameObject("Key").AddComponent<Light>();sun.type=LightType.Directional;
+  var director=gameObject.AddComponent<DirectorVisual>();director.sol=sun;
+  director.ajustes=Instantiate(AssetDatabase.LoadAssetAtPath<AjustesVisuales>("Assets/_MV/Visual/AjustesVisuales.asset"));
+  director.ajustes.paleta.Clear();director.Aplicar();RenderSettings.fog=false;
+  sun.transform.rotation=Quaternion.Euler(38,155,0);sun.shadows=LightShadows.Soft;
+ cam.orthographic=false;cam.fieldOfView=60;
+  cam.targetTexture=new RenderTexture(1600,900,24);
+  output=new Texture2D(1600,900,TextureFormat.RGB24,false);
+  GameObject.CreatePrimitive(PrimitiveType.Plane).transform.localScale=Vector3.one*10;
+  mount=new GameObject("Test").transform;
+  var child=new GameObject("Pendant").transform;child.SetParent(mount,false);
+  probe=child.gameObject.AddComponent<HangingAccessory>();probe.captiveEye=false;probe.lengthMetres=.25f;probe.innerStop=-.4f;
+  File.WriteAllText(dir+"times.csv","scenario,frame,ms\n");n=0;
+  Debug.Log("BENCH "+SystemInfo.graphicsDeviceName);
+ }
+ Transform mount;HangingAccessory probe;float angle;
+ Animator[] group;int stage=-1;
+ System.Diagnostics.Stopwatch timer=new System.Diagnostics.Stopwatch();
+ void Update(){
+  mount.position=Vector3.right*Mathf.Sin(n*.12f)*.1f;
+  if(n==75){probe.enabled=false;Debug.Log("PROBE "+angle+" reset "+Quaternion.Angle(probe.transform.localRotation,Quaternion.identity));probe.enabled=true;}
+  int t=n/108;
+  if(t==stage)return;
+  stage=t;if(t==5){enabled=false;EditorApplication.ExitPlaymode();return;}
+  if(group!=null)foreach(var a in group)Destroy(a.gameObject);
+  var ctrl=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/_MV/Juego/Animacion/Hald_Locomocion.controller");
+  int count=new[]{1,16,16,16,64}[stage];
+  group=new Animator[count];
+  string id=stage<=1?"TPose":"Multitud_LOD"+(stage==2?"1":"2");
+  var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/unity-ready/soldado_aunari/PF_Aunari_"+id+".prefab");
+  int width=(int)Mathf.Sqrt(count);
+  for(int j=0;j<count;j++){
+   var a=group[j]=Instantiate(prefab).GetComponent<Animator>();
+   var secondary=a.GetComponent<HaldSecondaryMotion>();if(secondary)secondary.shieldPrefab=null;
+   a.transform.position=new Vector3((j%width-(width-1)*.5f)*1.6f,0,-j/width*1.65f);
+   a.runtimeAnimatorController=ctrl;a.applyRootMotion=false;a.SetFloat("Ritmo",1);a.SetFloat("Velocidad",.83f);a.Play("Normal",0,j*.15f);
+  }
+  cam.transform.position=count==1?new Vector3(.45f,1.55f,4.5f):new Vector3(0,width*1.36f,width*1.14f);
+  cam.transform.LookAt(new Vector3(0,1,-(width-1)*.75f));
+ }
+ void OnEnable(){
+  var loop=UnityEngine.LowLevel.PlayerLoop.GetCurrentPlayerLoop();
+  for(int i=0;i<loop.subSystemList.Length;i++){
+   if(loop.subSystemList[i].type!=typeof(UnityEngine.PlayerLoop.PostLateUpdate))continue;
+   var list=new System.Collections.Generic.List<UnityEngine.LowLevel.PlayerLoopSystem>(loop.subSystemList[i].subSystemList);
+   int pos=list.FindIndex(x=>x.type==typeof(UnityEngine.PlayerLoop.PostLateUpdate.UpdateAllSkinnedMeshes));
+   if(pos<0)throw new System.Exception("Missing skin phase");
+   list.Insert(pos+1,new UnityEngine.LowLevel.PlayerLoopSystem{type=typeof(AunariFilm),updateDelegate=Capture});
+   loop.subSystemList[i].subSystemList=list.ToArray();
+  }
+  UnityEngine.LowLevel.PlayerLoop.SetPlayerLoop(loop);
+ }
+ void Capture(){
+  if(!this||!enabled||stage<0||stage>=5)return;
+  angle=Mathf.Max(angle,Quaternion.Angle(probe.transform.localRotation,Quaternion.identity));
+  cam.Render();RenderTexture.active=cam.targetTexture;output.ReadPixels(new Rect(0,0,1600,900),0,0,false);RenderTexture.active=null;
+  var elapsed=timer.Elapsed.TotalMilliseconds;
+  if(n%108==18)File.WriteAllBytes(dir+stage+".jpg",output.EncodeToJPG(95));
+  if(n%108>=28)File.AppendAllText(dir+"times.csv",System.FormattableString.Invariant($"{stage},{n},{elapsed:F4}\n"));
+  if(n%108==107)Debug.Log("FILM "+n);
+  n++;timer.Restart();
+ }
+}
+#endif

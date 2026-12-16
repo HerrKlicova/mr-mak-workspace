@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" data-mak-report="document" data-mak-theme="custom">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mundo Vivo · Tres escuelas</title>
+<link rel="stylesheet" href="../../../_shared/report.css"><script defer src="../../../_shared/report.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101419;color:#f8eaca;font:15px system-ui}#lab{max-width:min(1230px,124vh);margin:auto;padding:16px}
+header,nav,footer,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:12px}
+small,output{font:600 11px system-ui;letter-spacing:.16em;color:#d9b786;text-transform:uppercase}
+button{color:#ebdcc6;background:#1a2229;border:1px solid #394047;padding:10px 14px;cursor:pointer;border-radius:4px;font:inherit}
+button:hover,button[aria-pressed=true]{border-color:var(--ink,#dbaf73);color:var(--ink,#dbaf73);background:#292c2e}
+nav button{flex:1;text-align:left;font:clamp(16px,2vw,24px) Georgia;min-height:78px}
+nav small{display:block;color:var(--ink);margin-bottom:5px}
+canvas{display:block;width:100%;margin-top:10px;background:#1d2634;border-radius:4px;cursor:crosshair;touch-action:manipulation}
+.row{margin:12px 0}input{flex:1;min-width:80px;accent-color:#e8bc78}#phase{min-width:108px;text-align:right}
+#lab p{line-height:1.55;margin:10px 0;color:#ddd6c9}footer{margin-top:12px;color:#acb5bd;font-size:13px}
+@media(max-width:600px){#lab{padding:9px}button{padding:9px;font-size:14px}nav button{padding:6px}#phase{min-width:80px;font-size:10px}small{font-size:10px}nav{gap:4px}}
+</style>
+<main id="lab">
+<header><small>Mundo Vivo &nbsp; / &nbsp; Vareth</small><small>Estudio de magia · 01</small></header>
+<nav><button style="--ink:#ffb562"><small>01 · Ascua</small>Bola de fuego</button><button style="--ink:#83e5fa"><small>02 · Marea</small>Aguja de sal</button><button style="--ink:#b6edc4"><small>03 · Luto</small>Coro de ausentes</button></nav>
+<canvas width="1440" height="720" aria-label="Hechizo sobre el puente de Vareth"></canvas>
+<div class="row"><button id="play">Pausa</button><button id="again">Lanzar</button><input id="seek" type="range" min="0" max="4600" value="0" aria-label="Tiempo"><output id="phase"></output></div>
+<div class="row"><button id="ready">Mano</button><button id="release">Lanzamiento</button><button id="peak">Impacto</button><button id="trace">Huella</button></div><p id="info"></p>
+<footer><button id="slow">× 0,25</button><button id="closeMark">Cerrar huella</button><button id="fx">Sin magia</button><button id="day">Luz de día</button><button id="wide">Vista táctica</button><button id="save">Guardar PNG</button></footer>
+<footer>Toca el puente para apuntar y lanzar. Arrastra la barra para estudiar un instante. Tiempos ilustrativos · Estudio 2D fuera de Unity.</footer>
+<details style="margin-top:16px"><summary style="cursor:pointer;color:#deb77d">Prueba en Unity · Dos ángulos</summary><p>Los tres impactos en una escena de prueba con partículas, geometría y planos animados. La escena aún no incluye personajes ni combate.</p><img loading="lazy" style="width:100%" src="front.png" alt="Unity · Impactos vistos de frente"><img loading="lazy" style="width:100%" src="angle.png" alt="Unity · Segunda pasada en perspectiva oblicua"></details></main><script src="study.js"></script></html>
+

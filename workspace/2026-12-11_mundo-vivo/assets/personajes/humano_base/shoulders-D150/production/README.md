@@ -1,0 +1,7 @@
+# D-153 · [Codex] 15 Dec 2026
+
+The approved D-150 direction now uses fitted meshes in the game. The head and torso collar were smoothed as one surface with matching normals, preserving rig, UV, skin and topology. The work baker applies the upper arm change before joining the surfaces. JointPlayback reconciles the collar after decoding in different coordinate spaces. Do not copy the temporary D-150 viewer scripts into a player.
+
+Authoring in Unity 6000.7.0f1 on a disposable f7c150e copy with the D-153 scripts. Store Form.cs, Forge.cs and Verify.cs in Assets/Editor. Preserve the generated Resources/MVForm pair and metadata before regenerating. Forge.Run writes new assets in an empty Resources/MVForm from the untouched prefab references. Keep the GUIDs when replacing the exported assets. Rebuild the generated work folder after changing anatomy. Use Verify.All with an empty verify directory then shipvideo.py at the root. Hald preview isolates the clip, the executable check includes the final left-arm pose.
+
+Editor measurements across 30 walk frames per body and 26 hammer frames. Neck gap below 0.001 mm and maximum normal difference 0.02 degrees. The 7 cm player metric uses the hammer object origin, which is intentionally offset from the grip. It does not measure a visible air gap. Outside scope: crowd LODs, replacement outfit art, custom animations and precise fingertip contact on every prop.

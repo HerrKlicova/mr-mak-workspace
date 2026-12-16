@@ -1,0 +1,142 @@
+using UnityEngine;
+using UnityEditor;
+using MV.Personajes;
+using MV.Visual;
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using static UnityEngine.Mathf;
+using V=UnityEngine.Vector3;
+using Q=UnityEngine.Quaternion;
+using O=UnityEngine.Object;
+public static class ArmTrial{
+ static string folder=Environment.GetEnvironmentVariable("ARM_OUT");
+ static T Load<T>(string p) where T:O=>AssetDatabase.LoadAssetAtPath<T>(p);
+ static float S(float a,float b,float x)=>SmoothStep(0,1,InverseLerp(a,b,x));
+ static float G(float x,float w)=>Exp(-x*x/(w*w));
+ static HumanWorkPose.Arm arm;
+ class Piece {
+  public SkinnedMeshRenderer skin;
+  public Mesh mesh;
+  public MeshRenderer rend;
+  public V[] pos; public bool upper; public V[] initial;
+  public Piece(SkinnedMeshRenderer sk,bool up){
+   skin=sk;upper=up;
+   var o=new GameObject("Trial");rend=o.AddComponent<MeshRenderer>();rend.sharedMaterials=sk.sharedMaterials;
+   mesh=new Mesh();o.AddComponent<MeshFilter>().sharedMesh=mesh;
+   var src=sk.sharedMesh;var bind=src.bindposes;var bones=sk.bones;
+   int k=Array.IndexOf(bones,up?arm.upper:arm.lower);
+   Debug.Log($"TRIAL {sk.name} {src.vertexCount} bone {k} {sk.transform.lossyScale}"); 
+   var matrix=bind[k];initial=src.vertices.Select(v=>matrix.MultiplyPoint3x4(v)).ToArray();
+  }
+  public void Bake(){
+   skin.BakeMesh(mesh);pos=mesh.vertices;
+   for(int i=0;i<pos.Length;i++)pos[i]=skin.transform.TransformPoint(pos[i]);
+  }
+ }
+ static Piece[] pieces;
+ static float Apply(){
+  V e=arm.lower.position, a=(e-arm.upper.position).normalized,b=(arm.hand.position-e).normalized;
+  V mid=(a+b).normalized,inside=(b-a).normalized;
+  if(inside.sqrMagnitude<.5f)inside=V.Cross(a,V.right).normalized;
+  V axis=V.Cross(mid,inside).normalized;
+  float angle=V.Angle(a,b),half=angle*Deg2Rad*.5f,flex=S(3,110,angle);
+  var sums=new Dictionary<Vector3Int,V>();
+  foreach(var piece in pieces){
+   piece.Bake();
+   var t=piece.upper?arm.upper:arm.lower;
+   for(int i=0;i<piece.pos.Length;i++){
+    V p=t.TransformPoint(piece.initial[i])-e;
+    V dir=piece.upper?a:b;
+    float s=V.Dot(p,dir),d=Abs(s);
+    if(d>.195f)continue;
+    V radius=p-s*dir;
+    var roll=Q.FromToRotation(dir,mid);
+    V spoke=roll*radius;
+    float side=piece.upper?-1:1;
+    var neutral=arm.support.rotation*Q.Inverse(t.rotation)*radius;
+    spoke=V.Lerp(neutral,spoke,S(0,.103f,d));
+    float q=V.Dot(spoke,inside),h=V.Dot(spoke,axis);
+    float inward=S(-.014f,.024f,q);
+    float narrow=G(s,.055f);
+    float bulk=piece.upper?G(d-.117f,.052f):G(d-.086f,.045f);
+    float muscle=S(.003f,.044f,q)*bulk;
+    float r=q*(1-.19f*narrow+.075f*bulk)+muscle*(piece.upper?.011f:.004f);
+    float lat=h*(1-.12f*narrow+.035f*bulk);
+    float outX=d*Cos(half)-r*Sin(half*S(0,.053f,d));
+    float outY=d*Sin(half)*S(0,.055f,d)+r*Cos(half*S(0,.053f,d));
+    outY-=.009f*G(s,.021f)*G(h,.024f)*S(-.014f,-.04f,q);
+    float u=d*Cos(half)-r*Sin(half);
+    float inX=Max(d*.062f,u);
+    float inY=d*Sin(half)+r*Cos(half)+.016f*S(.0f,.045f,q)*G(s,.046f);
+    float x=side*Lerp(outX,inX,inward),y=Lerp(outY,inY,inward);
+    V goal=e+mid*x+inside*y+axis*lat;
+    float blend=flex*(1-S(.119f,.185f,d));
+    piece.pos[i]=V.Lerp(piece.pos[i],goal,blend);
+   }
+   piece.mesh.vertices=piece.pos;piece.mesh.RecalculateNormals();piece.mesh.RecalculateBounds();
+   var ns=piece.mesh.normals;
+   for(int i=0;i<ns.Length;i++){var key=Vector3Int.RoundToInt(piece.pos[i]*20000);sums.TryGetValue(key,out var v);sums[key]=v+ns[i];}
+  }
+  foreach(var piece in pieces){
+   var ns=piece.mesh.normals;
+   for(int i=0;i<ns.Length;i++)ns[i]=sums[Vector3Int.RoundToInt(piece.pos[i]*20000)].normalized;
+   piece.mesh.normals=ns;
+  }
+  return angle;
+ }
+ public static void Run(){
+  var root=O.Instantiate(Load<GameObject>("Assets/unity-ready/humano_base/Trabajos/PF_Humano_Trabajos.prefab"));
+  var hands=root.GetComponent<HumanWorkPose>();arm=hands.right;var gear=root.GetComponent<WorkEquipment>();
+  var skins=root.GetComponentsInChildren<SkinnedMeshRenderer>();
+  Debug.Log("TRIAL "+string.Join(",",skins.Select(k=>k.name)));
+  pieces=new[]{"Arm_R","Forearm_R"}.Select(n=>new Piece(skins.Single(k=>k.name.EndsWith("_"+n)),n=="Arm_R")).ToArray();
+  var others=skins.Where(k=>!pieces.Any(o=>o.skin==k)).Select(sk=>{
+    var tmp=new GameObject(sk.name+" sample");var geo=new Mesh();tmp.AddComponent<MeshFilter>().sharedMesh=geo;
+    tmp.AddComponent<MeshRenderer>().sharedMaterials=sk.sharedMaterials;
+    tmp.transform.SetParent(sk.transform,false);sk.enabled=false;return (sk,geo);}).ToArray();
+  var restU=arm.upper.rotation;var restL=arm.lower.rotation;var restH=arm.hand.rotation;
+  var refDir=(arm.lower.position-arm.upper.position).normalized;
+  var cam=new GameObject("Camera").AddComponent<Camera>();cam.orthographic=true;
+  var sun=new GameObject("Sun").AddComponent<Light>();sun.type=LightType.Directional;
+  var dv=new GameObject("Look").AddComponent<DirectorVisual>();dv.ajustes=O.Instantiate(Load<AjustesVisuales>("Assets/_MV/Visual/AjustesVisuales.asset"));dv.sol=sun;dv.camara=cam;dv.Aplicar();
+  cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.18f,.21f,.24f);
+  int size=640;
+  var rt=new RenderTexture(size,size,24);cam.targetTexture=rt;
+  var img=new Texture2D(size,size,TextureFormat.RGB24,false);
+  AnimationMode.StartAnimationMode();
+  try{
+   for(int j=0;j<4;j++){
+    var clip=gear.clips[j==3?0:j];int total=j==3?120:RoundToInt(clip.length*30);
+    for(int f=0;f<=total;f+=Max(1,total/4)){
+     float phase=(float)f/total;
+     AnimationMode.BeginSampling();AnimationMode.SampleAnimationClip(root,clip,phase*clip.length);AnimationMode.EndSampling();
+     gear.Apply(j==3?-1:j,phase);hands.Apply();
+     if(j==3){
+      float bend=145*(.5f-.5f*Cos(2*PI*phase));
+      var down=new V(.16f,-1,.12f).normalized;
+      var align=Q.FromToRotation(refDir,down);
+      var lower=Q.AngleAxis(-bend,V.Cross(V.forward,down).normalized)*align;
+      arm.upper.rotation=align*restU;arm.lower.rotation=lower*restL;arm.hand.rotation=lower*restH;
+      hands.Apply();
+     }
+     foreach(var other in others)other.sk.BakeMesh(other.geo);
+     foreach(var piece in pieces){piece.skin.enabled=false;piece.rend.enabled=true;}
+
+     var angle=Apply();
+     var e=arm.lower.position;
+     Debug.Log($"TRIAL {j} {f} angle={angle:F1} S={arm.upper.position:F3} E={e:F3} W={arm.hand.position:F3} dist={V.Distance(pieces[0].pos[0],e)}");
+     V target=e+V.up*.055f+V.forward*.075f;
+     cam.orthographicSize=.365f;cam.transform.position=target+new V(3,.3f,j==3?.35f:1.75f);cam.transform.LookAt(target);
+     sun.transform.rotation=Q.LookRotation(new V(-1,-1,-.55f));sun.intensity=1.15f;
+     for(int i=0;i<2;i++){
+      if(i==0){foreach(var p in pieces){p.Bake();p.mesh.vertices=p.pos;p.mesh.RecalculateBounds();}}else Apply();
+      cam.Render();RenderTexture.active=rt;img.ReadPixels(new Rect(0,0,size,size),0,0);img.Apply();
+      File.WriteAllBytes(Path.Combine(folder,$"{j}_{f:000}_{i}.png"),img.EncodeToPNG());
+     }
+    }
+   }
+  }finally{AnimationMode.StopAnimationMode();}
+ }
+}

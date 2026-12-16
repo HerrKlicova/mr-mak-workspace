@@ -1,0 +1,25 @@
+ [MenuItem("MV/Personajes/D084/Bake work clips")]
+ public static void Work()=>Build(false);
+ [MenuItem("MV/Personajes/D084/Bake full library")]
+ public static void Full()=>Build(true);
+ public static void Build(bool includeAll){
+  if(AnimationMode.InAnimationMode()||EditorApplication.isPlayingOrWillChangePlaymode)
+   throw new InvalidOperationException("Exit preview or play mode before baking.");
+  if(AssetDatabase.IsValidFolder(Output.TrimEnd('/')))
+   throw new InvalidOperationException("Generated output already exists. Move it before rebaking.");
+  AssetDatabase.CreateFolder(Base.TrimEnd('/'),"Generated");
+  nodeCache=null;adjCache=null;
+  vis=new MeshRenderer[3];xr=new Mesh[3];samples.Clear();
+  try{Bake(includeAll);}
+  finally{
+   if(AnimationMode.InAnimationMode())AnimationMode.StopAnimationMode();
+   foreach(var go in temporary)if(go){
+    var mf=go.GetComponent<MeshFilter>();
+    if(mf&&mf.sharedMesh&&!AssetDatabase.Contains(mf.sharedMesh))O.DestroyImmediate(mf.sharedMesh);
+   }
+   foreach(var go in temporary)if(go)O.DestroyImmediate(go);
+   temporary.Clear();samples.Clear();nodeCache=null;adjCache=null;
+   EditorUtility.ClearProgressBar();
+  }
+ }
+ static void Bake(bool includeAll){

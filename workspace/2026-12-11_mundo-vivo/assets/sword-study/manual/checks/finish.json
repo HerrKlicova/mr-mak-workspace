@@ -1,0 +1,141 @@
+{
+  "status": "pass",
+  "finished": true,
+  "blockers": [],
+  "partial": [],
+  "notes": [
+    "density not judged on 4 parts; name them in the handoff: Amber Back, Amber Front, Bezel Back, Bezel Front"
+  ],
+  "path": "low",
+  "triangles": 1320,
+  "dimensions_m": [
+    0.24785,
+    0.08596,
+    1.0
+  ],
+  "uv": {
+    "passed": true,
+    "resolution": 2048,
+    "padding_px": 4.0,
+    "fill": 0.6966,
+    "density_spread": 1.0,
+    "stretched_area_share": 0.0061,
+    "worst_patch": {
+      "object": "Steel",
+      "polygon": 5,
+      "stretch": 4.023,
+      "centre": [
+        -0.00043,
+        0.00388,
+        0.45941
+      ],
+      "normal": [
+        -0.1806,
+        0.9814,
+        0.065
+      ]
+    }
+  },
+  "checks": 1,
+  "next": "Hand off.",
+  "rendered": [
+    "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\sword-study\\manual\\review\\sheet.png",
+    "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\sword-study\\manual\\review\\clay.png",
+    "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\sword-study\\manual\\review\\gloss.png",
+    "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\sword-study\\manual\\review\\wire.png",
+    "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\sword-study\\manual\\review\\joints.png",
+    "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\sword-study\\manual\\uv\\checker.png",
+    "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\sword-study\\manual\\uv\\uv.png",
+    "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\sword-study\\manual\\uv\\stretch.png",
+    "C:\\Dev\\mr-mak-workspace\\workspace\\2026-12-11_mundo-vivo\\assets\\sword-study\\manual\\uv\\worst-patch.png"
+  ],
+  "work": {
+    "measured": [
+      "Amber Back",
+      "Amber Front",
+      "Bezel Back",
+      "Bezel Front",
+      "Ember Crown",
+      "Leather",
+      "Lower band",
+      "Pommel",
+      "Steel",
+      "Upper band"
+    ],
+    "reused": [],
+    "pairs_measured": 14,
+    "pairs_reused": 0,
+    "pairs": [
+      [
+        "Amber Back",
+        "Bezel Back"
+      ],
+      [
+        "Amber Front",
+        "Bezel Front"
+      ],
+      [
+        "Bezel Back",
+        "Amber Back"
+      ],
+      [
+        "Bezel Front",
+        "Amber Front"
+      ],
+      [
+        "Ember Crown",
+        "Bezel Back"
+      ],
+      [
+        "Leather",
+        "Lower band"
+      ],
+      [
+        "Lower band",
+        "Leather"
+      ],
+      [
+        "Pommel",
+        "Lower band"
+      ],
+      [
+        "Steel",
+        "Ember Crown"
+      ],
+      [
+        "Upper band",
+        "Bezel Back"
+      ],
+      [
+        "Ember Crown",
+        "Upper band"
+      ],
+      [
+        "Upper band",
+        "Leather"
+      ],
+      [
+        "Lower band",
+        "Pommel"
+      ],
+      [
+        "Ember Crown",
+        "Bezel Front"
+      ]
+    ],
+    "uv": "measured",
+    "packs": {
+      "review": "rendered",
+      "uv": "rendered"
+    }
+  },
+  "timings": {
+    "marks": 0.005,
+    "contacts": 0.002,
+    "topology": 0.05,
+    "uv": 0.066,
+    "render": 1.437,
+    "files": 0.008,
+    "total": 1.568
+  }
+}

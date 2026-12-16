@@ -1,0 +1,22 @@
+  var sh=arm.upper.position;
+  // Same contact phase as V5. Build an orthogonal frame on the flexion plane.
+  float drive=f<=5?S(0,5,f):1-S(7,22,f);
+  float load=f<=5?S(0,4.6f,f):1-S(6,23,f);
+  float shoulder=Lerp(14,32,load);
+  float bend=Lerp(109,28,drive);
+  float wrist=Lerp(2,-8,drive);
+  float yaw=-12;
+  V lateral=Q.AngleAxis(yaw,V.up)*V.right;
+  V ahead=Q.AngleAxis(yaw,V.up)*V.forward;
+  V Aim(float pitch)=>ahead*Cos(pitch*Deg2Rad)+V.up*Sin(pitch*Deg2Rad);
+  Q Frame(float pitch)=>Q.LookRotation(V.Cross(Aim(pitch),lateral),lateral);
+  float pitch=shoulder-90+bend;
+  arm.upper.rotation=Frame(shoulder-90)*baseUpper;
+  arm.lower.rotation=Frame(pitch)*lower0;
+  Q palm=Frame(pitch+wrist);
+  arm.hand.rotation=palm*hand0;
+  handsUpdate();
+  V fore=(arm.hand.position-arm.lower.position).normalized;
+  V flexAxis=V.Cross(fore,arm.lower.position-sh).normalized;
+  var palmNormal=-(palm*V.up);
+  Debug.Log(FormattableString.Invariant($"NEUTRAL {f} {palmNormal.x:F6} {palmNormal.y:F6} {palmNormal.z:F6} {V.Angle(flexAxis,palm*V.up):F3} {V.Angle(fore,palm*V.right):F3} {V.Angle(arm.lower.position-sh,fore):F3}"));

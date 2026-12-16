@@ -1,0 +1,12 @@
+[MV-PRUEBA-COLONOS] OK    Martillear: golpe en el segundo 0,177 del clip (esperado 0,167, desvío máximo 12 ms)
+[MV-PRUEBA-COLONOS] RENDIMIENTO n= 1 cuerpo normal: media 0,18 ms · p95 0,24 ms · máx 0,79 ms · 0 con superficie corregida · memoria +-14,3 MB · GC 1 recolecciones, montón -1136 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] RENDIMIENTO n= 1 articulados: media 0,26 ms · p95 0,33 ms · máx 0,63 ms · 1 con superficie corregida · memoria +11,1 MB · GC 0 recolecciones, montón +2156 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] RENDIMIENTO n= 3 cuerpo normal: media 0,24 ms · p95 0,30 ms · máx 0,39 ms · 0 con superficie corregida · memoria +-11,1 MB · GC 0 recolecciones, montón +2108 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] RENDIMIENTO n= 3 articulados: media 0,63 ms · p95 0,91 ms · máx 1,17 ms · 3 con superficie corregida · memoria +28,7 MB · GC 1 recolecciones, montón -1216 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] RENDIMIENTO n= 5 cuerpo normal: media 0,35 ms · p95 0,49 ms · máx 0,64 ms · 0 con superficie corregida · memoria +-28,4 MB · GC 0 recolecciones, montón +2004 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] RENDIMIENTO n= 5 articulados: media 0,75 ms · p95 0,99 ms · máx 1,29 ms · 5 con superficie corregida · memoria +64,7 MB · GC 1 recolecciones, montón -1228 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] RENDIMIENTO n=10 cuerpo normal: media 0,33 ms · p95 0,50 ms · máx 0,98 ms · 0 con superficie corregida · memoria +-64,8 MB · GC 1 recolecciones, montón -1232 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] RENDIMIENTO n=10 articulados: media 1,82 ms · p95 2,12 ms · máx 2,44 ms · 10 con superficie corregida · memoria +78,9 MB · GC 1 recolecciones, montón -1172 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] RENDIMIENTO n=20 cuerpo normal: media 0,54 ms · p95 0,74 ms · máx 1,01 ms · 0 con superficie corregida · memoria +-77,8 MB · GC 1 recolecciones, montón -1280 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] RENDIMIENTO n=20 articulados: media 3,33 ms · p95 3,97 ms · máx 6,25 ms · 20 con superficie corregida · memoria +109,3 MB · GC 1 recolecciones, montón -1212 KB en 360 fotogramas
+[MV-PRUEBA-COLONOS] FIN fallos=0 errores_log=0 violaciones_de_cuerpo=0

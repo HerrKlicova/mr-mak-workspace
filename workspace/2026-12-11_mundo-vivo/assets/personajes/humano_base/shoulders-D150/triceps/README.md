@@ -1,0 +1,3 @@
+# D-150 · 15 Dec 2026 [Codex]
+
+Eugenio accepted the front of study 9 and identified a hollow posterior upper arm on both profiles. Study 14 preserves the front outline and restores triceps depth in the same isolated prepared Unity project. Use these two .txt sources as .cs files instead of the parent versions, run Ax.Run, then triceps.py and sections.py. The new displacement is posterior only and fades to zero at the modular cuts. The projected frontal masks at 720 × 840 differed by zero pixels for each body. At 1.28 m the sampled right arm depth increased from 9.6 to 12.6 cm (female) and 11.4 to 15.2 cm (male). Four shoulder rings retained 21 points each. Review the profile and rear view before integration. Motion and contacts remain untested.

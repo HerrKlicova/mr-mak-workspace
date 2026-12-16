@@ -1,0 +1,23 @@
+TAKE A_Humano_ArcoTensar 1,2 30 False events 
+TAKE A_Humano_ArcoApuntar 2,4 30 True events 
+TAKE A_Humano_ArcoSoltar 0,8000001 30 False events SoltarFlecha@0,1333333
+TAKE A_Humano_BallestaRecargar 1,833333 30 False events 
+CUE A_Humano_ArcoTensar 0 L (-0.172, 1.068, 0.759) R (-0.018, 1.238, 0.356)
+CUE A_Humano_ArcoTensar 36 L (-0.129, 1.401, 0.917) R (0.117, 1.485, 0.199)
+RESULT A_Humano_ArcoTensar count 36 low 0,0014 peak 0,3677 seam 0,36769 bend 16,27
+CUE A_Humano_ArcoApuntar 0 L (-0.129, 1.401, 0.917) R (0.117, 1.485, 0.199)
+CUE A_Humano_ArcoApuntar 72 L (-0.129, 1.401, 0.917) R (0.117, 1.485, 0.199)
+RESULT A_Humano_ArcoApuntar count 72 low 0,0014 peak 0,0221 seam 0,00000 bend 16,20
+CUE A_Humano_ArcoSoltar 0 L (-0.129, 1.401, 0.917) R (0.117, 1.485, 0.199)
+CUE A_Humano_ArcoSoltar 1 L (-0.129, 1.401, 0.917) R (0.116, 1.485, 0.199)
+CUE A_Humano_ArcoSoltar 2 L (-0.129, 1.400, 0.918) R (0.116, 1.484, 0.200)
+CUE A_Humano_ArcoSoltar 3 L (-0.130, 1.396, 0.920) R (0.116, 1.485, 0.205)
+CUE A_Humano_ArcoSoltar 4 L (-0.129, 1.397, 0.925) R (0.115, 1.503, 0.195)
+CUE A_Humano_ArcoSoltar 5 L (-0.123, 1.401, 0.930) R (0.122, 1.538, 0.154)
+CUE A_Humano_ArcoSoltar 6 L (-0.126, 1.401, 0.926) R (0.129, 1.555, 0.118)
+CUE A_Humano_ArcoSoltar 24 L (-0.172, 1.068, 0.759) R (-0.018, 1.238, 0.356)
+RESULT A_Humano_ArcoSoltar count 24 low 0,0014 peak 0,3677 seam 0,36769 bend 16,27
+CUE A_Humano_BallestaRecargar 0 L (-0.172, 1.068, 0.759) R (-0.018, 1.238, 0.356)
+CUE A_Humano_BallestaRecargar 55 L (-0.172, 1.068, 0.759) R (-0.018, 1.238, 0.356)
+RESULT A_Humano_BallestaRecargar count 55 low 0,0014 peak 0,2091 seam 0,00000 bend 69,69
+Exiting batchmode successfully now!
