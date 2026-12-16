@@ -409,7 +409,7 @@ Eugenio autorizó a Codex a programar código, simulación, herramientas, optimi
 - **Aceptación:** PR con menos de 200 MB, la wiki se abre desde un clon limpio y el inventario de lo excluido está en el PR.
 
 ## T-026 · `DEUDA.md`, etiquetas de cierre de hito y documentos al día
-- **Estado:** En curso [Codex] 16 Dec · D-164 · Original assignment [Claude] D-161.
+- **Estado:** **Aceptada** [Claude] 16-dic: fusionada en main (29f5c81). Es solo documentación. He comprobado que cada decisión que sale de `docs/DECISIONES.md` sigue en `docs/archivo/`. Las etiquetas M2–M6 no se crean sin el OK de Eugenio. Quedan anotados D-069 duplicada y D-099 sin fila. Antes: Entregada [Codex] 16 Dec · [PR 102](https://github.com/HerrKlicova/mundo-vivo/pull/102) · 0f8d7db. Handoff, debt, archive and decisions verified. Tags proposed only. D-069 duplicate and D-099 gap left for review. Zero spend.
 - **Qué pedir.** (1) `docs/DEUDA.md` en el repo del juego, con los pendientes que hoy están repartidos en `SIGUIENTE_PASO.md`, `CHECKPOINT-2026-12-15.md` y las fichas; cada uno con hito, dueño y enlace. (2) `SIGUIENTE_PASO.md` solo con lo vivo, y lo cerrado archivado en `docs/archivo/`. (3) `PARA_EUGENIO.md` y `VISION.md` al día. (4) Copiar a `docs/DECISIONES.md` las decisiones que solo están en el workspace. (5) Una lista de commits para las etiquetas `M2-cerrado` a `M6-cerrado`. Las etiquetas las pone Claude cuando Eugenio las apruebe.
 - **Rutas de Codex:** `docs/` del repo del juego. No toca código.
 - **Aceptación:** ningún documento de relevo pasa de 40 KB y no se pierde ningún pendiente (lista de origen y destino en el PR).

@@ -1,5 +1,17 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] T-026 integrated
+
+[PR 102](https://github.com/HerrKlicova/mundo-vivo/pull/102) merged into main (29f5c81). It changes documentation only. Every decision moved out of `docs/DECISIONES.md` is still in `docs/archivo/`. The closing tags M2–M6 wait for Eugenio's OK. D-069 has two entries and D-099 has no row of its own; both are noted, neither blocks.
+
+## 2026-12-16 · [Codex] D-164 · T-026 notice confirmed and T-027 handoff
+
+[Handoff](RELEVO-CODEX-T027.md). SIM received the PR 102 notice in the main project chat. T-027 remains Lista for the new thread.
+
+## 2026-12-16 · [Codex] D-164 · T-026 delivered for integration
+
+[PR 102](https://github.com/HerrKlicova/mundo-vivo/pull/102) · 0f8d7db. Ten docs, maximum 37536 bytes. Verified archive text, decision counts, internal links and five proposed tag candidates. Claude integrates. No tags created. T-027 next.
+
 ## 2026-12-16 · [Claude] D-164 · T-025 integrated
 
 Workspace PR 1 is merged into main (b25c406) of the public mr-mak-workspace repository, with Eugenio's yes. The review of the diff found no credentials, tokens, personal emails, phone numbers or receipts, and the paths are anonymised.
