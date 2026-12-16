@@ -481,8 +481,14 @@ Mismas reglas que el reparto D-161: una rama `codex/t0xx-…` desde `main` por t
 - **Depende de:** nada para el generador. T-031 para verlo cómodo en el panel.
 - **Aceptación:** la misma partida da los mismos nombres. Pasan las pruebas del núcleo, incluidas las nuevas, y los goldens siguen sin cambios. Claude lo integra y comprueba que una obra maestra del taller sale con nombre.
 
+## [Claude] T-034 `Lista` con OK de Eugenio (16-dic)
+
+**Prompt para Codex (pegar tal cual):**
+
+> Haz T-034 de `TAREAS-CODEX.md` del workspace de Mundo Vivo, que está en `Lista`. Usa una rama `codex/t034-panel-mando` desde `main` y un PR propio, y toca solo `Assets/_MV/Mundo/PanelInventario.cs`. Antes de empezar, lee D-174 y el estado de T-031 en la misma ficha. La Y del mando ya abre el panel desde `InterfazMundo`, y `EfectosEquipo.PuedeReparar` ya da costes sin tocar nada. Para los materiales válidos del Taller no cambies el núcleo: pide `Fabricar.MaterialesPara(tipo)` en tu entrega y deja el botón preparado para usarla. Apunta una entrada `[Codex]` en `CHANGELOG.md` y el estado y la entrega en la ficha. No cambies parámetros de equilibrio ni toques escenas, prefabs o assets de ajustes. Nada de gasto de pago sin el OK de Eugenio. Claude integra y acepta.
+
 ## T-034 · Panel I v2: lo que falta con mando (M8)
-- **Estado:** Propuesta [Claude] 16-dic · tras integrar T-031 (PR 121) · pendiente del OK de Eugenio.
+- **Estado:** **Lista** [Claude] 16-dic · OK de Eugenio en el chat del proyecto («vale márcalos»). Antes: Propuesta tras integrar T-031 (PR 121).
 - **Por qué.** Con mando, la pestaña «Inventario» del panel I solo cambia de pestaña o se cierra. Poner, quitar y mover piezas entre persona, carro y armería siguen pidiendo ratón. En la pestaña Taller, «Cambiar material» recorre todos los materiales, también los que no tienen sentido para esa pieza (una espada de tela).
 - **Qué pedir.** (1) Navegación con mando en la pestaña Inventario: elegir persona, ranura o pieza y hacer Poner, Quitar, Carro y Armería con A, con el mismo esquema LB/RB, cruceta y A/B de las otras pestañas. (2) En Taller, ofrecer solo los materiales que el núcleo acepte para esa pieza. Claude añade al núcleo la consulta `Fabricar.MaterialesPara(tipo)` cuando Codex la pida, y Codex no toca el núcleo.
 - **Pasos para reproducir.** Abre una partida, pulsa Y con mando y queda en la pestaña Inventario: con la cruceta no se elige ninguna pieza. Pasa a Taller con RB y pulsa «Cambiar material» varias veces: sale tela para una espada.
