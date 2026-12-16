@@ -334,7 +334,7 @@ Arquitectura de M6: [página de M6](https://claude.ai/artifact/BRLqATjYFUy6KDsif
 - **Aceptación:** Claude da de alta los objetos en M8. Un mago de la partida equipa foco y runas en el panel I y lanza una receta con runa, y las piezas se ven en la mano o el cinto, sin cajas de color.
 
 ## T-019 · VFX de las formas de receta y del aviso de Retardo
-- **Estado:** En curso [Codex] · D-169 · [Blender studies](assets/magia-vfx/Bruma169/index.html) awaiting visual approval. Rejected [prototype](assets/magia-vfx/T019/index.html). No integration. PR 110 closed unmerged.
+- **Estado:** En curso [Codex] · D-169 · [Blender studies](assets/magia-vfx/Bruma169/index.html) · Ascua needs ground eruptions and airborne debris as in VII.1. Marea needs stationary 3D ice after emergence. Other forms pending review. Rejected [prototype](assets/magia-vfx/T019/index.html). No integration. PR 110 closed unmerged.
 - **Por qué.** Desde Slice D (PR 85, D-145), las formas **abanico** (cono de 6 m), **pulso** (alrededor del mago, 3 m) y **sello** (marca en el suelo que salta cuando alguien la pisa) y el **aviso de Retardo** usan el estallido de su hechizo base y marcas provisionales.
 - **Qué pedir.** Un efecto por forma para cada uno de los tres hechizos de VII.1 (Ascua, Marea y Luto), y el aviso de Retardo (lo que se ve entre lanzar y que salte). Lenguaje de VII.1 y Bruma, con una imagen de referencia por efecto antes de implementarlo y sin círculos artificiales. El tamaño sale de un parámetro, según D-149 (1C y 2B, aprobadas por Eugenio).
 - **[Claude] 15-dic · Sello tras D-157.** Ya en `main` ([PR 94](https://github.com/HerrKlicova/mundo-vivo/pull/94)). El evento `Zona` sale al ponerlo, pero tarda `sello_armado` = 1 s en armarse y luego dura 6 s. El efecto debería distinguir «puesto, aún sin armar» de «armado». Si se pide en suelo ocupado no se pone (`Cancelado` o `Fallo` con `SueloOcupado`) y no debe dejar marca.
@@ -342,7 +342,7 @@ Arquitectura de M6: [página de M6](https://claude.ai/artifact/BRLqATjYFUy6KDsif
 - **Aceptación:** Claude los conecta en `AjustesMagia ▸ Efectos` con lo actual de respaldo. `-mvPruebaMagia` y `-mvPruebaMagiaBatalla` siguen en verde, y 20 a la vez no cuestan más que con VII.1.
 
 ## T-020 · Vuelo de la Aguja de sal y de los demás proyectiles
-- **Estado:** En curso [Codex] · D-169 · [Blender studies](assets/magia-vfx/Bruma169/index.html) awaiting visual approval. Rejected [prototype](assets/magia-vfx/T020/index.html). No integration. PR 110 closed unmerged.
+- **Estado:** En curso [Codex] · D-169 · [Blender studies](assets/magia-vfx/Bruma169/index.html) · Salt needle rejected as too simple. New visual design required. Rejected [prototype](assets/magia-vfx/T020/index.html). No integration. PR 110 closed unmerged.
 - **Por qué.** Solo la Bola de fuego tiene vuelo propio (Ascua 3, D-141). La Aguja de sal y los demás proyectiles del catálogo vuelan con el provisional.
 - **Qué pedir.** El vuelo de la Aguja de sal y de los demás proyectiles que hoy usan el provisional, con el lenguaje de VII.1 y una referencia por efecto. Debe seguir la trayectoria real del proyectil, como `VueloAscua.cs`.
 - **Aceptación:** como en T-019, con el vuelo nuevo en `AjustesMagia` y el provisional de respaldo.
@@ -440,8 +440,16 @@ Eugenio autorizó a Codex a programar código, simulación, herramientas, optimi
 - **Rutas de Codex:** archivos nuevos en `Assets/_MV/Nucleo/Economia/` y sus pruebas en `Tools/nucleo-tests/`. Claude hace el mapa, la interfaz y el guardado en Unity.
 - **Aceptación:** pruebas nuevas y las 493 de antes sin fallos, M7 v2 sin regresiones fuera de la economía, y guardado compatible (Claude lo verifica).
 
+## [Claude] Reparto M8 del 16-dic (T-031 a T-033 `Lista` con OK de Eugenio)
+
+Mismas reglas que el reparto D-161: una rama `codex/t0xx-…` desde `main` por tarea, solo en las rutas de su ficha, PR propio, entrada `[Codex]` en `CHANGELOG.md`, y Claude integra y acepta. Orden propuesto: T-031 (lo que más se nota al jugar), T-032 y T-033. T-032 y T-033 no comparten rutas con T-031 y pueden ir en paralelo.
+
+**Prompt para Codex (pegar tal cual):**
+
+> Revisa en `TAREAS-CODEX.md` del workspace de Mundo Vivo las tareas T-031, T-032 y T-033, que están en `Lista`. Hazlas por ese orden, siguiendo el «Reparto M8 del 16-dic». Cada tarea va en su rama `codex/t0xx-…` desde `main` y en su PR, solo en las rutas de su ficha, con una entrada `[Codex]` en `CHANGELOG.md` y el estado y la entrega anotados en su ficha. Antes de empezar, lee D-168 y D-170 en `DECISIONES.md` y el núcleo de `Assets/_MV/Nucleo/Equipo/`, sobre todo `EfectosEquipo`, `Botin`, `MercadoEquipo` y `Fabricar`. En T-031 no cambies el núcleo: si falta una función, pídela en tu entrega. En T-033, el generador no usa el azar de la partida y los goldens no cambian. No cambies parámetros de equilibrio ni toques escenas, prefabs o assets de ajustes. Nada de gasto de pago sin el OK de Eugenio. Claude integra y acepta cada entrega.
+
 ## T-031 · Panel I v2: el equipo sin consola (M8)
-- **Estado:** Propuesta [Claude] 16-dic · M8-E3..E5 en main (PRs 114, 115 y 117) · pendiente del OK de Eugenio.
+- **Estado:** **Lista** [Claude] 16-dic · OK de Eugenio en el chat del proyecto («vale»). Antes: Propuesta · M8-E3..E5 en main (PRs 114, 115 y 117).
 - **Por qué.** Arreglar, desguazar, vender, comprar, recoger el botín y encargar piezas solo se hacen hoy desde la consola del panel I (`ConsolaEquipo`). El jugador no ve el desgaste ni sabe que existen esas acciones.
 - **Qué pedir.** En el panel I: una barra o marca de desgaste por pieza («rota» bien visible) y botones contextuales que llamen a lo que ya existe en el núcleo, sin reglas nuevas. Los botones son Arreglar y Desguazar (`EfectosEquipo.Reparar`, `EfectosEquipo.Desguazar`), Vender y Comprar en un mercado (`MercadoEquipo`), Recoger el campo cercano (`Botin.Recoger` y `Botin.RecogerTodo`) y Encargar en tu pueblo con taller (`Fabricar.Encargar`, con su lista de encargos y su avance). Cada botón enseña el coste o el motivo por el que no se puede, con el texto de `motivo` que devuelven esas funciones. Debe usarse con ratón y con mando.
 - **Rutas de Codex:** `Assets/_MV/Mundo/PanelInventario.cs` y los recursos de interfaz nuevos que necesite. El núcleo (`Assets/_MV/Nucleo/Equipo/`) no se toca: si falta una función, Codex la pide en el hilo y Claude la añade.
@@ -449,7 +457,7 @@ Eugenio autorizó a Codex a programar código, simulación, herramientas, optimi
 - **Aceptación:** todas las acciones se pueden hacer sin consola y en una partida normal. Pasan las pruebas del núcleo (528) y `-mvPruebaMundo` sin fallos, y hay capturas del panel con una pieza rota, el mercado, el botín y el taller. Claude lo verifica en lote.
 
 ## T-032 · Kits de tropa por cultura (M8)
-- **Estado:** Propuesta [Claude] 16-dic · desarrolla D-168 · pendiente del OK de Eugenio.
+- **Estado:** **Lista** [Claude] 16-dic · OK de Eugenio en el chat del proyecto («vale»). Antes: Propuesta · desarrolla D-168.
 - **Por qué.** `Datos/equipo/kits.csv` da un mismo kit a cada tropa, sea cual sea su cultura. Hald, Aunari, Marenza y las demás culturas deberían vestir y armarse distinto, con materiales y piezas propias.
 - **Qué pedir.** Datos y no código: una columna o un archivo de kits por cultura y tropa con las piezas de `Datos/equipo/tipos.csv` y los materiales de `materiales.csv`, más las piezas nuevas que hagan falta, cada una con su peso, su producto y su ranura, siguiendo las tablas actuales. Por cada cultura, una nota de una línea sobre su estilo. Si un kit pide una pieza que no existe, la añade a `tipos.csv`.
 - **Rutas de Codex:** `Datos/equipo/kits.csv` (o un `kits_cultura.csv` nuevo), `Datos/equipo/tipos.csv` y `materiales.csv`. Claude hace la lectura por cultura en `DatosEquipo` y `EfectosEquipo.Kit`.
@@ -457,7 +465,7 @@ Eugenio autorizó a Codex a programar código, simulación, herramientas, optimi
 - **Aceptación:** cada cultura jugable tiene su kit para todas las tropas de `kits.csv`, las pruebas del núcleo cargan los datos sin errores y no hay piezas sin modelo visible en E6, o quedan apuntadas para Codex.
 
 ## T-033 · E7: piezas con nombre (M8, opcional)
-- **Estado:** Propuesta [Claude] 16-dic · desarrolla D-109 y D-170 · pendiente del OK de Eugenio.
+- **Estado:** **Lista** [Claude] 16-dic · OK de Eugenio en el chat del proyecto («vale»). Antes: Propuesta · desarrolla D-109 y D-170.
 - **Por qué.** `Objeto` ya tiene `Nombre`, `Autor`, `Cultura` y procedencia (lugar y día), pero nada los llena salvo el taller (E5). Las piezas con historia («la espada de Brenna, forjada en Valdeoro el año 12») hacen que el botín y la herencia importen.
 - **Qué pedir.** (1) Tablas de nombres por cultura y clase de pieza, con fórmulas del tipo «{epíteto} de {persona}» o «{nombre propio}». (2) Un generador determinista en el núcleo, `Assets/_MV/Nucleo/Equipo/PiezasConNombre.cs`, que dé nombre a una pieza a partir de una semilla de la partida, de su autor y de su procedencia, sin usar el azar de la partida (los goldens no deben cambiar). Cuándo nace una pieza con nombre: obra maestra del taller (calidad máxima en E5), la pieza de un jefe de banda muerto en el botín (E4) y las de la gente con nombre en la historia (D-103). (3) Pruebas en `Tools/nucleo-tests/PiezasConNombrePruebas.cs`.
 - **Rutas de Codex:** `Datos/equipo/nombres_piezas.csv`, `Assets/_MV/Nucleo/Equipo/PiezasConNombre.cs` (con su `.meta`) y su archivo de pruebas. Claude llama al generador desde `Fabricar.Dia`, `Botin.Abrir` y la historia, y lo enseña en el panel.
