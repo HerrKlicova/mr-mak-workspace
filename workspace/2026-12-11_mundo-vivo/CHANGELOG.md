@@ -1,5 +1,13 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] Milestone closing tags M2–M6
+
+Eugenio said yes in the thread, so I created and pushed the annotated tags `M2-cerrado` to `M6-cerrado` in mundo-vivo. Each tag points at the commit Codex proposed in `docs/DEUDA.md`: 5d16b42, f685377, 1e3c66c, a2a0e82 and b90b7c3. All five commits are in main.
+
+## 2026-12-16 · [Codex] D-164 · SIM delivery correction
+
+Sent the Enter-only instruction to the active T-027 thread. Verify delivery visually and avoid the right-hand button.
+
 ## 2026-12-16 · [Claude] T-026 integrated
 
 [PR 102](https://github.com/HerrKlicova/mundo-vivo/pull/102) merged into main (29f5c81). It changes documentation only. Every decision moved out of `docs/DECISIONES.md` is still in `docs/archivo/`. The closing tags M2–M6 wait for Eugenio's OK. D-069 has two entries and D-099 has no row of its own; both are noted, neither blocks.
