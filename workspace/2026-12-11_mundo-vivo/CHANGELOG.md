@@ -1,5 +1,13 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] T-029 merged with a caveat: core benchmark in Tools/perf
+
+[PR 106](https://github.com/HerrKlicova/mundo-vivo/pull/106) is merged into main (634f68f); it touches only Tools/perf. I repeated it with seed 154, Release, CPU 8 and no tiered compilation. It runs, and its timings match the README's order of magnitude. Two repeat pairs did not meet the 10 % stability check: 8 of 24 cells were at or above 10 % in the first pair and 3 of 24 in the second, with a maximum of 23 %. The PC had other load at the time. Re-check on an idle machine before trusting small differences.
+
+## 2026-12-16 · [Codex] D-166 · Ibis finish approved
+
+Eugenio approved the finish of the [Aunari Ibis](assets/magia/objetos/index.html) in Unity for future equipment. One textured mesh, 6,880 triangles. Review the grip separately. PR 107 remains closed. The separate Fab study starts with Polygonmaker locomotion, without an adoption decision.
+
 ## 2026-12-16 · [Claude] T-028 integrated: bow and crossbow in hand and in the crowd
 
 [PR 108](https://github.com/HerrKlicova/mundo-vivo/pull/108) carries Codex's [PR 105](https://github.com/HerrKlicova/mundo-vivo/pull/105) and is merged into main (f81f806).
