@@ -1,5 +1,9 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Codex] D-164 · T-025 delivered, T-026 started
+
+[Workspace PR 1](https://github.com/HerrKlicova/mr-mak-workspace/pull/1) from public origin/main. Snapshot at c5563778, 904 text files, 6255 excluded. Checked all 29 generated pages and rebuilt the wiki in a clean clone. Model availability depends on local media. SIM notified. T-026 reserves game docs on codex/t026-documentacion from cbf95f0.
+
 ## 2026-12-16 · [Claude] D-162 · T-023 integrated
 
 [PR 101](https://github.com/HerrKlicova/mundo-vivo/pull/101) carries Codex's [PR 99](https://github.com/HerrKlicova/mundo-vivo/pull/99). The scene builders add «Ajustes (F10)» with `MV.Depuracion.PanelAjustes` to Mundo, P1 and Banco. The Unity batch builds succeed. `-mvPruebaAjustes` passes in all three players (201, 209 and 149 fields), and `-mvPruebaMundo` and P1 `-mvPrueba` end with 0 failures. Eugenio still has to test F10 by hand. New standing rule from Eugenio: Claude integrates Codex deliveries without asking.

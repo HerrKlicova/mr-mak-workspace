@@ -401,7 +401,7 @@ Eugenio autorizó a Codex a programar código, simulación, herramientas, optimi
 - **Aceptación:** dos lotes idénticos byte a byte, `check.py` ampliado con las columnas nuevas, informe en `M7/` del workspace con la causa principal de cada resultado, y las 493 pruebas del núcleo sin fallos.
 
 ## T-025 · Poner el workspace de Mundo Vivo en git
-- **Estado:** En curso [Codex] D-164 · codex/workspace-git. Previously Lista [Claude] 16-dic · D-161 · OK de Eugenio en el hilo del proyecto («Que las marque ya»).
+- **Estado:** Entregada [Codex] D-164 · [Workspace PR 1](https://github.com/HerrKlicova/mr-mak-workspace/pull/1) · c5563778. Public text snapshot, 904 files and EXCLUDED.csv. Clean clone and 29 wiki pages checked. Media remain local. SIM notified.
 - **Por qué.** De 7,3 GB solo unos 50 ficheros están en `mr-mak-workspace`. DECISIONES, CHANGELOG, TAREAS-CODEX y la wiki solo existen en el disco de Eugenio.
 - **Qué pedir.** Una rama `codex/workspace-git` del repo `mr-mak-workspace` que siga todo el texto (`.md`, `.json`, `.html`, `.js`, `.css`, `.csv` pequeños, fuentes de la wiki) y deje fuera los binarios pesados con `.gitignore`. Un inventario de lo excluido, con su tamaño. Si conviene LFS para imágenes pequeñas, proponerlo sin activarlo.
 - **Rutas de Codex:** `.gitignore` del workspace y la rama nueva. No mezclar con los cambios sin confirmar que ya hay en `mr-mak-workspace`.
@@ -409,7 +409,7 @@ Eugenio autorizó a Codex a programar código, simulación, herramientas, optimi
 - **Aceptación:** PR con menos de 200 MB, la wiki se abre desde un clon limpio y el inventario de lo excluido está en el PR.
 
 ## T-026 · `DEUDA.md`, etiquetas de cierre de hito y documentos al día
-- **Estado:** Lista [Claude] 16-dic · D-161 · OK de Eugenio en el hilo del proyecto («Que las marque ya»).
+- **Estado:** En curso [Codex] 16 Dec · D-164 · Original assignment [Claude] D-161.
 - **Qué pedir.** (1) `docs/DEUDA.md` en el repo del juego, con los pendientes que hoy están repartidos en `SIGUIENTE_PASO.md`, `CHECKPOINT-2026-12-15.md` y las fichas; cada uno con hito, dueño y enlace. (2) `SIGUIENTE_PASO.md` solo con lo vivo, y lo cerrado archivado en `docs/archivo/`. (3) `PARA_EUGENIO.md` y `VISION.md` al día. (4) Copiar a `docs/DECISIONES.md` las decisiones que solo están en el workspace. (5) Una lista de commits para las etiquetas `M2-cerrado` a `M6-cerrado`. Las etiquetas las pone Claude cuando Eugenio las apruebe.
 - **Rutas de Codex:** `docs/` del repo del juego. No toca código.
 - **Aceptación:** ningún documento de relevo pasa de 40 KB y no se pierde ningún pendiente (lista de origen y destino en el PR).
