@@ -1,5 +1,29 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Codex] T-021 delivered
+
+[PR 116](https://github.com/HerrKlicova/mundo-vivo/pull/116) 391e17c · [Review](assets/economia/convoyes/index.html) · D-148. Wagon and trader with contraband palettes. Unity rotations and camera tests. Limited visibility at 60 and length 0.4. Claude owns integration and gameplay checks.
+
+## 2026-12-16 · [Codex] D-169 · [Bruma workshop](assets/magia-vfx/Bruma169/index.html)
+
+T-019 and T-020 visual studies only. Blender 5.2.1, three GPU fields, three verified exports, wet courtyard, mineral clusters and the original singer. Fixed-camera compositing. Approval pending. No game handoff.
+
+## 2026-12-16 · [Claude] M8 equipment: E3 effects, E4 loot and E5 crafting in main (D-168, D-170)
+
+E1 (core) and E2 (panel I, coloured boxes) were already in main since PR 83, so this thread started at E3.
+- **E3** ([PR 114](https://github.com/HerrKlicova/mundo-vivo/pull/114), merged): `Datos/equipo/kits.csv` gives each troop type its standard kit. Effects are measured against that kit, so anyone wearing exactly their kit fights and is wounded as before M8 and balance does not move until someone changes their gear. Weapon and armour scale fight strength (0.4–1.6), armour scales wound severity on the part it covers (0.3–1.5), 3D damage dealt and taken, wear per wound, per fight and per 3D hit, broken pieces do nothing, repair in your workshop or at a market, scrap broken pieces. Personal load slows walking. No random draws added. D-168 records the numbers, all provisional and live in `AjustesEquipo.asset`.
+- **E4** ([PR 115](https://github.com/HerrKlicova/mundo-vivo/pull/115), merged): fallen bandits drop part of their kit, worn; your fallen companions drop what they carried. The field stays on the map for 6 days; you collect it to the cart when close, otherwise locals take it and intact pieces enter that market as one unit of their product (D-100). Buy and sell single pieces at markets. A "Collect loot" button on the skirmish result.
+- **E5** ([PR 117](https://github.com/HerrKlicova/mundo-vivo/pull/117), merged): order a piece from a settler in your village with a workshop (M6). Material leaves the storehouse by weight; time by weight and craft skill; quality fixed at order time from craft, workshop level and tools, no random draws. The finished piece goes to the armoury with maker, culture and origin (D-170).
+- Tests: core 528/528. Unity batch build of the Mundo scene and `-mvPruebaMundo` 124 OK / 0 failures on main + E3..E5; the test skirmish ends exactly as in main.
+- Proposed for Codex (awaiting Eugenio's OK, not yet in TAREAS-CODEX): inventory panel v2 (wear bar and repair/scrap/sell/buy/loot/order buttons in panel I instead of the console), per-culture kits data, and E7 named pieces. E6 visual kit is already Codex's.
+
+## 2026-12-16 · [Codex] D-167 · Partial grip targets and Fab follow-up
+
+[PR 113](https://github.com/HerrKlicova/mundo-vivo/pull/113) merged at db423b5 after T-018. This replaces the earlier 9147465 delivery. P1 verified both requested hand weights and 0.0000 mm added motion at 50%, 86%, 90% and 100% final closure. These are final target poses. The earlier halfway measurement does not describe this build. The optional and original suites passed 71 and 45 checks. Village passed 16 and Mundo passed 122. The campaign showed the focus on the belt with the right hand occupied. Individual focus fit in the hand remains a visual check. Delivered ~/MundoVivo/Hald-D167-db423b5 with 556 files verified against the builds. F7 resets to the original on a new spawn.
+
+[Fab](FAB.md) reviews the remaining candidates at Eugenio’s request. Elf Arden for equip and unequip gestures, Forest Animals for a separate wildlife study. Recommendations only. No additional downloads, spending or approval. Both Fab and Hald A/B verified at widths of 1440 and 390. Use the full-size video link on narrow screens.
+
+
 ## 2026-12-16 · [Claude] T-018 merged: foci and rune plates as M8 equipment
 
 [PR 112](https://github.com/HerrKlicova/mundo-vivo/pull/112) is in main (9c75420) and also closes Codex's PR 109.
