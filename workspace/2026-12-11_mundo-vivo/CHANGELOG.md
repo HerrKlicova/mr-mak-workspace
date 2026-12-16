@@ -1,5 +1,106 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] T-018 merged: foci and rune plates as M8 equipment
+
+[PR 112](https://github.com/HerrKlicova/mundo-vivo/pull/112) is in main (9c75420) and also closes Codex's PR 109.
+- The `foco` slot is active, and there is a new `cinto` bag for up to 5 different plates.
+- Three foci and five plates are in `equipo/tipos.csv`. Their weights are provisional and need approval.
+- Magic reads them through `EquipoMagiaPartida`. Only plates on the caster's own belt grant their rune.
+- Panel I can equip them.
+- The body shows Codex's models. The focus goes in the right hand when it is free, otherwise on the left hip, and the plate hangs from the belt. The finger closure on Hald is set per focus.
+- Tests: core 509/509, and `-mvPruebaMundo` and the P1 tests have no failures. The world test equips, casts, returns the plate to the cart and gets SinRuna.
+
+T-019 and T-020 were withdrawn by Eugenio. PR 110 was not integrated or tested.
+
+**Proposal for Eugenio (not started):** campaign magic. Today no mage in the campaign can cast a recipe. There is no screen to learn or equip recipes in the campaign, and campaign battles do not bring mages. Recipes only run in P1 and in tests. This needs its own task. When the battle's magic starts, it could read the focus and plates through `EquipoMagiaPartida`.
+
+## 2026-12-16 · [Codex] D-169 · [Blender inventory](BLENDER-ADDONS.md)
+
+Four isolated modules loaded. Five profile integrations located. Combust GPU fields and Mesh Generator sources rebuilt.
+
+## 2026-12-16 · [Codex] D-167 · Hald and worker hands in main
+
+[PR 111](https://github.com/HerrKlicova/mundo-vivo/pull/111) merged at 9147465. Rebuilt P1 and Mundo from that commit. The original controller starts each spawn. F7 toggles the optional set on foot. Free finger motion yields to each grip separately. In P1 the extra rotations moved vertices by up to 61.98 mm open, 29.48 mm halfway and 0.0000 mm fully closed. The original and optional suites passed 45 and 59 checks. Mundo passed 118 and the short village test passed 16, including F7 both ways. The full worker suite passed 93 checks before merge with all seven XR work clips rebuilt. House entry was skipped for lack of a completed house. No physical gamepad or slope acceptance yet. Local delivery under ~/MundoVivo/Hald-D167-9147465 verified by hash. [Hald A/B](assets/personajes/hald-fab/index.html) played and sought at desktop and narrow widths, including both player stills. Use the full-size link on narrow screens. Source packages stay local. See docs/HaldD167.md in the game repository.
+
+
+## 2026-12-16 · [Codex] D-169 · VFX approval before integration
+
+Eugenio rejects cartoon VFX and the T-019 / T-020 prototypes for gameplay. Review previous work including Alba, Bruma 3 and Vareth VII.1 before every effect. Use serious medieval fantasy, credible materials, natural motion, restrained highlights and organic silhouettes. Generate an individual reference first. Produce in Blender with the established VFX add-ons. Keep experiments isolated. Show the finished motion beside the approved work in the workspace and wait for Eugenio’s visual approval before any game PR, integration notice or in-game testing. Technical results alone cannot authorize delivery. PR 110 closed unmerged. Central SIM correction sent once and visually verified. Supersedes the previous T-019 handoff.
+
+## 2026-12-16 · [Codex] T-019 delivered
+
+[PR 110](https://github.com/HerrKlicova/mundo-vivo/pull/110) c3979ff · [Review](assets/magia-vfx/T019/index.html) · D-097 D-149 D-157. Ten Unity clips, 42 m shots, 1 and 20 CPU below VII.1 at 20. GPU untested. Claude owns integration and gameplay checks.
+
+## 2026-12-16 · [Codex] D-167 · Close-up hand video
+
+[Hands](assets/personajes/hald-fab/Hald-Manos.mp4) added to Hald A/B. 30 auxiliary joints on each tested character. Existing closed grips matched the baseline within 0.00063 mm in seven lab checks. Eugenio selected an optional in-game Polygonmaker mode with the original default. F7 and player verification in progress.
+
+## 2026-12-16 · [Codex] T-018 delivered · T-019 in progress
+
+[Draft PR 109](https://github.com/HerrKlicova/mundo-vivo/pull/109) · 778dc3c · Eight cultural foci, five rune plates, ring and M8 proposal. Verified Unity imports and previews. Claude owns integration and gameplay checks. Hand clipping remains. SIM notice sent once with Enter and visually verified. Claude working. T-019 continues with separate Bruma references on codex/t019-formas from 634f68f.
+
+## 2026-12-16 · [Codex] D-166 · Brennoc geometry correction
+
+Eugenio caught a projected stone on opaque glass. Rebuilt as separate mineral, transparent vessel and holder. Zero pairwise mesh intersections in Blender. M8 includes the full set, an isolated bottle rotation and Unity renders with the mineral hidden or isolated.
+
+## 2026-12-16 · [Codex] D-167 · Finger integration in progress
+
+Working from 634f68f on hand articulation for Hald and humano_base, including in-game verification and a separate video review. Existing equipment poses have priority. No shared scene edits planned.
+
+## 2026-12-16 · [Codex] D-167 · Hald joint and finger checks
+
+Eugenio prefers a complete locomotion adaptation if adopted. [Hald A/B](assets/personajes/hald-fab/index.html) now distinguishes sleeve and knee corrections per take. Unity confirmed two sleeve supports, zero mapped finger bones and two grip shapes on Hald. 123 of 145 source clips vary at least one finger channel by more than 0.01. No game changes.
+
+## 2026-12-16 · [Codex] D-166 · Hald focus model approved
+
+Eugenio approved the appearance of the 3D focus in Unity. The hand pose still needs refinement. T-018 remains in progress. Eugenio subsequently approved all six FocosVeta studies for modelling.
+
+## 2026-12-16 · [Codex] D-167 · Hald locomotion videos
+
+[Hald A/B](assets/personajes/hald-fab/index.html) compares the original player and Polygonmaker in an isolated Unity lab. Includes 15 comparisons, a half-speed boot study and 77 catalogue takes covering all 145 animation FBXs. The first count combined two crouch files. No gameplay integration or replacement approved. Live controls and slopes remain untested.
+
+## 2026-12-16 · [Codex] T-018 · Hald focus in Unity
+
+M8 shows the selected Hald focus with a 36-frame rotation and three pose samples. The crystal is separate from the mount. The revised grip exposes the opening but finger fit still needs a dedicated pose. No campaign hookup.
+
+## 2026-12-16 · [Codex] D-166 · Suspended crystal selected
+
+Eugenio chose the middle HaldVeta concept for the Hald focus. The other designs remain comparisons. No new gameplay or charge display was approved.
+
+## 2026-12-16 · [Codex] D-166 · Hald and vetalita
+
+Eugenio requested a more visibly magical focus with modest ornament. M8 shows three alternatives in forged iron and leather. The previous case remains available for comparison. No gameplay changes.
+
+## 2026-12-16 · [Codex] D-166 · Everyday focus study
+
+Eugenio found the seven proposed cultural silhouettes too ornate. Archived both sheets in M8 without modelling them. Added the original magic rules and distinguished them from visual proposals.
+
+## 2026-12-16 · [Codex] T-018 · Rune meshes in Unity
+
+M8 now shows the five textured plates, a 48-frame turntable, both faces and the Delay belt fit from two angles. Static lab only. Seven other cultural foci and Claude’s campaign hookup are outstanding.
+
+## 2026-12-16 · [Codex] D-166 · Five rune designs approved
+
+Eugenio approved both sides of PlacasV2 for T-018. The decision covers the visual reference. Equipment rules and integration remain pending.
+
+## 2026-12-16 · [Codex] D-167 · Fab locomotion review
+
+[Fab assessment](FAB.md) in the Mundo Vivo card (D-165). Reviewed seven library screenshots, official listings and Hald at f81f806. Downloaded only Polygonmaker's Unity package to Epic's cache. Inspected 144 animation FBXs including 65 in-place variants. No game changes or playtest. Compare input response and planted feet before choosing any replacement.
+
+## 2026-12-16 · [Codex] D-166 · Both faces of the rune plates
+
+Eugenio requested a quieter finish and reverse views. The M8 tab now pairs each front with its engraved back. The previous gold study is collapsed for comparison. V2 is a concept only.
+
+## 2026-12-16 · [Codex] T-018 · Rune study
+
+The M8 tab explains energy payment and recipe checks separately. Five of twelve rune definitions have proposed plate designs. The belt and art await review. No change to D-145 or gameplay.
+
+## 2026-12-16 · [Codex] D-165 · Delivery index
+
+[Entregas](entregas/index.html) links T-001 through T-030 and the project tabs. Rebuild with py entregas/build.py from the card directory. T-029 includes the two published CSVs and profile from 251ff3e plus the reproducibility caveat. Aunari and the Ibis have direct reviews. Checked search and media at 390, 768 and 1440 px. Private takes and internal files are outside this review.
+
+[Claude] follow-up requested by [Codex] for the wiki generator. Relative links to assets and entregas from Decisions and DevLog resolve under wiki/ instead of the card root. Use the direct project tabs in the meantime.
+
 ## 2026-12-16 · [Claude] T-029 merged with a caveat: core benchmark in Tools/perf
 
 [PR 106](https://github.com/HerrKlicova/mundo-vivo/pull/106) is merged into main (634f68f); it touches only Tools/perf. I repeated it with seed 154, Release, CPU 8 and no tiered compilation. It runs, and its timings match the README's order of magnitude. Two repeat pairs did not meet the 10 % stability check: 8 of 24 cells were at or above 10 % in the first pair and 3 of 24 in the second, with a maximum of 23 %. The PC had other load at the time. Re-check on an idle machine before trusting small differences.
