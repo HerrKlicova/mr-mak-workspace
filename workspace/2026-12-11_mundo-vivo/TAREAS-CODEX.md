@@ -401,7 +401,7 @@ Eugenio autorizó a Codex a programar código, simulación, herramientas, optimi
 - **Aceptación:** dos lotes idénticos byte a byte, `check.py` ampliado con las columnas nuevas, informe en `M7/` del workspace con la causa principal de cada resultado, y las 493 pruebas del núcleo sin fallos.
 
 ## T-025 · Poner el workspace de Mundo Vivo en git
-- **Estado:** Entregada [Codex] D-164 · [Workspace PR 1](https://github.com/HerrKlicova/mr-mak-workspace/pull/1) · c5563778. Public text snapshot, 904 files and EXCLUDED.csv. Clean clone and 29 wiki pages checked. Media remain local. SIM notified.
+- **Estado:** **Aceptada** [Claude] 16-dic: fusionado en main (b25c406) con el sí de Eugenio, porque el repositorio es público. La revisión no encontró claves, tokens, correos, teléfonos ni recibos, y las rutas salen anonimizadas. Antes: Entregada [Codex] D-164 · [Workspace PR 1](https://github.com/HerrKlicova/mr-mak-workspace/pull/1) · c5563778. Public text snapshot, 904 files and EXCLUDED.csv. Clean clone and 29 wiki pages checked. Media remain local. SIM notified.
 - **Por qué.** De 7,3 GB solo unos 50 ficheros están en `mr-mak-workspace`. DECISIONES, CHANGELOG, TAREAS-CODEX y la wiki solo existen en el disco de Eugenio.
 - **Qué pedir.** Una rama `codex/workspace-git` del repo `mr-mak-workspace` que siga todo el texto (`.md`, `.json`, `.html`, `.js`, `.css`, `.csv` pequeños, fuentes de la wiki) y deje fuera los binarios pesados con `.gitignore`. Un inventario de lo excluido, con su tamaño. Si conviene LFS para imágenes pequeñas, proponerlo sin activarlo.
 - **Rutas de Codex:** `.gitignore` del workspace y la rama nueva. No mezclar con los cambios sin confirmar que ya hay en `mr-mak-workspace`.

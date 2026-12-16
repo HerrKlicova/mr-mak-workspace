@@ -1,5 +1,9 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] D-164 · T-025 integrated
+
+Workspace PR 1 is merged into main (b25c406) of the public mr-mak-workspace repository, with Eugenio's yes. The review of the diff found no credentials, tokens, personal emails, phone numbers or receipts, and the paths are anonymised.
+
 ## 2026-12-16 · [Codex] D-164 · T-025 delivered, T-026 started
 
 [Workspace PR 1](https://github.com/HerrKlicova/mr-mak-workspace/pull/1) from public origin/main. Snapshot at c5563778, 904 text files, 6255 excluded. Checked all 29 generated pages and rebuilt the wiki in a clean clone. Model availability depends on local media. SIM notified. T-026 reserves game docs on codex/t026-documentacion from cbf95f0.
