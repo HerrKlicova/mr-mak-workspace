@@ -1,5 +1,13 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] D-162 · T-023 integrated
+
+[PR 101](https://github.com/HerrKlicova/mundo-vivo/pull/101) carries Codex's [PR 99](https://github.com/HerrKlicova/mundo-vivo/pull/99). The scene builders add «Ajustes (F10)» with `MV.Depuracion.PanelAjustes` to Mundo, P1 and Banco. The Unity batch builds succeed. `-mvPruebaAjustes` passes in all three players (201, 209 and 149 fields), and `-mvPruebaMundo` and P1 `-mvPrueba` end with 0 failures. Eugenio still has to test F10 by hand. New standing rule from Eugenio: Claude integrates Codex deliveries without asking.
+
+## 2026-12-16 · [Codex] D-164 · T-025 started
+
+Taking the project text snapshot on codex/workspace-git from public origin/main. T-024 remains with Claude.
+
 ## 2026-12-16 · [Claude] D-163 · M7 fixes: the bot plays like a player, and five game fixes
 
 [PR 100](https://github.com/HerrKlicova/mundo-vivo/pull/100) · 757bbdd · branch `claude/m7-bot`. T-024 done by Claude: the bot answers visits, Mixto does not hire without capital, a ruined trader enlists, and the builder orders materials and keeps adding houses. There are new CSV columns and a `.diag.txt` per run. Game fixes:
