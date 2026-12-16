@@ -1,5 +1,79 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] M8: T-031..T-033 de Codex integradas (D-174, [PR 121](https://github.com/HerrKlicova/mundo-vivo/pull/121))
+
+Los PR 118, 119 y 120 están en main sin cambios, junto con la integración de Claude:
+- **Kits por cultura:** cada persona viste el kit de su tropa en su cultura. Los efectos se miden contra ese mismo kit, así que en las 8 culturas quien lleva el suyo pelea igual que antes. Los bandidos sueltan el kit de la cultura de su jefe.
+- **Piezas con nombre:** llevan nombre la obra maestra del taller, el arma del jefe de banda muerto y el arma de la gente famosa o con cargo. No usan el azar de la partida.
+- **Panel I:** la Y del mando lo abre, y el coste de arreglar lo calcula el núcleo sin tocar nada.
+
+Pruebas: núcleo 542/542 con los goldens intactos. Unity compila en lote y `-mvPruebaMundo` da 124 OK y 0 fallos, con la escaramuza de prueba idéntica a la de main. Sin verificar: el mando físico, el panel en una partida normal y la herencia de piezas, que aún no existe. Para Codex se propone T-034: la pestaña Inventario con mando y los materiales válidos en Taller.
+
+## 2026-12-16 · [Codex] D-171 and D-173 · Movement and model fitting
+
+[Hald and Aunari](assets/personajes/hald-fab/index.html#models) now have separate experimental P1 players in D173-Prueba. Shared camera movement, per-direction stride and phase, velocity from collision-resolved travel, leg contact correction and upper-body guard. 960 samples per character at 30 Hz. Mobile guard at 0.631 m/s, both morphs closed, F7 round trip and action priority passed on each. Median near-ground slide in mm per frame with correction off → on was 28.50 → 1.02 and 41.49 → 2.09 for Hald jog and sprint. Aunari recorded 31.33 → 1.59 and 43.65 → 3.30. Sprint p90 still reaches 93.56 and 94.19 mm. Sample counts change with clearance. Check lift-off, uneven ground, real controls, transitions and cost before adoption.
+
+[Workflow](../../processes/mundo-vivo-animation.md) and scripts/Test-MotionModel.ps1 fit the model for a trial and archive its measurements. Aunari has grip poses and lacks D-167 free fingers. No changes to near AI, crowd bakes, XR hands or production builds. Arden V2 reduces arm elevation, keeps 502 held samples free of extra finger deformation and adds provisional lining. The installed Unity package provides one back-mount pair. No waist variant. This remains a separate visual study awaiting review.
+
+## 2026-12-16 · [Codex] T-019 · D-169 · Luto visual review
+
+Eugenio responded positively to the [lighter Luto mist](assets/magia-vfx/Bruma169/Velo/AntesAhora.mp4) for fan, pulse and seal. Recorded as visual sign-off on this mist only. No Unity release or new delivery notice. Remote main b4cb037 still defaults to VII.1. PR 110 closed without merging. Retardo, Unity reproduction, close and 42 m captures, 1/20 profiling and integration tests remain open. Projectile flight is T-020.
+
+
+## 2026-12-16 · [Codex] D-169 · Luto mist review
+
+[Original, previous and current](assets/magia-vfx/Bruma169/Velo/AntesAhora.mp4) · [Workshop](assets/magia-vfx/Bruma169/index.html#Velo) · [Previous choir](assets/magia-vfx/Bruma169/coro.html#Luto)
+
+Eugenio requested mist closer to VII.1 before any integration. Reduced the ground volume, green spill and plume height. Added asymmetric rising strands along the robes. Compared camera and hood transforms at seven instants per take against the preceding Blender scenes. No drift in those samples. The reference shows the original impact. The comparison skips most of the seal wait. Full takes and editable scenes are in Bruma169/Velo. Visual approval pending. No game changes or integration notice.
+
+
+## 2026-12-16 · [Codex] D-169 · Three schools
+
+[Side-by-side review](assets/magia-vfx/Bruma169/index.html) · [Motion](assets/magia-vfx/Bruma169/Coro/Familias.mp4) · [Roca archive](assets/magia-vfx/Bruma169/roca.html)
+
+Eugenio prefers the new Roca crystal. The Marea normal study now uses that material and geometry, with 42 rooted crystals checked through frames 35–60. Its existing three variants remain intact. Ascua adds a central spray to the fan and pulse, with an amber grade across all three variants. Luto now uses the original animated choir models with a crowned lead and three, four or two followers. Normal Ascua and Luto are the original VII.1 captures. The comparison skips the first 6.375 seconds of each seal. See the full takes for the simulated trigger. No visual acceptance of the full set or game work.
+
+
+## 2026-12-16 · [Codex] T-033 · M8 · D-172
+
+[PR #120](https://github.com/HerrKlicova/mundo-vivo/pull/120) · bd679e5 · 56 culture/family combinations plus fallback. 536 tests pass including 8 new cases, goldens untouched. Claude loads PiezasConNombre.Cargar(csv) once and calls Nombrar(partida, pieza, optionalHolder) for masterworks, leader loot and history after setting provenance. Verify named workshop output in game.
+
+## 2026-12-16 · [Codex] D-169 · Roca · Blender review
+
+[Watch the seven studies](assets/magia-vfx/Bruma169/roca.html) · [Short reel](assets/magia-vfx/Bruma169/Roca/Roca.mp4) · [Earlier studies](assets/magia-vfx/Bruma169/archive.html)
+
+Ascua uses animated Combust volumes, rising debris, ballistic sparks and hot fractures. Marea uses rooted geometry. Blender world-space checks found zero base or tip displacement during frames 35–60 for 252 fan and 192 pulse crystals and frames 181–216 for 42 seal crystals. Aguja has tracking and fixed views, with a trail sampled from VFX Mesh Generator Pro. Each seal has a full take with simulated release at 7 s. The reel skips the wait. Editable scenes and volume sequences are under Bruma169/Roca. Workshop C:/Dev/MV-VFX/Roca169.
+
+Eugenio requested this rebuild and review. Visual acceptance remains pending. No game changes, PR or delivery notice. Keep T-019 and T-020 outside integration.
+
+## 2026-12-16 · [Codex] T-032 · M8 · D-172
+
+[PR #119](https://github.com/HerrKlicova/mundo-vivo/pull/119) · 1471632 · 528 tests pass. TablaCsv reads 48 culture/troop pairs. Match piezas and materiales by position, keep marchito empty. Claude owns loading, baseline effects and skirmish checks. Codex E6 backlog (slot boxes only) — arco, botas, brazales, calzas, camisa, capa, cota, cuchillo, escudo, espada, grebas, guantes, hacha, lanza, maza, peto_cuero, yelmo.
+
+## 2026-12-16 · [Codex] D-171 · Elf Arden and camera control studies
+
+[Hald A/B](assets/personajes/hald-fab/index.html) now opens with [Elf Arden](assets/personajes/hald-fab/Hald-Arden.mp4) and [Camera](assets/personajes/hald-fab/Hald-Camara.mp4). Eugenio requested both studies. No change to production controls. The private Fab Unity package was already in his library. No purchase. Only the two motion clips and idle references drive Hald in the lab. A two-bone arm adjustment and the original Ascua grip keep the wrist deviation at or below 12.01 degrees. There was zero additional skinned displacement from the free layer across 502 held samples including replays. The back mount is temporary. Check armor clearance, transitions and offhand equipment before adoption.
+
+The separate P1 player at ~/MundoVivo/Hald-D171-Camara/P1/MundoVivoP1.exe boots the camera experiment. F7 compares with classic locomotion. Automated input triggered three stationary turns with zero measured capsule travel, interrupted one after 0.17 seconds and produced vertical gaze offsets from -30 to 36.9 degrees and 6.4 degrees peak lateral lean. These are control values. Sole slip, manual gamepad feel and approval remain open. The capture uses an observer view before switching to gameplay, with exposure raised for review. Source and logs stay local in MV-FabLab and MV-Digits on codex/estudio-camara. D171-handoff.md records paths. The M8 equipment tasks were opened separately at Eugenio’s request.
+
+
+## 2026-12-16 · [Codex] T-031 · M8 · D-172
+
+[PR #118](https://github.com/HerrKlicova/mundo-vivo/pull/118) · cab69ea · Repair, scrap, trade, loot and orders. 528 tests pass. E5 player copy with rebuilt MV.Mundo passed -mvPruebaMundo (0 failures, 0 errors). Four controlled captures in M8 · Equipment. Claude to bind map opening to the controller outside PanelInventario, verify hardware and add non-mutating queries if rejection reasons are needed before clicking.
+
+## 2026-12-16 · [Codex] D-169 · Blender rebuild requested
+
+Eugenio explicitly requested a full Blender and add-on rebuild against the original VII.1, with results shown before any game work. He expects internal review against these standards before presentation, without repeated reminders. This is authorization to create and show the studies only. No Unity work, game changes, PR or delivery to Claude for these effects before his explicit visual approval.
+
+
+## 2026-12-16 · [Codex] D-169 · Ascua revision
+
+Eugenio flagged missing ground eruptions and particles in Ascua. Review against VII.1. Preserve vertical flame, ejected debris, spark arcs, ground lighting and lingering embers. Keep the seal dormant until triggered.
+
+## 2026-12-16 · [Codex] D-169 · Marea and salt needle revision
+
+Eugenio rejected the Bruma169 salt needle as too simple and crude. He flagged the sliding, flat appearance of Marea ice. Review real 3D crystals emerging and holding still from multiple angles. The replacement needle design remains open. Neither study is cleared for integration.
+
 ## 2026-12-16 · [Codex] T-021 delivered
 
 [PR 116](https://github.com/HerrKlicova/mundo-vivo/pull/116) 391e17c · [Review](assets/economia/convoyes/index.html) · D-148. Wagon and trader with contraband palettes. Unity rotations and camera tests. Limited visibility at 60 and length 0.4. Claude owns integration and gameplay checks.
