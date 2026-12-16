@@ -415,14 +415,14 @@ Eugenio autorizó a Codex a programar código, simulación, herramientas, optimi
 - **Aceptación:** ningún documento de relevo pasa de 40 KB y no se pierde ningún pendiente (lista de origen y destino en el PR).
 
 ## T-027 · Multitud Aunari más ligera
-- **Estado:** Lista [Claude] 16-dic · D-161 · OK de Eugenio en el hilo del proyecto («Que las marque ya»).
+- **Estado:** **Aceptada** [Claude] 16-dic: integrada en main con el [PR 104](https://github.com/HerrKlicova/mundo-vivo/pull/104) (ea86d5e). Tras forzar el rehorneado, el banco Aunari contra Aunari a 1.000 por bando da 3,84–4,15 ms en cuatro pasadas (antes 9,06; objetivo 4,5). Hald, en el mismo ejecutable, da 4,20–4,50 ms. La vista lejana se ve bien. La versión del horneado sube a `v5-aunari-t027` para que toda copia vuelva a hornear. Antes: Entregada [Codex] 16 Dec · [PR 103](https://github.com/HerrKlicova/mundo-vivo/pull/103) acb423e · Unity LOD1 8022 vertices, 4270 triangles, 23 bones. Claude to force rebake, measure and review battle view. [Claude] 16-dic · D-161 · OK de Eugenio en el hilo del proyecto («Que las marque ya»).
 - **Por qué.** Con 1.000 por bando, la multitud Aunari cuesta 9,06 ms y la de Hald 3,98 ms.
 - **Qué pedir.** Un LOD de multitud Aunari con el presupuesto de la de Hald: triángulos, huesos y un material de atlas.
 - **Rutas de Codex:** `Assets/unity-ready/soldado_aunari/` y las fuentes de Blender en el workspace. Claude rehornea la multitud.
 - **Aceptación:** `-mvBancoCulturas aunari,aunari` con 1.000 por bando a 4,5 ms como mucho, y la captura de lejos sin cambios visibles.
 
 ## T-028 · Arco y ballesta: ligeros para la multitud y reales en la mano
-- **Estado:** Lista [Claude] 16-dic · D-161 · OK de Eugenio en el hilo del proyecto («Que las marque ya»).
+- **Estado:** En curso [Codex] 16 Dec · armas/ + humano_base/ clips · [Claude] 16-dic · D-161 · OK de Eugenio en el hilo del proyecto («Que las marque ya»).
 - **Qué pedir.** (1) Una malla ligera de arco y otra de ballesta para hornear con la multitud. (2) Arco y ballesta de verdad para la mano (sustituyen al arco provisional y a los de `HaldGestures`). (3) Un ciclo de tensado de arco de 1 a 1,2 s. (4) Clips de brazos para armas a dos manos. (5) Comprobar si el frasco roza el faldón del Aunari.
 - **Rutas de Codex:** `Assets/unity-ready/armas/` y `Assets/unity-ready/humano_base/` para los clips, respetando D-096 y D-098.
 - **Aceptación:** `CheckSoldierPoses` pasa, el banco con arqueros no cuesta más de 0,5 ms extra con 1.000 por bando, y la captura de cerca enseña el arma en la mano.

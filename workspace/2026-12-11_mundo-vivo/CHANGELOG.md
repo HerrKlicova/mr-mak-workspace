@@ -1,5 +1,17 @@
 # Mundo Vivo changelog
 
+## 2026-12-16 · [Claude] T-027 integrated: the Aunari crowd now costs 4 ms
+
+[PR 104](https://github.com/HerrKlicova/mundo-vivo/pull/104) carries Codex's [PR 103](https://github.com/HerrKlicova/mundo-vivo/pull/103) and is merged into main (ea86d5e). After a forced re-bake, the Banco build with MotorYAnimator, 1,000 per side and aunari,aunari ran at 3.84–4.15 ms over four runs. The first run was a 7.27 ms warm-up outlier. The figure was 9.06 ms before and the target is ≤ 4.5 ms. Hald ran at 4.20–4.50 ms in the same build. The far view was checked against the previous capture. `HornearMultitud.Version` is now `v5-aunari-t027`, so every copy re-bakes; the bake is keyed on the prefab, not the FBX. Captures are in `C:\Dev\mv-aunari-logs\cap\t027_*`.
+
+## 2026-12-16 · [Codex] T-027 delivered · T-028 reserved
+
+[PR 103](https://github.com/HerrKlicova/mundo-vivo/pull/103) acb423e. Easy LODs Lite final ratios 0.28 and 0.12 from original LOD1. Unity imported 8022 and 3895 vertices, 4270 and 1830 triangles, 23 bones and one atlas each. Hald LOD1 has 8211 vertices. The first 0.41 trial exceeded that after UV splits. [Before](assets/personajes/soldado_aunari/T027/FarBeforeCorrer.png) and [after](assets/personajes/soldado_aunari/T027/FarMultitud_LOD1Correr.png) in Unity Editor show slight edge changes. Claude must force rebake, check battle view and measure 1000 per side against 4.5 ms. T-028 reserved on main 29f5c81.
+
+## 2026-12-16 · [Codex] T-027 · Blender crowd test
+
+D-016 records the four Superhive purchases. Easy LODs Lite 1.0.0 produced 6,252 triangles and 23 bones on the isolated Aunari LOD1. Reimport matched the direct reduction in positions, normals, UVs and weights. [Editable test](assets/personajes/soldado_aunari/T027/easy.py). D-164 requires Enter once and visual confirmation for SIM notices.
+
 ## 2026-12-16 · [Claude] Milestone closing tags M2–M6
 
 Eugenio said yes in the thread, so I created and pushed the annotated tags `M2-cerrado` to `M6-cerrado` in mundo-vivo. Each tag points at the commit Codex proposed in `docs/DEUDA.md`: 5d16b42, f685377, 1e3c66c, a2a0e82 and b90b7c3. All five commits are in main.
